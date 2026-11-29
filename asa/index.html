@@ -499,17 +499,105 @@ section:not(.tabon) .wallet-box{display:none}
 nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!important;border-radius:8px}
 .don-grupo{margin:10px 0 4px;font:700 17px Oswald,sans-serif}
 @media(max-width:640px){.don-flot{font-size:13px;padding:10px 12px}}
+
+/* ===== estilo panel de app (29/11) ===== */
+:root{--sidew:232px;--toph:54px}
+nav.topbar{position:sticky;top:0;z-index:30;height:var(--toph);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 16px;background:rgba(8,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow:visible}
+nav.topbar .logo{margin-right:auto}
+.tb-btn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tb-btn.acc{background:var(--acc);color:#1b1200;border-color:var(--acc)}
+.tb-menu{display:none}
+.side{position:fixed;top:var(--toph);left:0;bottom:0;width:var(--sidew);z-index:25;overflow-y:auto;background:rgba(10,12,11,.96);border-right:1px solid var(--line);padding:10px 10px 30px;box-sizing:border-box}
+.side .sg{font:700 11px Inter,sans-serif;letter-spacing:.09em;color:var(--mut);text-transform:uppercase;margin:14px 8px 4px}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:14.5px}
+.side a:hover{background:rgba(255,255,255,.07)}
+.side a.on{background:var(--acc);color:#1b1200;font-weight:700}
+.side a .ic{width:22px;text-align:center;font-size:17px}
+.side a.dest{border:1px solid rgba(240,160,32,.55);background:rgba(240,160,32,.1);margin:2px 0}
+.side a.dest.on{background:var(--acc)}
+@media(min-width:981px){body{padding-left:var(--sidew)}.bottombar{display:none!important}}
+@media(max-width:980px){
+  .tb-menu{display:inline-block}
+  .side{transform:translateX(-105%);transition:transform .2s;width:min(300px,86vw);box-shadow:0 0 40px rgba(0,0,0,.7)}
+  body.menu-open .side{transform:none}
+  body.menu-open .side-fondo{display:block}
+  body{padding-bottom:70px}
+  .tb-don{display:none}
+}
+.side-fondo{display:none;position:fixed;inset:0;z-index:24;background:rgba(0,0,0,.55)}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:28;display:flex;background:rgba(8,10,9,.97);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+.bottombar a,.bottombar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;color:var(--mut);text-decoration:none;font:600 11px Inter,sans-serif;background:none;border:0;cursor:pointer}
+.bottombar .ic{font-size:21px;line-height:1.1}
+.bottombar a.on{color:var(--acc)}
+@media(max-width:980px){.don-flot{display:none}}
+/* inicio */
+.ini-hola{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ini-hola h2{margin:0}
+.ini-busca{display:flex;align-items:center;gap:16px;text-decoration:none;color:#1b1200;background:linear-gradient(135deg,#f0a020,#f5c35a);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(240,160,32,.25)}
+.ini-busca .ic{font-size:40px}.ini-busca b{display:block;font:700 22px Oswald,sans-serif}.ini-busca span{font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:16px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--txt);transition:transform .12s,border-color .12s;min-height:92px;box-sizing:border-box}
+.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tile .ic{font-size:28px}.tile b{font-size:15px}.tile span{font-size:12.5px;color:var(--mut);line-height:1.35}
+.tiles-t{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
+/* pestanias de mi cuenta */
+.subbar{display:flex;gap:6px;overflow-x:auto;position:sticky;top:var(--toph);z-index:6;padding:8px 0;margin:0 0 12px;background:linear-gradient(rgba(11,13,12,.97),rgba(11,13,12,.85))}
+.subbar a{flex:0 0 auto;padding:9px 14px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.subbar a.on{background:var(--acc);color:#1b1200;border-color:var(--acc)}
+.subhide{display:none!important}
+.filters,.tnav{top:var(--toph)!important}
 </style>
 </head>
 <body>
 <div class="bgimg"></div>
 <a class="don-flot" href="#donar">💝 Donar · Comprar AC / ACT</a>
-<nav>
+<nav class="topbar">
+  <button class="tb-btn tb-menu" onclick="document.body.classList.toggle('menu-open')" aria-label="Menú">☰</button>
   <div class="logo"><b>ARGENTO</b>PRO</div>
-  <a href="#donar" class="nav-don">💝 Donar · AC · ACT</a><a href="#novedades" data-t="novedades">📰 Novedades</a><a href="historia.html" class="nav-hist">📚 Historia</a><a href="#mapas" data-t="mapas">🗺️ Mapas</a><a href="#guia" data-t="guia">📖 Guía</a><a href="#eventos" data-t="eventos">🎉 Eventos</a><a href="#cuenta" data-t="cuenta">👤 Mi cuenta</a><a href="#pueblo" data-t="pueblo">🏘️ El Pueblo</a><a href="#casamientos" data-t="casamientos">💍 Casamientos</a><a href="#juegos" data-t="juegos">🎲 Juegos</a><a href="#party" data-t="party">🤝 Party</a><a href="#bases" data-t="bases">🏚️ Bases</a><a href="#buscadino" data-t="buscadino">📍 Buscar dinos</a><a href="#misdinos" data-t="misdinos">🦖 Mis dinos</a><a href="#maestrias" data-t="maestrias">🎖️ Maestrías</a><a href="#mercado" data-t="mercado">🛒 Tienda</a><a href="#jugadores" data-t="jugadores">🏆 Jugadores</a><a href="#dinos" data-t="dinos">🦖 Dinos</a><a href="#info" data-t="info">📜 Reglas</a>
+  <a class="tb-btn tb-don" href="#donar">💝 Donar · AC</a>
+  <a class="tb-btn acc" href="#cuenta" id="tbCuenta">👤 Mi cuenta</a>
 </nav>
+<div class="side-fondo" onclick="document.body.classList.remove('menu-open')"></div>
+<aside class="side" id="side">
+  <a href="#inicio"><span class="ic">🏠</span>Inicio</a>
+  <div class="sg">Mi cuenta</div>
+  <a href="#cuenta"><span class="ic">👤</span>Mi cuenta</a>
+  <a href="#mitribu"><span class="ic">🏹</span>Mi tribu</a>
+  <a href="#buscar" class="dest"><span class="ic">🔎</span>Buscar en mi tribu</a>
+  <a href="#cuenta-dinos"><span class="ic">✅</span>Mis dinos por mapa</a>
+  <a href="#cuenta-mas"><span class="ic">💸</span>Vender, pagar y tickets</a>
+  <div class="sg">Tienda</div>
+  <a href="#mercado" data-t="mercado"><span class="ic">🛒</span>Tienda y mercado</a>
+  <a href="#donar"><span class="ic">💝</span>Donar · AC · ACT</a>
+  <div class="sg">Mi personaje</div>
+  <a href="#misdinos" data-t="misdinos"><span class="ic">🦖</span>Mis dinos</a>
+  <a href="#maestrias" data-t="maestrias"><span class="ic">🎖️</span>Maestrías</a>
+  <a href="#party" data-t="party"><span class="ic">🤝</span>Party</a>
+  <a href="#casamientos" data-t="casamientos"><span class="ic">💍</span>Casamientos</a>
+  <div class="sg">Jugar</div>
+  <a href="#juegos" data-t="juegos"><span class="ic">🎲</span>Juegos</a>
+  <a href="#pueblo" data-t="pueblo"><span class="ic">🏘️</span>El Pueblo</a>
+  <a href="#bases" data-t="bases"><span class="ic">🏚️</span>Bases</a>
+  <a href="#buscadino" data-t="buscadino"><span class="ic">📍</span>Buscar dinos salvajes</a>
+  <a href="#eventos" data-t="eventos"><span class="ic">🎉</span>Eventos</a>
+  <div class="sg">El server</div>
+  <a href="#novedades" data-t="novedades"><span class="ic">📰</span>Novedades</a>
+  <a href="#mapas" data-t="mapas"><span class="ic">🗺️</span>Mapa y campeones</a>
+  <a href="#jugadores" data-t="jugadores"><span class="ic">🏆</span>Jugadores y tribus</a>
+  <a href="#dinos" data-t="dinos"><span class="ic">🦖</span>Guía de tameo</a>
+  <a href="#guia" data-t="guia"><span class="ic">📖</span>Guía</a>
+  <a href="#info" data-t="info"><span class="ic">📜</span>Cómo entrar y reglas</a>
+  <a href="historia.html"><span class="ic">📚</span>Historia</a>
+</aside>
+<div class="bottombar">
+  <a href="#inicio"><span class="ic">🏠</span>Inicio</a>
+  <a href="#cuenta"><span class="ic">👤</span>Cuenta</a>
+  <a href="#buscar"><span class="ic">🔎</span>Buscar</a>
+  <a href="#mercado"><span class="ic">🛒</span>Tienda</a>
+  <button onclick="document.body.classList.toggle('menu-open')"><span class="ic">☰</span>Más</button>
+</div>
 
-<header class="wrap hero" data-tab="mapas">
+<header class="wrap hero" data-tab="inicio">
   <div class="flag"></div>
   <h1>ARGENTOPRO<br><span>ARK Ascended</span></h1>
   <p>Server argentino de ARK: Survival Ascended. Ragnarok con los dinos de todos los mapas, todo x5, PvE y crossplay (PC, Xbox y PlayStation).</p>
@@ -524,6 +612,16 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 </header>
 
 <main>
+<section id="ini-sec" data-tab="inicio"><div class="wrap">
+  <div class="ini-hola"><h2 id="iniHola">👋 Bienvenido a ArgentoPro</h2><a class="btn" href="#cuenta" id="iniCuentaBtn">👤 Entrar a mi cuenta</a></div>
+  <a class="ini-busca" href="#buscar"><span class="ic">🔎</span><div><b>Buscar en mi tribu</b><span>Encontrá materiales, monturas, planos y armas en todos los cajones, forjas y fabricadores de tu tribu.</span></div></a>
+  <div class="tiles-t">Mi cuenta</div>
+  <div class="tiles"><a class="tile" href="#cuenta"><span class="ic">👤</span><b>Mi cuenta</b><span>Saldo, kits, premios y logros</span></a><a class="tile" href="#mitribu"><span class="ic">🏹</span><b>Mi tribu</b><span>Chat, mensajes, rangos y misiones</span></a><a class="tile" href="#cuenta-dinos"><span class="ic">✅</span><b>Dinos por mapa</b><span>Cuántos dinos tiene tu tribu</span></a><a class="tile" href="#misdinos"><span class="ic">🦖</span><b>Mis dinos</b><span>Ficha y stats de cada uno</span></a><a class="tile" href="#cuenta-mas"><span class="ic">💸</span><b>Vender y pagar</b><span>Publicar, pagar, tickets, invitar</span></a><a class="tile" href="#maestrias"><span class="ic">🎖️</span><b>Maestrías</b><span>Subí tus oficios</span></a></div>
+  <div class="tiles-t">Tienda y juegos</div>
+  <div class="tiles"><a class="tile" href="#mercado"><span class="ic">🛒</span><b>Tienda</b><span>Ropa, monturas, dinos y mercado</span></a><a class="tile" href="#donar"><span class="ic">💝</span><b>Donar</b><span>Comprar AC y ACT</span></a><a class="tile" href="#juegos"><span class="ic">🎲</span><b>Juegos</b><span>Truco, cartas y más con AC</span></a><a class="tile" href="#party"><span class="ic">🤝</span><b>Party</b><span>+25% de vida y stamina juntos</span></a><a class="tile" href="#casamientos"><span class="ic">💍</span><b>Casamientos</b><span>Beneficios para los casados</span></a><a class="tile" href="#pueblo"><span class="ic">🏘️</span><b>El Pueblo</b><span>Los vecinos del server</span></a><a class="tile" href="#bases"><span class="ic">🏚️</span><b>Bases</b><span>Bases abandonadas y martillero</span></a><a class="tile" href="#buscadino"><span class="ic">📍</span><b>Buscar dinos</b><span>Dónde hay salvajes ahora</span></a></div>
+  <div class="tiles-t">El server</div>
+  <div class="tiles"><a class="tile" href="#novedades"><span class="ic">📰</span><b>Novedades</b><span>Lo último que se agregó</span></a><a class="tile" href="#eventos"><span class="ic">🎉</span><b>Eventos</b><span>Lo que se viene</span></a><a class="tile" href="#mapas"><span class="ic">🗺️</span><b>Mapa y campeones</b><span>Quién está jugando</span></a><a class="tile" href="#jugadores"><span class="ic">🏆</span><b>Jugadores</b><span>Rankings y tribus</span></a><a class="tile" href="#dinos"><span class="ic">🦖</span><b>Guía de tameo</b><span>Qué come cada dino</span></a><a class="tile" href="#info"><span class="ic">📜</span><b>Cómo entrar</b><span>IP, reglas y soporte</span></a></div>
+</div></section>
 <section id="campeones" data-tab="mapas"><div class="wrap">
   <h2>👑 Salón de campeones</h2>
   <p class="sub">Los mejores personajes de ArgentoPro ASA. Se actualiza solo mientras juegan.</p>
@@ -685,6 +783,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <h2>Mi cuenta</h2>
   <p class="sub">Vinculá tu personaje y hacé todo desde acá con botones: votar, comprar, vender, pedir kits y premios.</p>
   <div class="card" id="refBanner" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"></div>
+  <div class="card" id="subAviso" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"></div>
   <div class="card" id="loginBox">
     <ol class="steps"><li>Entrá al juego y escribí <code>/vincular</code> en el chat.</li><li>Te llega un código de 6 caracteres (dura 10 minutos).</li><li>Escribilo acá:</li></ol>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="linkCode" placeholder="Código, ej: A1B2C3" maxlength="6" style="text-transform:uppercase;width:200px"><button class="b2 p" onclick="doLink()">Vincular</button></div>
@@ -695,6 +794,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
       <p class="mut small" id="pinMsg"></p></div>
   </div>
   <div id="accBox" style="display:none">
+    <div class="subbar" id="subbar"><a href="#cuenta" data-s="resumen">👤 Resumen</a><a href="#mitribu" data-s="tribu">🏹 Mi tribu</a><a href="#buscar" data-s="buscar">🔎 Buscar en la tribu</a><a href="#cuenta-dinos" data-s="dinos">✅ Dinos y seguro</a><a href="#cuenta-mas" data-s="mas">💸 Vender, pagar y tickets</a></div>
     <div class="card" id="pinSet" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"><b>🔑 Creá tu código personal</b> (4 a 6 números). Si el navegador de Steam se olvida de tu sesión, entrás con tu nombre y este código, sin pedir otro <code>/vincular</code>.
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="Ej: 4821" style="width:150px"><button class="b2 p" onclick="savePin()">Guardar mi código</button></div>
       <p class="mut small" id="pinSetMsg"></p></div>
@@ -3303,7 +3403,7 @@ function renderEvents() {
   const c = e.challenge;
   $('evChallenge').innerHTML = c ? `Hoy: domá un <b style="color:var(--acc);font-size:18px">${esc(c.dino)}</b><br>${c.winners.length ? 'Ganó: <b>' + esc(c.winners[0]) + '</b>' + (c.winners.length > 1 ? ' · también: ' + c.winners.slice(1).map(esc).join(', ') : '') + '. Todavía podés ganar 50 AC.' : 'Nadie lo logró todavía: el primero gana <b>150 AC</b>.'}` : '';
   $('evHunter').innerHTML = e.hunterToday.length ? e.hunterToday.map((h, i) => `<li><span class="pos">${i + 1}</span><span class="nm">${esc(h.name)}</span><span class="val">${h.value}</span></li>`).join('') : '<li class="mut">Nadie tameó hoy todavía.</li>';
-  $('evBounties').innerHTML = e.bounties.length ? e.bounties.map((b, i) => `<li><span class="pos">${i + 1}</span><span class="nm">${esc(b.target)}</span><span class="val">${b.amount} <span class="small">AC</span></span></li>`).join('') : '<li class="mut">Nadie tiene precio por su cabeza... por ahora.</li>';
+  if ($('evBounties')) $('evBounties').innerHTML = e.bounties.length ? e.bounties.map((b, i) => `<li><span class="pos">${i + 1}</span><span class="nm">${esc(b.target)}</span><span class="val">${b.amount} <span class="small">AC</span></span></li>`).join('') : '<li class="mut">Nadie tiene precio por su cabeza... por ahora.</li>';
   const k = e.kings;
   $('evKings').innerHTML = k && k.list.length ? k.list.map(x => `<div class="card" style="text-align:center"><div class="mut small">${esc(x.title)}</div><div style="font:700 26px Oswald;color:var(--acc)">${esc(x.name)}</div><div class="small">${esc(x.value)}</div>${x.members ? '<div class="mut small">' + x.members.map(esc).join(', ') + '</div>' : ''}</div>`).join('')
     : '<div class="card"><p class="mut" style="margin:0">Los primeros reyes se coronan el próximo lunes a las 06:00. ¡Todavía estás a tiempo!</p></div>';
@@ -3615,10 +3715,41 @@ document.querySelectorAll('#rankTabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#rankTabs button').forEach(x => x.classList.toggle('on', x === b));
   rankKey = b.dataset.r; renderRank();
 });
-const TAB_OF = { casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
+
+// ===== panel de app: pestanias de Mi cuenta (29/11) =====
+const SUB_OF = { cuenta: 'resumen', mitribu: 'tribu', buscar: 'buscar', 'cuenta-dinos': 'dinos', 'cuenta-mas': 'mas' };
+const SUB_IDS = { tribu: ['tribeSel', 'peaceBan', 'myTribeMsgs', 'tChatBox', 'myRangos', 'myDiscord', 'myTAdmin', 'mySolic', 'myTp', 'myHex', 'myWars', 'myGuard', 'myMisiones'], buscar: ['myFind'], dinos: ['myDinoMap', 'myRevivir', 'mySeguro'], mas: ['sWhat', 'tType', 'refCode'] };
+(function marcarSubs() {
+  const box = document.getElementById('accBox'); if (!box) return;
+  for (const ch of box.children) if (ch.id !== 'subbar') ch.dataset.sub = 'resumen';
+  for (const [sub, ids] of Object.entries(SUB_IDS)) for (const id of ids) {
+    let el = document.getElementById(id); if (!el) continue;
+    while (el.parentElement && el.parentElement !== box) el = el.parentElement;
+    if (el.parentElement === box) el.dataset.sub = sub;
+  }
+})();
+function showSub(h) {
+  const sub = SUB_OF[h]; if (!sub) return;
+  document.querySelectorAll('#accBox > [data-sub]').forEach(el => el.classList.toggle('subhide', el.dataset.sub !== sub));
+  document.querySelectorAll('#subbar a').forEach(a => a.classList.toggle('on', a.dataset.s === sub));
+  const av = document.getElementById('subAviso'), dentro = document.getElementById('accBox')?.style.display !== 'none', nom = { tribu: 'ver tu tribu', buscar: 'buscar en los cajones de tu tribu', dinos: 'ver tus dinos por mapa', mas: 'vender, pagar o abrir un ticket' };
+  if (av) { av.style.display = (!dentro && nom[sub]) ? '' : 'none'; av.innerHTML = '<b>🔑 Para ' + (nom[sub] || '') + ' primero entrá a tu cuenta.</b> Es una sola vez: escribí <code>/vincular</code> en el juego, o entrá con tu nombre y tu código personal acá abajo.'; }
+  if (sub === 'buscar') setTimeout(() => document.querySelector('#myFind input')?.focus(), 200);
+}
+function marcarMenu(h) {
+  document.querySelectorAll('.side a, .bottombar a').forEach(a => { const t = (a.getAttribute('href') || '').slice(1); a.classList.toggle('on', t === h || (TAB_OF[t] && TAB_OF[t] === TAB_OF[h] && !SUB_OF[t] && !SUB_OF[h])); });
+  document.body.classList.remove('menu-open');
+}
+// saludo en el inicio cuando ya entro a su cuenta
+setInterval(() => {
+  const n = document.getElementById('accName')?.textContent?.trim(), on = document.getElementById('accBox')?.style.display !== 'none';
+  if (on && n) { $('subAviso').style.display = 'none'; $('iniHola').textContent = '👋 Hola, ' + n; $('iniCuentaBtn').textContent = '👤 Ir a mi cuenta'; $('tbCuenta').textContent = '👤 ' + n.split(' ')[0]; }
+}, 1500);
+const TAB_OF = { inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
 function showTab() {
-  const h = (location.hash || '#mapas').slice(1);
-  const tab = TAB_OF[h] || 'mapas';
+  const h = (location.hash || '#inicio').slice(1);
+  const tab = TAB_OF[h] || 'inicio';
+  showSub(h); marcarMenu(h);
   if (tab === 'jefes' && typeof loadJefes === 'function') loadJefes();
   if (tab === 'pueblo' && typeof loadPueblo === 'function') loadPueblo();
   if (tab === 'novedades') loadNovedades();
@@ -3632,7 +3763,7 @@ function showTab() {
   document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tabon', el.dataset.tab === tab));
   document.querySelectorAll('nav a[data-t]').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
   const target = document.getElementById(h);
-  if (target && target.dataset.tab && h !== tab) target.scrollIntoView(); else window.scrollTo(0, 0);
+  if (target && target.dataset.tab && h !== tab && !SUB_OF[h]) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', showTab); showTab();
 
@@ -3652,7 +3783,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202610281300';
+const WEB_VERSION = '202611291800';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
