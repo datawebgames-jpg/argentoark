@@ -1,14 +1,20 @@
 [
   {
     "fecha": "2026-11-29",
-    "titulo": "Buena gente N.1, casados más fuertes y carne que stackea",
+    "titulo": "Nidos con huevos, catalejo con ficha, romance de Argentavis y más",
     "nuevo": [
+      "NIDOS CON HUEVOS: hay nidos de Deinonychus, Dragón de roca, Wyvern (fuego, rayo y veneno) y Magmasaurio en las zonas donde viven. Cada nido tiene un huevo fecundado de nivel al azar (10 a 150). Si alguien se lo lleva, a la hora aparece otro de otro nivel. Siempre hay dinos salvajes de la especie cuidándolo.",
+      "CATALEJO CON FICHA: apuntá con el catalejo a un dino (salvaje o de tu tribu) y ves su ficha como HLN-A: nivel, sexo, stats con sus puntos, si algún stat es ALTO, y en los tameados las MUTACIONES (en qué stat mutó y cuánto mejoró) y el contador de mutaciones.",
+      "ROMANCE DE ARGENTAVIS: montado en tu Argentavis, pasá cerca de uno salvaje del otro sexo. Se enamora, viene a tu lado y a los 15 segundos sale un huevo fecundado en el inventario de tu Argentavis, con lo mejor de los dos. Pero cuidado: los Argentavis salvajes de la zona se ponen celosos y atacan.",
+      "PARTY: el líder (👑) puede sacar gente desde la página o con /party sacar <nombre>. Para salir: /salirparty. Estar en party con otro conectado da +25% de vida, stamina y fortaleza.",
       "BUENA GENTE N.1: el jugador con más likes del server carga +50% de peso y tiene +50% de fortaleza mientras siga primero. Los likes se ganan ayudando, saludando y siendo buena gente: los demás te los dan con /like <nombre> (uno por semana a cada jugador). Con /likes ves los tuyos y el top.",
-      "Casados: el dino que montan carga el doble (+100% de peso) y pega 50% más fuerte.",
+      "CASADOS: el dino que montan carga el doble (+100% de peso) y pega 50% más fuerte. Y solo los casados, cuando están juntos (a menos de 60 m), doman los dinos 5 veces más rápido.",
       "Carne prime: stackea de a 50 cruda y de a 250 cocinada. Carne de oveja: de a 50 cruda y de a 200 la chuleta cocinada.",
       "El pueblo saluda: cuando entra alguien, un vecino le da la bienvenida en el chat. Y cuando se va... el pueblo chusmea."
     ],
     "arreglado": [
+      "Premios de la página (Reclamar premio): el plano de montura no llegaba al inventario aunque decía que sí. Ya llega. A los que les pasó se les devolvió.",
+      "Party: cuando alguien salía, se lo seguía viendo con el hexágono. Ahora desaparece.",
       "Si cambia la IP del server, se reinicia solo para que se pueda entrar desde afuera sin \"tiempo de conexión expirado\"."
     ]
   },
