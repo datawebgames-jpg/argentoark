@@ -1817,6 +1817,7 @@ function pintarTrucoDesafio(d) {
 function loadJuegos() { juegosAcc('ver'); loadMesas(); ruInfo = null; renderRuleta(); bjSt = null; renderBJ(); }
 // ---------- Party con la tribu ----------
 function partyInv(n) { partyAcc('invitar', n); }
+function partySacar(n) { if (confirm('¿Sacar a ' + n + ' de la party? Deja de verte y de verlo en el mapa.')) partyAcc('sacar', n); }
 async function partyAcc(action, name) {
   const box = $('partyCont'), tok = getTok();
   if (!tok) { box.innerHTML = '<div class="card"><p>Para armar party tenés que <a href="#cuenta">vincular tu cuenta</a>.</p></div>'; return; }
@@ -1827,7 +1828,8 @@ async function partyAcc(action, name) {
   if (d.aviso) h += `<div class="card" style="border-color:var(--acc);margin-bottom:12px">${esc(d.aviso)}</div>`;
   if (d.invitacion) h += `<div class="card" style="margin-bottom:12px">📨 Te invitaron a una party. <button class="btn" onclick="partyAcc('aceptar')">Aceptar</button></div>`;
   h += `<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">Tu party${d.map ? ' en ' + esc(d.map) : ''}</h3>` + ((d.party || []).length
-    ? d.party.map(p => `<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><b style="min-width:140px">${esc(p.name)}</b><div style="flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.max(0, p.hp)}%;background:${p.hp < 30 ? '#e74c3c' : '#2ecc71'}"></div></div><span class="small">${p.hp < 0 ? 'muerto' : p.hp + '%'}</span></div>`).join('')
+    ? d.party.map(p => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0"><b style="min-width:140px">${p.lider ? '👑 ' : ''}${esc(p.name)}</b>${p.off ? '<span class="small mut" style="flex:1">desconectado</span>' : `<div style="flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.max(0, p.hp)}%;background:${p.hp < 30 ? '#e74c3c' : '#2ecc71'}"></div></div><span class="small">${p.hp < 0 ? 'muerto' : p.hp + '%'}</span>`}${d.lider && !p.lider ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partySacar(this.dataset.n)">Sacar</button>` : ''}</div>`).join('')
+      + `<p class="small mut" style="margin:8px 0 0">💪 En party (con otro conectado): +25% de vida, stamina y fortaleza.${d.lider ? ' Sos el 👑 líder: podés sacar a alguien.' : ''} En el juego: /salirparty para salir.</p>`
       + `<p style="margin:10px 0 0"><button class="btn" onclick="partyAcc('salir')">Salir de la party</button></p>`
     : '<p class="mut small" style="margin:0">No estás en ninguna party. Invitá a alguien de tu tribu.</p>') + '</div>';
   h += '<div class="card"><h3 style="margin:0 0 8px">Tu tribu</h3>' + ((d.mates || []).length ? d.mates.map(m => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line)">
