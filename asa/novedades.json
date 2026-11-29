@@ -1,5 +1,18 @@
 [
   {
+    "fecha": "2026-11-29",
+    "titulo": "Buena gente N.1, casados más fuertes y carne que stackea",
+    "nuevo": [
+      "BUENA GENTE N.1: el jugador con más likes del server carga +50% de peso y tiene +50% de fortaleza mientras siga primero. Los likes se ganan ayudando, saludando y siendo buena gente: los demás te los dan con /like <nombre> (uno por semana a cada jugador). Con /likes ves los tuyos y el top.",
+      "Casados: el dino que montan carga el doble (+100% de peso) y pega 50% más fuerte.",
+      "Carne prime: stackea de a 50 cruda y de a 250 cocinada. Carne de oveja: de a 50 cruda y de a 200 la chuleta cocinada.",
+      "El pueblo saluda: cuando entra alguien, un vecino le da la bienvenida en el chat. Y cuando se va... el pueblo chusmea."
+    ],
+    "arreglado": [
+      "Si cambia la IP del server, se reinicia solo para que se pueda entrar desde afuera sin \"tiempo de conexión expirado\"."
+    ]
+  },
+  {
     "fecha": "2026-11-28",
     "titulo": "Genesis en Ragnarok, PvE siempre y crossplay",
     "nuevo": [
