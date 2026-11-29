@@ -2920,6 +2920,18 @@ let fdData = null, fdCat = 'todo', fdMap = null, fdQ = '', fdOpen = null;
 const FD_CATS = [['todo', 'Todo'], ['materiales', 'Materiales'], ['monturas', 'Monturas'], ['planos', 'Planos'], ['armas', 'Armas'], ['armaduras', 'Armaduras'], ['consumibles', 'Consumibles'], ['estructuras', 'Estructuras']];
 const FD_ICON = { forja: '🔥', herreria: '🔨', fabricador: '⚙️', cajon: '📦', heladera: '❄️', dino: '🦖', torreta: '🎯', otro: '🏠' };
 const fdNorm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// el juego da los nombres en ingles: buscar en castellano tambien encuentra el nombre en ingles
+const FD_ES = { crio: 'cryopod', criopod: 'cryopod', herreria: 'smithy', yunque: 'smithy', forja: 'forge', fragua: 'forge', carne: 'meat', madera: 'wood', piedra: 'stone',
+  lingote: 'ingot', fibra: 'fiber', paja: 'thatch', cuero: 'hide', piel: 'pelt', pedernal: 'flint', silice: 'silica', perla: 'pearl', polimero: 'polymer', cristal: 'crystal',
+  obsidiana: 'obsidian', aceite: 'oil', petroleo: 'oil', polvora: 'gunpowder', chispa: 'sparkpowder', montura: 'saddle', silla: 'saddle', bala: 'bullet', municion: 'ammo',
+  flecha: 'arrow', semilla: 'seed', baya: 'berry', pescado: 'fish', huevo: 'egg', cemento: 'cementing', pasta: 'paste', elemento: 'element', quitina: 'chitin',
+  queratina: 'keratin', sal: 'salt', azufre: 'sulfur', arcilla: 'clay', medicina: 'medic', cama: 'bed', cajon: 'storage', baul: 'storage', heladera: 'refrigerator',
+  casco: 'helmet', pantalon: 'pants', botas: 'boots', guantes: 'gloves', pechera: 'shirt', escudo: 'shield', escopeta: 'shotgun', pistola: 'pistol',
+  ballesta: 'crossbow', arco: 'bow', lanza: 'spear', pico: 'pick', hacha: 'hatchet', antorcha: 'torch', cuerda: 'rope', tranquilizante: 'tranq', narcotico: 'narcotic',
+  estimulante: 'stimulant', fertilizante: 'fertilizer', abono: 'fertilizer', plano: 'blueprint', hongo: 'mushroom', cohete: 'rocket', granada: 'grenade',
+  hueso: 'bone', diente: 'tooth', colmillo: 'tooth', sangre: 'blood', miel: 'honey', leche: 'milk', pluma: 'feather', lana: 'wool', vidrio: 'glass', ladrillo: 'brick',
+  puerta: 'door', pared: 'wall', techo: 'roof', cimiento: 'foundation', rampa: 'ramp', escalera: 'ladder', reja: 'gate', porton: 'gate', comedero: 'trough' };
+const fdAlts = q => q.length < 3 ? [] : Object.entries(FD_ES).filter(([es]) => es.startsWith(q) || q.startsWith(es)).map(([, en]) => en);
 async function findLoad(fresh) {
   if (!$('myFind') || !getTok()) return;
   $('myFind').innerHTML = '<p class="mut">Buscando en los cajones de tu tribu...</p>';
@@ -2929,12 +2941,12 @@ async function findLoad(fresh) {
   findRender();
 }
 function findGroups(m) {
-  const q = fdNorm(fdQ.trim()), groups = new Map();
+  const q = fdNorm(fdQ.trim()), qAlt = fdAlts(q), groups = new Map();
   for (const r of m.items) {
     const [h, n, qty, cat, bp, eq, stack, rating, id] = r;
     if (fdCat !== 'todo' && cat !== fdCat) continue;
     const name = m.names[n] + (bp ? ' (plano)' : '');
-    if (q && !fdNorm(name).includes(q) && !fdNorm(m.holders[h][1]).includes(q)) continue;
+    if (q && !fdNorm(name).includes(q) && !fdNorm(m.holders[h][1]).includes(q) && !qAlt.some(x => fdNorm(name).includes(x))) continue;
     const g = groups.get(name) || { name, cat, total: 0, rows: [] };
     g.total += qty; g.rows.push({ h, qty, eq, stack, rating, id }); groups.set(name, g);
   }
