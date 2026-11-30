@@ -1246,7 +1246,7 @@ nav.topbar .logo{margin-right:auto}
 </div></section>
 <section id="engramas" data-tab="engramas"><div class="wrap">
   <h2>📘 Aprender engramas</h2>
-  <p class="sub">Acá podés aprender <b>cualquier engrama del juego</b>, también los que no te aparecen en la lista de engramas del juego (como la <b>Montura de Burrowbuck</b>, el conejo). Cada engrama cuesta <b>50 AC</b> y cada <b>montura 240 AC</b>. Tenés que estar <b>conectado en el juego</b>: lo aprendés al instante y ya lo podés fabricar. Si ya lo sabés, no se te cobra.</p>
+  <p class="sub">Acá podés aprender <b>cualquier engrama del juego</b>, también los que no te aparecen en la lista de engramas del juego (como la <b>Montura de Burrowbuck</b>, el conejo). Cada engrama cuesta <b>50 AC</b> y cada <b>montura 240 AC</b>. Los <b>Tek</b> que dan los jefes cuestan según la dificultad del jefe que los da: <b>Gamma 1.500 AC</b>, <b>Beta 4.000 AC</b> y <b>Alfa 8.000 AC</b> (los Tek que no da ningún jefe, 8.000 AC). Se respeta el nivel: si el engrama pide nivel 60, tenés que ser nivel 60. Tenés que estar <b>conectado en el juego</b>: lo aprendés al instante y ya lo podés fabricar. Si ya lo sabés, no se te cobra.</p>
   <div id="engBox"><p class="mut">Cargando engramas...</p></div>
 </div></section>
 <section id="party" data-tab="party"><div class="wrap">
@@ -1443,7 +1443,7 @@ async function comprarArma(set, tipo, btn) {
 
 // ---------- tienda de engramas ----------
 let engData = null, engQ = '', engG = 'todo', engSolo = false;
-const ENG_G = [['todo', 'Todo'], ['monturas', '🐴 Monturas'], ['armas', '🏹 Armas'], ['armaduras', '🛡️ Armaduras'], ['estructuras', '🏠 Estructuras'], ['consumibles', '🍖 Consumibles'], ['otros', '🔧 Otros'], ['aspectos', '🎭 Aspectos y disfraces']];
+const ENG_G = [['todo', 'Todo'], ['tek', '⚡ Tek (de jefes)'], ['monturas', '🐴 Monturas'], ['armas', '🏹 Armas'], ['armaduras', '🛡️ Armaduras'], ['estructuras', '🏠 Estructuras'], ['consumibles', '🍖 Consumibles'], ['otros', '🔧 Otros'], ['aspectos', '🎭 Aspectos y disfraces']];
 async function loadEngramas() {
   const box = $('engBox'); if (!box) return;
   if (!getTok()) { box.innerHTML = '<p class="mut">Para aprender engramas entrá primero a <a href="#cuenta">Mi cuenta</a>.</p>'; return; }
@@ -1455,18 +1455,18 @@ async function loadEngramas() {
 function engRender() {
   const box = $('engBox'), D = engData; if (!box || !D) return;
   const q = fdNorm(engQ.trim());
-  const L = D.items.map((x, i) => ({ i, item: x[0], n: x[1], en: x[2], g: x[3], nivel: x[4], precio: x[5], ya: D.tiene ? D.tiene[i] === '1' : false }))
-    .filter(x => (engG === 'todo' || x.g === engG) && (!engSolo || !x.ya) && (!q || fdNorm(x.n).includes(q) || fdNorm(x.en).includes(q)))
+  const L = D.items.map((x, i) => ({ i, item: x[0], n: x[1], en: x[2], g: x[3], nivel: x[4], precio: x[5], jefe: x[7], ya: D.tiene ? D.tiene[i] === '1' : false }))
+    .filter(x => (engG === 'todo' || x.g === engG) && (!engSolo || !x.ya) && fdCoincide(q, x.n, x.en))
     .sort((a, b) => a.ya - b.ya || a.n.localeCompare(b.n));
   const shown = L.slice(0, 150);
-  box.innerHTML = (D.conectado ? `<p class="small">Tenés <b>${(D.saldo || 0).toLocaleString('es-AR')} AC</b>. Ya sabés ${[...D.tiene].filter(c => c === '1').length} de ${D.items.length} engramas.</p>`
+  box.innerHTML = (D.conectado ? `<p class="small">Sos <b>nivel ${D.nivel || '?'}</b> y tenés <b>${(D.saldo || 0).toLocaleString('es-AR')} AC</b>. Ya sabés ${[...D.tiene].filter(c => c === '1').length} de ${D.items.length} engramas.</p>`
       : `<p class="small" style="color:#f5b041">⚠️ No estás conectado en el juego: podés mirar la lista, pero para aprender tenés que entrar al server. Tenés <b>${(D.saldo || 0).toLocaleString('es-AR')} AC</b>.</p>`)
     + `<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="engQ" placeholder="Buscar: burrowbuck, rex, cimiento, rifle..." value="${esc(engQ)}" oninput="engQ=this.value;engRender();setTimeout(()=>{const e=$('engQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)},0)" style="flex:1;min-width:200px">`
     + `<label class="small" style="display:flex;align-items:center;gap:4px"><input type="checkbox" ${engSolo ? 'checked' : ''} onchange="engSolo=this.checked;engRender()"> Solo los que no tengo</label><button onclick="loadEngramas()" style="font-size:12px">↻</button></div>`
     + '<div class="eng-f">' + ENG_G.map(([v, t]) => `<button class="${engG === v ? 'on' : ''}" onclick="engG='${v}';engRender()">${t}</button>`).join('') + '</div>'
     + (L.length ? '' : '<p class="mut">No hay engramas con eso.</p>')
-    + '<div class="eng-l">' + shown.map(x => `<div class="eng-i${x.ya ? ' ya' : ''}"><div class="nm"><b>${esc(x.n)}</b><small>${x.n !== x.en ? esc(x.en) + ' · ' : ''}nivel ${x.nivel}</small></div>`
-      + (x.ya ? '<span class="ok">✔ Lo sabés</span>' : `<button onclick="engComprar(this, '${esc(x.item)}')">${x.precio} AC</button>`) + '</div>').join('') + '</div>'
+    + '<div class="eng-l">' + shown.map(x => `<div class="eng-i${x.ya ? ' ya' : ''}"><div class="nm"><b>${esc(x.n)}</b><small>${x.n !== x.en ? esc(x.en) + ' · ' : ''}${D.conectado && !x.ya && D.nivel && D.nivel < x.nivel ? '<span style="color:#e74c3c">pide nivel ' + x.nivel + '</span>' : 'nivel ' + x.nivel}${x.jefe ? ' · jefe ' + ({ gamma: 'Gamma', beta: 'Beta', alfa: 'Alfa' })[x.jefe] : ''}</small></div>`
+      + (x.ya ? '<span class="ok">✔ Lo sabés</span>' : D.conectado && D.nivel && D.nivel < x.nivel ? `<button disabled title="Te falta nivel">Nivel ${x.nivel}</button>` : `<button onclick="engComprar(this, '${esc(x.item)}')">${x.precio.toLocaleString('es-AR')} AC</button>`) + '</div>').join('') + '</div>'
     + (L.length > shown.length ? `<p class="mut small">Hay ${L.length - shown.length} más: escribí en el buscador para encontrarlos.</p>` : '');
 }
 async function engComprar(btn, item) {
@@ -3131,6 +3131,40 @@ const FD_ES = { crio: 'cryopod', criopod: 'cryopod', herreria: 'smithy', yunque:
   estimulante: 'stimulant', fertilizante: 'fertilizer', abono: 'fertilizer', plano: 'blueprint', hongo: 'mushroom', cohete: 'rocket', granada: 'grenade',
   hueso: 'bone', diente: 'tooth', colmillo: 'tooth', sangre: 'blood', miel: 'honey', leche: 'milk', pluma: 'feather', lana: 'wool', vidrio: 'glass', ladrillo: 'brick',
   puerta: 'door', pared: 'wall', techo: 'roof', cimiento: 'foundation', rampa: 'ramp', escalera: 'ladder', reja: 'gate', porton: 'gate', comedero: 'trough' };
+
+// sinonimos: cada grupo son palabras que quieren decir lo mismo (castellano de aca, el del juego en espanol y el ingles).
+// Si escribis cualquiera, busca por todas: "silex" encuentra el Pedernal (Flint), "cuero" la Piel (Hide), etc.
+const FD_SIN = [
+  'flint pedernal silex', 'hide piel cuero', 'pelt pelaje', 'fiber fibra', 'thatch paja', 'wood madera lena', 'stone piedra roca', 'metal hierro mineral',
+  'ingot lingote', 'crystal cristal', 'obsidian obsidiana', 'oil petroleo aceite', 'gasoline nafta gasolina', 'polymer polimero', 'cementing cemento cementacion',
+  'chitin quitina', 'keratin queratina', 'sparkpowder chispa', 'gunpowder polvora', 'charcoal carbon', 'electronics electronica', 'silica silice',
+  'pearl perla', 'element elemento', 'sulfur azufre', 'clay arcilla', 'sand arena', 'salt sal', 'silk seda', 'meat carne', 'fish pescado pez',
+  'berry baya', 'mejoberry mejobaya', 'narcoberry narcobaya', 'stimberry estimbaya', 'tintoberry tintobaya', 'amarberry amarbaya', 'azulberry azulbaya',
+  'narcotic narcotico', 'stimulant estimulante', 'seed semilla', 'egg huevo', 'saddle montura silla', 'blueprint plano', 'bullet bala', 'ammo municion',
+  'arrow flecha', 'dart dardo', 'cryopod crio criopod criopodo', 'fertilizer fertilizante abono', 'feces caca popo', 'honey miel', 'wool lana',
+  'feather pluma', 'bone hueso', 'tooth diente colmillo', 'rope soga cuerda', 'torch antorcha', 'storage cajon baul caja', 'refrigerator heladera nevera',
+  'smithy herreria yunque', 'forge forja fragua', 'fabricator fabricador', 'gloves guantes', 'gauntlets guantes', 'boots botas', 'helmet casco',
+  'shirt pechera camisa', 'chestpiece pechera', 'pants pantalon', 'leggings pantalon', 'shield escudo', 'shotgun escopeta', 'pistol pistola', 'crossbow ballesta',
+  'bow arco', 'spear lanza', 'pick pico', 'hatchet hacha', 'sword espada', 'tranq tranquilizante tranqui', 'kibble croqueta', 'blood sangre',
+  'raw crudo cruda', 'cooked cocido cocida cocinada', 'spoiled podrida podrido', 'jerky charqui', 'foundation cimiento', 'wall pared', 'ceiling techo',
+  'roof techo', 'door puerta', 'ramp rampa', 'ladder escalera', 'gate porton reja', 'trough comedero', 'mushroom hongo', 'flower flor', 'milk leche',
+  'glass vidrio', 'brick ladrillo', 'grenade granada', 'rocket cohete', 'bed cama', 'medical medicina medic', 'water agua', 'skin aspecto',
+].map(g => g.split(' '));
+// palabra -> todas las formas de decirla (incluye las de FD_ES)
+function fdFormas(w) {
+  if (w.length < 3) return [w];
+  const out = new Set([w]);
+  for (const g of FD_SIN) if (g.some(t => t.startsWith(w) || (t.length >= 4 && w.startsWith(t)))) g.forEach(t => out.add(t));
+  for (const [es, en] of Object.entries(FD_ES)) if (es.startsWith(w) || w.startsWith(es)) out.add(en);
+  return [...out];
+}
+// busca en el nombre en castellano, en el de ingles y donde esta: tienen que estar todas las palabras (en cualquier idioma)
+function fdCoincide(q, ...textos) {
+  if (!q) return true;
+  const T = textos.map(t => fdNorm(t || '')).join(' | ');
+  if (T.includes(q)) return true;
+  return q.split(/\s+/).filter(Boolean).every(w => fdFormas(w).some(f => T.includes(f)));
+}
 const fdAlts = q => q.length < 3 ? [] : Object.entries(FD_ES).filter(([es]) => es.startsWith(q) || q.startsWith(es)).map(([, en]) => en);
 async function findLoad(fresh) {
   if (!$('myFind') || !getTok()) return;
@@ -3146,9 +3180,9 @@ function findGroups(m) {
     const [h, n, qty, cat, bp, eq, stack, rating, id] = r;
     if (fdCat !== 'todo' && cat !== fdCat) continue;
     const name = m.names[n] + (bp ? ' (plano)' : '');
-    const nEn = fdNorm((m.en || [])[n] || '');
-    if (q && !fdNorm(name).includes(q) && !nEn.includes(q) && !fdNorm(m.holders[h][1]).includes(q) && !qAlt.some(x => fdNorm(name).includes(x) || nEn.includes(x))) continue;
-    const g = groups.get(name) || { name, cat, total: 0, rows: [] };
+    const en = (m.en || [])[n] || '';
+    if (q && !fdCoincide(q, name, en, m.holders[h][1], m.holders[h][3])) continue;
+    const g = groups.get(name) || { name, en: en && fdNorm(en) !== fdNorm(m.names[n]) ? en + (bp ? ' (blueprint)' : '') : '', cat, total: 0, rows: [] };
     g.total += qty; g.rows.push({ h, qty, eq, stack, rating, id }); groups.set(name, g);
   }
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -3159,13 +3193,13 @@ function findRender() {
   const hold = i => m.holders[i];
   const where = i => { const h = hold(i); return `${FD_ICON[h[2]] || '🏠'} <b>${esc(h[1])}</b>${h[1] !== h[3] ? ` <span class="mut">(${esc(h[3])})</span>` : ''}${h[4] != null ? ` <span class="mut">· ${h[4]}, ${h[5]}</span>` : ''}`; };
   let html = `<p class="mut" style="margin:0 0 8px">Tribu <b>${esc(R.tribe)}</b>. Solo vos y tu tribu ven esto. Los baúles privados no aparecen.</p>`
-    + `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><input id="fdQ" placeholder="Buscar: metal, montura rex, plano..." value="${esc(fdQ)}" oninput="fdQ=this.value;findRender();setTimeout(()=>{const e=$('fdQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)},0)" style="flex:1;min-width:180px">`
+    + `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><input id="fdQ" placeholder="Buscar en castellano o inglés: pedernal, silex, flint, montura rex..." value="${esc(fdQ)}" oninput="fdQ=this.value;findRender();setTimeout(()=>{const e=$('fdQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)},0)" style="flex:1;min-width:180px">`
     + `<button onclick="findLoad(true)" style="font-size:12px">↻ Actualizar</button></div>`
     + (R.maps.length > 1 ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">' + R.maps.map(x => `<button onclick="fdMap='${x.id}';fdOpen=null;findRender()" style="font-size:12px;padding:4px 10px;${x.id === fdMap ? 'background:#e67e22;color:#fff' : ''}">${esc(x.name)}</button>`).join('') + '</div>' : '')
     + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + FD_CATS.map(([v, t]) => `<button onclick="fdCat='${v}';fdOpen=null;findRender()" style="font-size:12px;padding:3px 8px;${fdCat === v ? 'background:#2980b9;color:#fff' : ''}">${t}</button>`).join('') + '</div>';
   if (!groups.length) html += '<p class="mut">No encontramos nada con eso en este mapa.</p>';
   html += shown.map((g, gi) => `<details style="background:#0002;border-radius:6px;padding:6px 8px;margin-bottom:4px" ${fdOpen === g.name ? 'open' : ''} ontoggle="if(this.open)fdOpen=${esc(JSON.stringify(g.name))}">
-      <summary style="cursor:pointer"><b>${esc(g.name)}</b> <span class="mut">· ${g.total.toLocaleString('es-AR')} en ${g.rows.length} lugar${g.rows.length > 1 ? 'es' : ''}</span></summary>
+      <summary style="cursor:pointer"><b>${esc(g.name)}</b>${g.en ? ` <span class="mut small">(${esc(g.en)})</span>` : ''} <span class="mut">· ${g.total.toLocaleString('es-AR')} en ${g.rows.length} lugar${g.rows.length > 1 ? 'es' : ''}</span></summary>
       ${g.rows.map((r, ri) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #fff1">
         <span style="flex:1;min-width:200px">${where(r.h)} — ${r.stack ? r.qty.toLocaleString('es-AR') : (r.rating ? 'calidad ' + r.rating : '1')}${r.eq ? ' <span class="mut">(puesto)</span>' : ''}</span>
         ${r.eq ? '' : `<button style="font-size:12px;padding:3px 8px" onclick="findMoveForm('${gi}_${ri}', ${r.h}, '${r.id}', ${r.stack}, ${r.qty})">Trasladar</button>`}
@@ -3939,7 +3973,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301900';
+const WEB_VERSION = '202611302000';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
