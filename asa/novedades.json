@@ -1,8 +1,10 @@
 [
   {
     "fecha": "2026-11-30",
-    "titulo": "Tienda de engramas, jefes desde la página, dragones de evento, página nueva y mapa más ordenado",
+    "titulo": "Jefes en la arena (Dragón y titanes), defensa con oleadas, engramas, cría x10 y más",
     "nuevo": [
+      "⚔️ JEFES EN LA ARENA: al invocar un jefe desde la página, vos y los que estén a 150 m van a la arena del Dios de Argento (si van montados, con su dino). El jefe sale en su versión real Gamma, Beta o Alfa (la que da los engramas Tek). Hay 40 minutos; al terminar vuelven todos adonde estaban. Ya se pueden: Araña, Megapithecus, Manticora, DRAGÓN y los TITANES de Extinción (Desierto, Bosque, Hielo y Rey Titán).",
+      "🛰️ DEFENSA CON OLEADAS (página > Invocar jefes, o /oleada azul en el chat): como la caja orbital de Extinción. Pedís la protección del Dios de Argento donde estás parado y vienen oleadas de dinos CORRUPTOS. Quédense cerca (80 m) y mátenlas todas. Cajas: Azul 300 AC, Amarilla 800, Roja 1.500 y Morada 3.000. Premio para CADA defensor: de 300 a 3.000 AC y de 10 a 120 Element.",
       "📘 APRENDER ENGRAMAS en la página (menú > Aprender engramas): están TODOS los engramas del juego, también los que no aparecen en la lista del juego, como la MONTURA DE BURROWBUCK (el conejo). Cada engrama 50 AC y cada montura 240 AC. Los TEK: los que dan los jefes Gamma 1.500 AC, Beta 4.000 AC y Alfa 8.000 AC; los demás Tek (teletransportador, transmisor, hoversail y todos) 8.000 AC. Se respeta el nivel que pide cada engrama. Tenés que estar conectado: lo aprendés al instante.",
       "🍼 CRÍA x10: los huevos nacen 10 veces más rápido, los bebés crecen 10 veces más rápido y se pueden volver a cruzar mucho antes.",
       "🥚 MIS DINOS INCUBANDO Y BEBÉS (página > Mis dinos): por mapa, tus huevos fecundados (en el piso, en la incubadora o guardados) y tus bebés. Te dice si tienen MUTACIÓN, en qué estadística, y si SIRVEN para criar (VALE ORO si mutó en Vida o Daño).",
@@ -21,6 +23,7 @@
       "⬡ MISIONES DE HEXÁGONOS: las de Noglin, Stryder y Astrodelphis (de Genesis 2, que no están en ASA) cambiaron por X-Rex, X-Yutyrannus y X-Spino."
     ],
     "arreglado": [
+      "Se caía el server al hacer aparecer algunos jefes y dinos (el Dragón, el Stego y el Giga corruptos). Era un error nuestro al leer la vida del dino: ya está arreglado.",
       "Se sacaron del mapa los dinos de Genesis 2 que todavía no existen en ASA (Stryder y otros): aparecían bugueados.",
       "Se sacaron los dinos grandes que salían dentro de las cuevas (dragones, giganotos y otros).",
       "Invocar jefes en la página decía \"no se pudo conectar\". Ya anda.",
