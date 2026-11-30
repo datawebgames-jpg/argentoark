@@ -647,7 +647,7 @@ nav.topbar .logo{margin-right:auto}
   <div id="iniOnline" style="margin-bottom:20px"><p class="mut small">Cargando...</p></div>
   <a class="ini-busca" href="#buscar"><span class="ic">🔎</span><div><b>Buscar en mi tribu</b><span>Encontrá materiales, monturas, planos y armas en todos los cajones, forjas y fabricadores de tu tribu.</span></div></a>
   <div class="tiles-t">Mi cuenta</div>
-  <div class="tiles"><a class="tile" href="#cuenta"><span class="ic">👤</span><b>Mi cuenta</b><span>Saldo, kits, premios y logros</span></a><a class="tile" href="#mitribu"><span class="ic">🏹</span><b>Mi tribu</b><span>Chat, mensajes, rangos y misiones</span></a><a class="tile" href="#cuenta-dinos"><span class="ic">✅</span><b>Dinos por mapa</b><span>Cuántos dinos tiene tu tribu</span></a><a class="tile" href="#misdinos"><span class="ic">🦖</span><b>Mis dinos</b><span>Ficha y stats de cada uno</span></a><a class="tile" href="#cuenta-mas"><span class="ic">💸</span><b>Vender y pagar</b><span>Publicar, pagar, tickets, invitar</span></a><a class="tile" href="#maestrias"><span class="ic">🎖️</span><b>Maestrías</b><span>Subí tus oficios</span></a></div>
+  <div class="tiles"><a class="tile" href="#cuenta"><span class="ic">👤</span><b>Mi cuenta</b><span>Saldo, kits, premios y logros</span></a><a class="tile" href="#mitribu"><span class="ic">🏹</span><b>Mi tribu</b><span>Chat, mensajes, rangos y misiones</span></a><a class="tile" href="#cuenta-dinos"><span class="ic">🥚</span><b>Mis dinos incubando</b><span>Huevos y bebés con mutaciones</span></a><a class="tile" href="#misdinos"><span class="ic">🦖</span><b>Mis dinos</b><span>Ficha y stats de cada uno</span></a><a class="tile" href="#cuenta-mas"><span class="ic">💸</span><b>Vender y pagar</b><span>Publicar, pagar, tickets, invitar</span></a><a class="tile" href="#maestrias"><span class="ic">🎖️</span><b>Maestrías</b><span>Subí tus oficios</span></a></div>
   <div class="tiles-t">Tienda y juegos</div>
   <div class="tiles"><a class="tile" href="#mercado"><span class="ic">🛒</span><b>Tienda</b><span>Ropa, monturas, dinos y mercado</span></a><a class="tile" href="#donar"><span class="ic">💝</span><b>Donar</b><span>Comprar AC y ACT</span></a><a class="tile" href="#jefes"><span class="ic">👑</span><b>Invocar jefes</b><span>Araña, gorila y dragón con tu ofrenda</span></a><a class="tile" href="#juegos"><span class="ic">🎲</span><b>Juegos</b><span>Truco, cartas y más con AC</span></a><a class="tile" href="#party"><span class="ic">🤝</span><b>Party</b><span>+25% de vida y stamina juntos</span></a><a class="tile" href="#casamientos"><span class="ic">💍</span><b>Casamientos</b><span>Beneficios para los casados</span></a><a class="tile" href="#pueblo"><span class="ic">🏘️</span><b>El Pueblo</b><span>Los vecinos del server</span></a><a class="tile" href="#bases"><span class="ic">🏚️</span><b>Bases</b><span>Bases abandonadas y martillero</span></a><a class="tile" href="#buscadino"><span class="ic">📍</span><b>Buscar dinos</b><span>Dónde hay salvajes ahora</span></a></div>
   <div class="tiles-t">El server</div>
@@ -825,7 +825,7 @@ nav.topbar .logo{margin-right:auto}
       <p class="mut small" id="pinMsg"></p></div>
   </div>
   <div id="accBox" style="display:none">
-    <div class="subbar" id="subbar"><a href="#cuenta" data-s="resumen">👤 Resumen</a><a href="#mitribu" data-s="tribu">🏹 Mi tribu</a><a href="#buscar" data-s="buscar">🔎 Buscar en la tribu</a><a href="#cuenta-dinos" data-s="dinos">✅ Dinos y seguro</a><a href="#cuenta-mas" data-s="mas">💸 Vender, pagar y tickets</a></div>
+    <div class="subbar" id="subbar"><a href="#cuenta" data-s="resumen">👤 Resumen</a><a href="#mitribu" data-s="tribu">🏹 Mi tribu</a><a href="#buscar" data-s="buscar">🔎 Buscar en la tribu</a><a href="#cuenta-dinos" data-s="dinos">🥚 Incubando y seguro</a><a href="#cuenta-mas" data-s="mas">💸 Vender, pagar y tickets</a></div>
     <div class="card" id="pinSet" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"><b>🔑 Creá tu código personal</b> (4 a 6 números). Si el navegador de Steam se olvida de tu sesión, entrás con tu nombre y este código, sin pedir otro <code>/vincular</code>.
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="Ej: 4821" style="width:150px"><button class="b2 p" onclick="savePin()">Guardar mi código</button></div>
       <p class="mut small" id="pinSetMsg"></p></div>
@@ -4006,7 +4006,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611302200';
+const WEB_VERSION = '202611302205';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
