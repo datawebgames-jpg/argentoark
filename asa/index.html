@@ -588,7 +588,7 @@ nav.topbar .logo{margin-right:auto}
   <a href="#cuenta"><span class="ic">👤</span>Mi cuenta</a>
   <a href="#mitribu"><span class="ic">🏹</span>Mi tribu</a>
   <a href="#buscar" class="dest"><span class="ic">🔎</span>Buscar en mi tribu</a>
-  <a href="#cuenta-dinos"><span class="ic">✅</span>Mis dinos por mapa</a>
+  <a href="#cuenta-dinos"><span class="ic">🥚</span>Mis dinos incubando</a>
   <a href="#cuenta-mas"><span class="ic">💸</span>Vender, pagar y tickets</a>
   <div class="sg">Tienda</div>
   <a href="#mercado" data-t="mercado"><span class="ic">🛒</span>Tienda y mercado</a>
@@ -850,7 +850,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#5865f2;background:radial-gradient(circle at 0% 0%,rgba(88,101,242,.18),rgba(0,0,0,0) 60%)"><h3 style="font-size:19px;margin-bottom:8px">💬 Canal de Discord de la tribu</h3><div id="myDiscord" class="small"></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#9b59b6"><h3 style="font-size:19px;margin-bottom:8px">🔑 Permisos para invitar a la tribu</h3><div id="myTAdmin" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2ecc71"><h3 style="font-size:19px;margin-bottom:8px">🤝 Unirme a una tribu · solicitudes</h3><div id="mySolic" class="small"></div></div>
-    <div class="card" style="margin-bottom:14px;border-color:#27ae60"><h3 style="font-size:19px;margin-bottom:8px">✅ Mis dinos por mapa</h3><div id="myDinoMap" class="small"><p class="mut">Cargando...</p></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#27ae60"><h3 style="font-size:19px;margin-bottom:8px">🥚 Mis dinos incubando y bebés</h3><p class="mut small" style="margin:0 0 8px">Por mapa: tus huevos fecundados (en el piso, en la incubadora o guardados) y tus bebés. Te dice si tienen <b>mutación</b>, en qué estadística y si <b>sirven</b> para criar. La cría está <b>x10</b>.</p><div id="myDinoMap"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🔷 Hexágonos de HLN-A</h3><div id="myHex" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e67e22"><h3 style="font-size:19px;margin-bottom:8px">🔎 Buscador de la tribu</h3><div id="myFind" class="small"><p class="mut" style="margin:0 0 8px">Buscá materiales, monturas, planos y armas en los cajones, forjas, herrerías, fabricadores y dinos de tu tribu. Trasladalos a donde quieras y mirá quién sacó qué.</p><button onclick="findLoad()">Abrir el buscador</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2980b9"><h3 style="font-size:19px;margin-bottom:8px">📍 Ir a un compañero de tribu</h3><div id="myTp" class="small"><p class="mut">Cargando...</p></div></div>
@@ -2925,7 +2925,8 @@ function campIr(tab, re, then) {
 
 // ---------- incubando y bebes ----------
 async function loadCria() {
-  const box = $('mdCria'); if (!box) return;
+  const cajas = ['mdCria', 'myDinoMap'].map(id => $(id)).filter(Boolean); if (!cajas.length) return;
+  const box = { set innerHTML(h) { cajas.forEach(c => c.innerHTML = h); } };
   if (!getTok()) { box.innerHTML = '<p>Primero entrá en <a href="#cuenta">Mi cuenta</a> con tu personaje.</p>'; return; }
   box.innerHTML = '<p class="mut small">Buscando huevos y bebés de tu tribu...</p>';
   let r; try { r = await post('incubando', { token: getTok() }); } catch { box.innerHTML = '<p class="mut small">No se pudo conectar.</p>'; return; }
@@ -3093,7 +3094,8 @@ function renderWanted() {
 }
 // ---------- dinos por mapa (checklist) ----------
 let dmData = null, dmSel = null, dmFilter = 'todos';
-async function loadDinoMap() {
+async function loadDinoMap() { loadCria(); }
+async function loadDinoMapViejo() {
   if (!$('myDinoMap') || !getTok()) return;
   try { dmData = await post('dinomapas', { token: getTok() }); } catch { $('myDinoMap').innerHTML = '<p class="mut">No se pudo conectar con el server.</p>'; return; }
   renderDinoMap();
@@ -3910,7 +3912,7 @@ function showSub(h) {
   const sub = SUB_OF[h]; if (!sub) return;
   document.querySelectorAll('#accBox > [data-sub]').forEach(el => el.classList.toggle('subhide', el.dataset.sub !== sub));
   document.querySelectorAll('#subbar a').forEach(a => a.classList.toggle('on', a.dataset.s === sub));
-  const av = document.getElementById('subAviso'), dentro = document.getElementById('accBox')?.style.display !== 'none', nom = { tribu: 'ver tu tribu', buscar: 'buscar en los cajones de tu tribu', dinos: 'ver tus dinos por mapa', mas: 'vender, pagar o abrir un ticket' };
+  const av = document.getElementById('subAviso'), dentro = document.getElementById('accBox')?.style.display !== 'none', nom = { tribu: 'ver tu tribu', buscar: 'buscar en los cajones de tu tribu', dinos: 'ver tus dinos incubando y bebés', mas: 'vender, pagar o abrir un ticket' };
   if (av) { av.style.display = (!dentro && nom[sub]) ? '' : 'none'; av.innerHTML = '<b>🔑 Para ' + (nom[sub] || '') + ' primero entrá a tu cuenta.</b> Es una sola vez: escribí <code>/vincular</code> en el juego, o entrá con tu nombre y tu código personal acá abajo.'; }
   if (sub === 'buscar') setTimeout(() => document.querySelector('#myFind input')?.focus(), 200);
 }
@@ -4004,7 +4006,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611302100';
+const WEB_VERSION = '202611302200';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
@@ -4141,7 +4143,7 @@ body.juego #jg{display:grid;grid-template-columns:220px 1fr;grid-template-rows:a
     { id: 'casamiento', i: '💍', t: 'Casamientos', d: 'Casarse con la ceremonia del Padre, regalos y los casados de Argento', login: true, move: () => cards(/Casamientos/), open: () => { if (typeof loadCasa === 'function') loadCasa(); } },
     { id: 'buscador', i: '🔎', t: 'Buscador', d: 'Dónde está cada cosa de la tribu, trasladar y quién usó qué', login: true, move: () => cards(/Buscador de la tribu/), open: () => { if (typeof fdData !== 'undefined' && !fdData && typeof findLoad === 'function') findLoad(); } },
     { id: 'viajar', i: '📍', t: 'Viajar', d: 'Teleport a casa y zona segura (a tus compañeros: en Mi tribu)', login: true, move: () => cards(/Teleport a casa/) },
-    { id: 'dinos', i: '🦖', t: 'Mis dinos', d: 'Dónde están, revivir caídos y seguro', login: true, move: () => cards(/Mis dinos por mapa|Dinos ca.dos|Seguro de dinos/) },
+    { id: 'dinos', i: '🥚', t: 'Mis dinos incubando', d: 'Huevos y bebés con mutaciones, revivir caídos y seguro', login: true, move: () => cards(/Mis dinos incubando|Dinos ca.dos|Seguro de dinos/) },
     { id: 'stats', i: '📊', t: 'Stats de dinos', d: 'Ranking de tu tribu por vida, daño, peso... y la ficha de cada dino: padres, mutaciones y si conviene criarlo', login: true, move: () => [$('mdStats'), $('mdCont')], open: () => { if (typeof loadMisDinos === 'function') loadMisDinos(); } },
     { id: 'pueblo', i: '🏘️', t: 'El Pueblo', d: 'La gente del pueblito, sus misiones y qué opinan del Monarca', move: () => [$('puebloCont')], open: () => { if (typeof loadPueblo === 'function') loadPueblo(); } },
     { id: 'novedades', i: '📰', t: 'Novedades', d: 'Lo nuevo y lo arreglado, por fecha', move: () => [$('novCont')], open: () => loadNovedades() },
