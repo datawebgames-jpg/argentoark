@@ -562,6 +562,14 @@ nav.topbar .logo{margin-right:auto}
 .eng-i .nm{flex:1;min-width:0}.eng-i .nm b{display:block;font-size:14.5px}.eng-i .nm small{color:var(--mut);font-size:12px}
 .eng-i.ya{opacity:.55}.eng-i .ok{color:#46c46a;font-weight:700;font-size:13px;white-space:nowrap}
 .eng-i button{white-space:nowrap;font-size:13px;padding:6px 10px}
+
+/* incubando y bebes (30/11) */
+.cr-m{margin:14px 0 6px;font:700 17px Inter,sans-serif}
+.cr-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.cr-i{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}
+.cr-i.oro{border-left-color:#f1c40f}.cr-i.sirve{border-left-color:#2ecc71}.cr-i.poco{border-left-color:#e67e22}
+.cr-i b{font-size:15px}.cr-i small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.cr-i .nt{margin-top:6px;font-size:13px}.cr-i.oro .nt{color:#f7dc6f}.cr-i.sirve .nt{color:#7dcea0}
 </style>
 </head>
 <body>
@@ -1156,6 +1164,9 @@ nav.topbar .logo{margin-right:auto}
   <p class="sub">Ranking de los dinos de tu tribu por estadística (puntos salvajes, lo que heredan las crías). Tocá un dino para ver su ficha: estadísticas, padres, en qué mutó, si conviene criarlo y con quién. Tenés que estar <b>conectado en el juego</b> en el mapa donde están tus dinos.</p>
   <div class="acts" id="mdStats" style="margin:8px 0"></div>
   <div id="mdCont"><p class="mut small">Cargando...</p></div>
+  <h2 style="margin-top:28px">🥚 Mis dinos incubando y bebés</h2>
+  <p class="sub">Los huevos fecundados de tu tribu (en el piso, en la incubadora o guardados) y los bebés, separados por mapa. Te dice si tienen <b>mutación</b>, en qué estadística y si <b>sirven</b> para criar. La cría está <b>x10</b>.</p>
+  <div id="mdCria"><p class="mut small">Cargando...</p></div>
 </div></section>
 
 <section id="maestrias" data-tab="maestrias"><div class="wrap">
@@ -1988,6 +1999,7 @@ function pintarTrucoDesafio(d) {
 function loadJuegos() { juegosAcc('ver'); loadMesas(); ruInfo = null; renderRuleta(); bjSt = null; renderBJ(); }
 // ---------- Party con la tribu ----------
 function partyInv(n) { partyAcc('invitar', n); }
+function partyIr(n) { if (confirm('¿Ir al lado de ' + n + '? Cuesta 200 AC y a los 20 segundos te lleva. Si vas montado, va tu dino también.')) partyAcc('ir', n); }
 function partySacar(n) { if (confirm('¿Sacar a ' + n + ' de la party? Deja de verte y de verlo en el mapa.')) partyAcc('sacar', n); }
 async function partyAcc(action, name) {
   const box = $('partyCont'), tok = getTok();
@@ -1999,7 +2011,7 @@ async function partyAcc(action, name) {
   if (d.aviso) h += `<div class="card" style="border-color:var(--acc);margin-bottom:12px">${esc(d.aviso)}</div>`;
   if (d.invitacion) h += `<div class="card" style="margin-bottom:12px">📨 Te invitaron a una party. <button class="btn" onclick="partyAcc('aceptar')">Aceptar</button></div>`;
   h += `<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">Tu party${d.map ? ' en ' + esc(d.map) : ''}</h3>` + ((d.party || []).length
-    ? d.party.map(p => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0"><b style="min-width:140px">${p.lider ? '👑 ' : ''}${esc(p.name)}</b>${p.off ? '<span class="small mut" style="flex:1">desconectado</span>' : `<div style="flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.max(0, p.hp)}%;background:${p.hp < 30 ? '#e74c3c' : '#2ecc71'}"></div></div><span class="small">${p.hp < 0 ? 'muerto' : p.hp + '%'}</span>`}${d.lider && !p.lider ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partySacar(this.dataset.n)">Sacar</button>` : ''}</div>`).join('')
+    ? d.party.map(p => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0"><b style="min-width:140px">${p.lider ? '👑 ' : ''}${esc(p.name)}</b>${p.off ? '<span class="small mut" style="flex:1">desconectado</span>' : `<div style="flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.max(0, p.hp)}%;background:${p.hp < 30 ? '#e74c3c' : '#2ecc71'}"></div></div><span class="small">${p.hp < 0 ? 'muerto' : p.hp + '%'}</span>`}${!p.off && p.hp >= 0 && (d.yo || '').toLowerCase() !== p.name.toLowerCase() ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partyIr(this.dataset.n)">🚀 Ir con la party (${d.costoIr || 200} AC)</button>` : ''}${d.lider && !p.lider ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partySacar(this.dataset.n)">Sacar</button>` : ''}</div>`).join('')
       + `<p class="small mut" style="margin:8px 0 0">💪 En party (con otro conectado): +25% de vida, stamina y fortaleza.${d.lider ? ' Sos el 👑 líder: podés sacar a alguien.' : ''} En el juego: /salirparty para salir.</p>`
       + `<p style="margin:10px 0 0"><button class="btn" onclick="partyAcc('salir')">Salir de la party</button></p>`
     : '<p class="mut small" style="margin:0">No estás en ninguna party. Invitá a alguien de tu tribu.</p>') + '</div>';
@@ -2910,7 +2922,26 @@ function campIr(tab, re, then) {
   }, 350);
   return false;
 }
+
+// ---------- incubando y bebes ----------
+async function loadCria() {
+  const box = $('mdCria'); if (!box) return;
+  if (!getTok()) { box.innerHTML = '<p>Primero entrá en <a href="#cuenta">Mi cuenta</a> con tu personaje.</p>'; return; }
+  box.innerHTML = '<p class="mut small">Buscando huevos y bebés de tu tribu...</p>';
+  let r; try { r = await post('incubando', { token: getTok() }); } catch { box.innerHTML = '<p class="mut small">No se pudo conectar.</p>'; return; }
+  if (r.error) { box.innerHTML = '<p>' + esc(r.error) + '</p>'; return; }
+  const donde = x => x.lat != null ? ` · ${x.lat}, ${x.lon}` : '';
+  const mut = x => x.mutaciones.length ? `🧬 <b>Mutación:</b> ${x.mutaciones.map(esc).join(', ')}` : '🧬 Sin mutación';
+  const tarj = (x, tit, sub) => `<div class="cr-i ${x.nivel}"><b>${tit}</b><small>${sub}</small><small>${mut(x)}</small>${x.puntos.length ? `<small>Puntos: ${x.puntos.map(esc).join(' · ')}</small>` : ''}<div class="nt">${esc(x.nota)}</div></div>`;
+  box.innerHTML = r.mapas.map(m => `<div class="cr-m">🗺️ ${esc(m.mapa)}</div>`
+    + `<h3 style="margin:8px 0">🥚 Huevos (${m.huevos.length})</h3>`
+    + (m.huevos.length ? '<div class="cr-l">' + m.huevos.map(h => tarj(h, esc(h.especie), (h.incubando ? `Incubando ${esc(h.donde)} · nace en ${esc(h.falta)}` : `${esc(h.donde)} (no se está incubando)`) + donde(h))).join('') + '</div>' : '<p class="mut small">No hay huevos fecundados de tu tribu en este mapa.</p>')
+    + `<h3 style="margin:14px 0 8px">🍼 Bebés (${m.bebes.length})</h3>`
+    + (m.bebes.length ? '<div class="cr-l">' + m.bebes.map(b => tarj(b, `${esc(b.nombre)} <span class="mut">· ${esc(b.especie)}</span>`, `${b.sexo} · nivel ${b.nivelDino} · creció ${b.edad}% · impronta ${b.impronta}%${donde(b)}`)).join('') + '</div>' : '<p class="mut small">No hay bebés de tu tribu en este mapa.</p>')
+  ).join('');
+}
 async function loadMisDinos() {
+  loadCria();
   mdBotones();
   const box = $('mdCont');
   if (!getTok()) { box.innerHTML = '<p>Primero entrá en <a href="#cuenta">Mi cuenta</a> con tu personaje.</p>'; return; }
@@ -3973,7 +4004,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611302000';
+const WEB_VERSION = '202611302100';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
