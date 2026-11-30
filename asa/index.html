@@ -554,6 +554,14 @@ nav.topbar .logo{margin-right:auto}
 .ini-on .nm{flex:1;min-width:0}.ini-on .nm b{font-size:16px}.ini-on .nm small{display:block;color:var(--mut);font-size:12.5px}
 .ini-like{background:rgba(77,166,255,.14);border:1px solid rgba(77,166,255,.5);color:#bfe0ff;border-radius:20px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .ini-like:hover{background:rgba(77,166,255,.3)}.ini-like:disabled{opacity:.6;cursor:default}
+
+/* tienda de engramas (30/11) */
+.eng-f{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.eng-f button{font-size:12.5px;padding:5px 10px}.eng-f button.on{background:#2980b9;color:#fff}
+.eng-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.eng-i{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.eng-i .nm{flex:1;min-width:0}.eng-i .nm b{display:block;font-size:14.5px}.eng-i .nm small{color:var(--mut);font-size:12px}
+.eng-i.ya{opacity:.55}.eng-i .ok{color:#46c46a;font-weight:700;font-size:13px;white-space:nowrap}
+.eng-i button{white-space:nowrap;font-size:13px;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -584,6 +592,7 @@ nav.topbar .logo{margin-right:auto}
   <a href="#casamientos" data-t="casamientos"><span class="ic">💍</span>Casamientos</a>
   <div class="sg">Jugar</div>
   <a href="#jefes" data-t="jefes" class="dest"><span class="ic">👑</span>Invocar jefes</a>
+  <a href="#engramas" data-t="engramas" class="dest"><span class="ic">📘</span>Aprender engramas</a>
   <a href="#juegos" data-t="juegos"><span class="ic">🎲</span>Juegos</a>
   <a href="#pueblo" data-t="pueblo"><span class="ic">🏘️</span>El Pueblo</a>
   <a href="#bases" data-t="bases"><span class="ic">🏚️</span>Bases</a>
@@ -634,7 +643,7 @@ nav.topbar .logo{margin-right:auto}
   <div class="tiles-t">Tienda y juegos</div>
   <div class="tiles"><a class="tile" href="#mercado"><span class="ic">🛒</span><b>Tienda</b><span>Ropa, monturas, dinos y mercado</span></a><a class="tile" href="#donar"><span class="ic">💝</span><b>Donar</b><span>Comprar AC y ACT</span></a><a class="tile" href="#jefes"><span class="ic">👑</span><b>Invocar jefes</b><span>Araña, gorila y dragón con tu ofrenda</span></a><a class="tile" href="#juegos"><span class="ic">🎲</span><b>Juegos</b><span>Truco, cartas y más con AC</span></a><a class="tile" href="#party"><span class="ic">🤝</span><b>Party</b><span>+25% de vida y stamina juntos</span></a><a class="tile" href="#casamientos"><span class="ic">💍</span><b>Casamientos</b><span>Beneficios para los casados</span></a><a class="tile" href="#pueblo"><span class="ic">🏘️</span><b>El Pueblo</b><span>Los vecinos del server</span></a><a class="tile" href="#bases"><span class="ic">🏚️</span><b>Bases</b><span>Bases abandonadas y martillero</span></a><a class="tile" href="#buscadino"><span class="ic">📍</span><b>Buscar dinos</b><span>Dónde hay salvajes ahora</span></a></div>
   <div class="tiles-t">El server</div>
-  <div class="tiles"><a class="tile" href="#novedades"><span class="ic">📰</span><b>Novedades</b><span>Lo último que se agregó</span></a><a class="tile" href="#eventos"><span class="ic">🎉</span><b>Eventos</b><span>Lo que se viene</span></a><a class="tile" href="#mapas"><span class="ic">🗺️</span><b>Mapa y campeones</b><span>Quién está jugando</span></a><a class="tile" href="#jugadores"><span class="ic">🏆</span><b>Jugadores</b><span>Rankings y tribus</span></a><a class="tile" href="#dinos"><span class="ic">🦖</span><b>Guía de tameo</b><span>Qué come cada dino</span></a><a class="tile" href="#info"><span class="ic">📜</span><b>Cómo entrar</b><span>IP, reglas y soporte</span></a></div>
+  <div class="tiles"><a class="tile" href="#novedades"><span class="ic">📰</span><b>Novedades</b><span>Lo último que se agregó</span></a><a class="tile" href="#engramas"><span class="ic">📘</span><b>Aprender engramas</b><span>Todos, también el Burrowbuck</span></a><a class="tile" href="#eventos"><span class="ic">🎉</span><b>Eventos</b><span>Lo que se viene</span></a><a class="tile" href="#mapas"><span class="ic">🗺️</span><b>Mapa y campeones</b><span>Quién está jugando</span></a><a class="tile" href="#jugadores"><span class="ic">🏆</span><b>Jugadores</b><span>Rankings y tribus</span></a><a class="tile" href="#dinos"><span class="ic">🦖</span><b>Guía de tameo</b><span>Qué come cada dino</span></a><a class="tile" href="#info"><span class="ic">📜</span><b>Cómo entrar</b><span>IP, reglas y soporte</span></a></div>
 </div></section>
 <section id="campeones" data-tab="mapas"><div class="wrap">
   <h2>👑 Salón de campeones</h2>
@@ -1235,6 +1244,11 @@ nav.topbar .logo{margin-right:auto}
   <p class="sub">Los jefes no aparecen solos. El <b>Dios de Argento</b> pide su ofrenda, como el obelisco en los otros mapas: artefactos y partes de dinos según la dificultad. Cuando juntás la ofrenda completa en el inventario de tu personaje, <b>el Dios de Argento te avisa en el juego</b>: escribí <code>/pelear</code> en el chat (o tocá el botón acá) y autoriza la pelea para vos y los que estén cerca tuyo. El jefe aparece a unos 150 m. Tienen 60 minutos para matarlo: el que lo mata gana AC y su tribu ACT.</p>
   <div id="jefesInv"></div>
 </div></section>
+<section id="engramas" data-tab="engramas"><div class="wrap">
+  <h2>📘 Aprender engramas</h2>
+  <p class="sub">Acá podés aprender <b>cualquier engrama del juego</b>, también los que no te aparecen en la lista de engramas del juego (como la <b>Montura de Burrowbuck</b>, el conejo). Cada engrama cuesta <b>50 AC</b> y cada <b>montura 240 AC</b>. Tenés que estar <b>conectado en el juego</b>: lo aprendés al instante y ya lo podés fabricar. Si ya lo sabés, no se te cobra.</p>
+  <div id="engBox"><p class="mut">Cargando engramas...</p></div>
+</div></section>
 <section id="party" data-tab="party"><div class="wrap">
   <h2>🤝 Party</h2>
   <p class="sub">Armá party con los de tu tribu desde acá: ves la vida de cada uno en pantalla y dónde está. Tenés que estar conectado y en el mismo mapa.</p>
@@ -1425,6 +1439,44 @@ async function comprarArma(set, tipo, btn) {
   btn.disabled = true; msg.textContent = 'Comprando...';
   try { const d = await post('armadura', { token: tok, set, tipo }); msg.textContent = d.error ? '❌ ' + d.error : '✅ ' + d.text; } catch { msg.textContent = 'No se pudo conectar.'; }
   btn.disabled = false;
+}
+
+// ---------- tienda de engramas ----------
+let engData = null, engQ = '', engG = 'todo', engSolo = false;
+const ENG_G = [['todo', 'Todo'], ['monturas', '🐴 Monturas'], ['armas', '🏹 Armas'], ['armaduras', '🛡️ Armaduras'], ['estructuras', '🏠 Estructuras'], ['consumibles', '🍖 Consumibles'], ['otros', '🔧 Otros'], ['aspectos', '🎭 Aspectos y disfraces']];
+async function loadEngramas() {
+  const box = $('engBox'); if (!box) return;
+  if (!getTok()) { box.innerHTML = '<p class="mut">Para aprender engramas entrá primero a <a href="#cuenta">Mi cuenta</a>.</p>'; return; }
+  box.innerHTML = '<p class="mut">Cargando engramas...</p>';
+  try { engData = await post('engramas', { token: getTok() }); } catch { box.innerHTML = '<p class="mut">No se pudo conectar con el server.</p>'; return; }
+  if (engData.error) { box.innerHTML = `<p class="mut">${esc(engData.error)}</p>`; return; }
+  engRender();
+}
+function engRender() {
+  const box = $('engBox'), D = engData; if (!box || !D) return;
+  const q = fdNorm(engQ.trim());
+  const L = D.items.map((x, i) => ({ i, item: x[0], n: x[1], en: x[2], g: x[3], nivel: x[4], precio: x[5], ya: D.tiene ? D.tiene[i] === '1' : false }))
+    .filter(x => (engG === 'todo' || x.g === engG) && (!engSolo || !x.ya) && (!q || fdNorm(x.n).includes(q) || fdNorm(x.en).includes(q)))
+    .sort((a, b) => a.ya - b.ya || a.n.localeCompare(b.n));
+  const shown = L.slice(0, 150);
+  box.innerHTML = (D.conectado ? `<p class="small">Tenés <b>${(D.saldo || 0).toLocaleString('es-AR')} AC</b>. Ya sabés ${[...D.tiene].filter(c => c === '1').length} de ${D.items.length} engramas.</p>`
+      : `<p class="small" style="color:#f5b041">⚠️ No estás conectado en el juego: podés mirar la lista, pero para aprender tenés que entrar al server. Tenés <b>${(D.saldo || 0).toLocaleString('es-AR')} AC</b>.</p>`)
+    + `<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="engQ" placeholder="Buscar: burrowbuck, rex, cimiento, rifle..." value="${esc(engQ)}" oninput="engQ=this.value;engRender();setTimeout(()=>{const e=$('engQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)},0)" style="flex:1;min-width:200px">`
+    + `<label class="small" style="display:flex;align-items:center;gap:4px"><input type="checkbox" ${engSolo ? 'checked' : ''} onchange="engSolo=this.checked;engRender()"> Solo los que no tengo</label><button onclick="loadEngramas()" style="font-size:12px">↻</button></div>`
+    + '<div class="eng-f">' + ENG_G.map(([v, t]) => `<button class="${engG === v ? 'on' : ''}" onclick="engG='${v}';engRender()">${t}</button>`).join('') + '</div>'
+    + (L.length ? '' : '<p class="mut">No hay engramas con eso.</p>')
+    + '<div class="eng-l">' + shown.map(x => `<div class="eng-i${x.ya ? ' ya' : ''}"><div class="nm"><b>${esc(x.n)}</b><small>${x.n !== x.en ? esc(x.en) + ' · ' : ''}nivel ${x.nivel}</small></div>`
+      + (x.ya ? '<span class="ok">✔ Lo sabés</span>' : `<button onclick="engComprar(this, '${esc(x.item)}')">${x.precio} AC</button>`) + '</div>').join('') + '</div>'
+    + (L.length > shown.length ? `<p class="mut small">Hay ${L.length - shown.length} más: escribí en el buscador para encontrarlos.</p>` : '');
+}
+async function engComprar(btn, item) {
+  const x = engData.items.find(e => e[0] === item); if (!x) return;
+  if (!confirm(`¿Aprender ${x[1]} por ${x[5]} AC?`)) return;
+  btn.disabled = true; btn.textContent = '...';
+  let r; try { r = await post('engramas', { token: getTok(), item }); } catch { r = { error: 'No se pudo conectar.' }; }
+  alert(r.ok ? r.text : (r.error || 'No se pudo.'));
+  if (r.ok) { const i = engData.items.findIndex(e => e[0] === item); if (engData.tiene) engData.tiene = engData.tiene.slice(0, i) + '1' + engData.tiene.slice(i + 1); engData.saldo = r.saldo; engRender(); }
+  else { btn.disabled = false; btn.textContent = x[5] + ' AC'; }
 }
 async function post(path, data, retry = true) {
   if (apiBase === null) await getStatus().catch(() => { });
@@ -3094,7 +3146,8 @@ function findGroups(m) {
     const [h, n, qty, cat, bp, eq, stack, rating, id] = r;
     if (fdCat !== 'todo' && cat !== fdCat) continue;
     const name = m.names[n] + (bp ? ' (plano)' : '');
-    if (q && !fdNorm(name).includes(q) && !fdNorm(m.holders[h][1]).includes(q) && !qAlt.some(x => fdNorm(name).includes(x))) continue;
+    const nEn = fdNorm((m.en || [])[n] || '');
+    if (q && !fdNorm(name).includes(q) && !nEn.includes(q) && !fdNorm(m.holders[h][1]).includes(q) && !qAlt.some(x => fdNorm(name).includes(x) || nEn.includes(x))) continue;
     const g = groups.get(name) || { name, cat, total: 0, rows: [] };
     g.total += qty; g.rows.push({ h, qty, eq, stack, rating, id }); groups.set(name, g);
   }
@@ -3847,12 +3900,13 @@ async function invocarJefe(id, dif) {
   await loadInvocar();
   renderInvocar('<div class="card" style="margin-bottom:12px;border-color:' + (r.ok ? '#5fd068' : '#e74c3c') + '">' + (r.ok ? '👑 ' : '❌ ') + esc(r.text || r.error || '') + '</div>');
 }
-const TAB_OF = { inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
+const TAB_OF = { engramas: 'engramas', inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
 function showTab() {
   const h = (location.hash || '#inicio').slice(1);
   const tab = TAB_OF[h] || 'inicio';
   showSub(h); marcarMenu(h);
   if (tab === 'jefes') loadInvocar();
+  if (tab === 'engramas') loadEngramas();
   if (tab === 'pueblo' && typeof loadPueblo === 'function') loadPueblo();
   if (tab === 'novedades') loadNovedades();
   if (tab === 'juegos') loadJuegos();
@@ -3885,7 +3939,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301600';
+const WEB_VERSION = '202611301900';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
