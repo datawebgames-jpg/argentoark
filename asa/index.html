@@ -3088,15 +3088,29 @@ function findMoveForm(k, h, id, stack, qty) {
   const order = ['forja', 'herreria', 'fabricador', 'cajon', 'heladera', 'dino', 'otro', 'torreta'];
   const dests = m.holders.map((x, i) => ({ x, i })).filter(d => d.i !== h && d.x[2] !== 'torreta').sort((a, b) => order.indexOf(a.x[2]) - order.indexOf(b.x[2]) || a.x[1].localeCompare(b.x[1]));
   const me = fdData.online === fdMap;
+  // lista completa de destinos: el filtro de abajo la achica a medida que se escribe
+  fdDestinos[k] = [...(me ? [{ v: 'yo', t: '🎒 Mi inventario' }] : []), ...dests.map(d => ({ v: d.x[0], t: `${FD_ICON[d.x[2]] || '🏠'} ${d.x[1]}${d.x[1] !== d.x[3] ? ' (' + d.x[3] + ')' : ''}` }))];
   box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;background:#0003;padding:6px;border-radius:6px">
-    Llevar a <select id="fds_${k}" style="max-width:260px">${me ? '<option value="yo">🎒 Mi inventario</option>' : ''}${dests.map(d => `<option value="${d.x[0]}">${FD_ICON[d.x[2]] || '🏠'} ${esc(d.x[1])}${d.x[1] !== d.x[3] ? ' (' + esc(d.x[3]) + ')' : ''}</option>`).join('')}</select>
+    <input id="fdf_${k}" class="inp" placeholder="🔎 Escribí para buscar el destino (ej: caj)" oninput="fdFiltrar('${k}')" style="width:100%;max-width:360px;padding:6px 10px">
+    Llevar a <select id="fds_${k}" style="max-width:320px">${fdOpciones(fdDestinos[k])}</select> <span id="fdn_${k}" class="mut" style="font-size:12px">${fdDestinos[k].length} lugares</span>
     ${stack ? `cantidad <input id="fdq_${k}" type="number" min="1" max="${qty}" value="${qty}" style="width:90px">` : ''}
     <button style="font-size:12px" onclick="findMove('${k}', ${h}, '${id}', ${stack})">Mover</button>
     ${me ? '' : '<span class="mut" style="width:100%">Para mandarlo a tu inventario tenés que estar conectado en este mapa.</span>'}<span id="fdr_${k}" style="width:100%"></span></div>`;
 }
+const fdDestinos = {};
+const fdSinAcento = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const fdOpciones = l => l.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+function fdFiltrar(k) {
+  const q = fdSinAcento($('fdf_' + k).value.trim()), sel = $('fds_' + k), todos = fdDestinos[k] || [];
+  const l = q ? todos.filter(o => fdSinAcento(o.t).includes(q)) : todos;
+  sel.innerHTML = l.length ? fdOpciones(l) : '<option value="">(ningún lugar con ese nombre)</option>';
+  sel.size = q && l.length > 1 ? Math.min(8, l.length) : 0; // mientras se escribe, la lista queda abierta
+  $('fdn_' + k).textContent = q ? `${l.length} de ${todos.length}` : `${todos.length} lugares`;
+}
 async function findMove(k, h, id, stack) {
   const m = fdData.maps.find(x => x.id === fdMap);
   const to = $('fds_' + k).value, qty = stack ? +$('fdq_' + k).value : 1;
+  if (!to) { $('fdr_' + k).textContent = 'Elegí un destino de la lista.'; return; }
   $('fdr_' + k).textContent = 'Trasladando...';
   try {
     const r = await post('buscador', { token: getTok(), action: 'move', map: fdMap, from: m.holders[h][0], to, id, qty });
@@ -3831,7 +3845,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301500';
+const WEB_VERSION = '202611301530';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
