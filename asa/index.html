@@ -3754,7 +3754,7 @@ setInterval(() => {
 
 // ===== invocar jefes (30/11) =====
 let invData = null; const invDif = {};
-const DIFN = { gamma: 'Gamma', beta: 'Beta', alfa: 'Alfa' };
+const DIFN = { gamma: 'Gamma', beta: 'Beta', alfa: 'Alfa', unica: 'Única' };
 async function loadInvocar() {
   const box = $('jefesInv');
   if (!getTok()) { box.innerHTML = '<div class="card">🔑 Entrá a <a href="#cuenta">Mi cuenta</a> para invocar jefes. Ahí te mostramos qué llevás y qué te falta.</div>'; return; }
@@ -3769,9 +3769,11 @@ function renderInvocar(msg) {
   let h = msg || '';
   if (d.enCurso) h += '<div class="card" style="margin-bottom:12px;border-color:#e74c3c;background:rgba(231,76,60,.12)"><b>⚔️ Hay un jefe suelto ahora</b> en ' + esc(d.enCurso.where) + (d.enCurso.quien ? ' (lo invocó ' + esc(d.enCurso.quien) + ')' : '') + '. Quedan ' + d.enCurso.min + ' minutos. Hasta que termine no se puede invocar otro.</div>';
   if (!d.online) h += '<div class="card" style="margin-bottom:12px;border-color:var(--acc);background:rgba(240,160,32,.1)">🎮 <b>Entrá al juego</b> para invocar: el Rey Dios revisa la ofrenda en el inventario de tu personaje.</div>';
-  h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';
+  let mapaAnt = null;
+  h += '<div>';
   for (const j of d.jefes) {
-    const dif = invDif[j.id] || 'gamma', df = j.dificultades.find(x => x.d === dif);
+    if (j.mapa !== mapaAnt) { h += (mapaAnt ? '</div>' : '') + '<h3 class="tiles-t" style="margin:18px 0 8px">' + esc(j.mapa || '') + '</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'; mapaAnt = j.mapa; }
+    const dif = invDif[j.id] || j.dificultades[0].d, df = j.dificultades.find(x => x.d === dif) || j.dificultades[0];
     let todo = !!d.tengo;
     const filas = df.items.map(it => { const t = d.tengo ? (d.tengo[it.c] || 0) : null, ok = t != null && t >= it.n; if (!ok) todo = false;
       return '<tr><td>' + esc(it.nombre) + '</td><td style="text-align:right">' + it.n + '</td><td style="text-align:right;color:' + (t == null ? 'inherit' : ok ? '#5fd068' : '#ff6b6b') + '">' + (t == null ? '-' : t) + (ok ? ' ✔' : '') + '</td></tr>'; }).join('');
@@ -3780,9 +3782,9 @@ function renderInvocar(msg) {
       '<div class="acts" style="margin-bottom:8px">' + j.dificultades.map(x => '<button data-j="' + j.id + '" data-d="' + x.d + '" onclick="invDif[this.dataset.j]=this.dataset.d;renderInvocar()"' + (x.d === dif ? ' style="background:var(--acc);color:#1a1206"' : '') + '>' + DIFN[x.d] + ' · nv ' + x.nivel + '</button>').join('') + '</div>' +
       '<table class="small" style="width:100%"><tr class="mut"><td>La ofrenda</td><td style="text-align:right">Pide</td><td style="text-align:right">Llevás</td></tr>' + filas + '</table>' +
       (j.activo ? '<button class="btn" style="margin-top:10px;width:100%' + (puede ? '' : ';opacity:.5') + '" ' + (puede ? '' : 'disabled ') + 'data-j="' + j.id + '" data-d="' + dif + '" onclick="invocarJefe(this.dataset.j,this.dataset.d)">👑 Ofrecer al Dios de Argento y pelear</button>'
-        : '<p class="mut small" style="margin:8px 0 0">Todavía no se puede invocar: lo estamos preparando en la arena de Ragnarok.</p>') + '</div>';
+        : '<p class="mut small" style="margin:8px 0 0">Todavía no se puede invocar: lo estamos preparando en la arena de Ragnarok. Ya podés ir juntando la ofrenda.</p>') + '</div>';
   }
-  box.innerHTML = h + '</div><p class="mut small" style="margin-top:10px">La ofrenda se cobra de tu inventario recién cuando el jefe aparece. Si algo falla, no se te cobra nada.</p>';
+  box.innerHTML = h + '</div></div><p class="mut small" style="margin-top:10px">La ofrenda se cobra de tu inventario recién cuando el jefe aparece. Si algo falla, no se te cobra nada.</p>';
 }
 async function invocarJefe(id, dif) {
   const j = invData.jefes.find(x => x.id === id);
@@ -3829,7 +3831,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301320';
+const WEB_VERSION = '202611301400';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
