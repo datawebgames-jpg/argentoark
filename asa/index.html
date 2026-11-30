@@ -575,6 +575,7 @@ nav.topbar .logo{margin-right:auto}
   <a href="#party" data-t="party"><span class="ic">🤝</span>Party</a>
   <a href="#casamientos" data-t="casamientos"><span class="ic">💍</span>Casamientos</a>
   <div class="sg">Jugar</div>
+  <a href="#jefes" data-t="jefes" class="dest"><span class="ic">👑</span>Invocar jefes</a>
   <a href="#juegos" data-t="juegos"><span class="ic">🎲</span>Juegos</a>
   <a href="#pueblo" data-t="pueblo"><span class="ic">🏘️</span>El Pueblo</a>
   <a href="#bases" data-t="bases"><span class="ic">🏚️</span>Bases</a>
@@ -618,7 +619,7 @@ nav.topbar .logo{margin-right:auto}
   <div class="tiles-t">Mi cuenta</div>
   <div class="tiles"><a class="tile" href="#cuenta"><span class="ic">👤</span><b>Mi cuenta</b><span>Saldo, kits, premios y logros</span></a><a class="tile" href="#mitribu"><span class="ic">🏹</span><b>Mi tribu</b><span>Chat, mensajes, rangos y misiones</span></a><a class="tile" href="#cuenta-dinos"><span class="ic">✅</span><b>Dinos por mapa</b><span>Cuántos dinos tiene tu tribu</span></a><a class="tile" href="#misdinos"><span class="ic">🦖</span><b>Mis dinos</b><span>Ficha y stats de cada uno</span></a><a class="tile" href="#cuenta-mas"><span class="ic">💸</span><b>Vender y pagar</b><span>Publicar, pagar, tickets, invitar</span></a><a class="tile" href="#maestrias"><span class="ic">🎖️</span><b>Maestrías</b><span>Subí tus oficios</span></a></div>
   <div class="tiles-t">Tienda y juegos</div>
-  <div class="tiles"><a class="tile" href="#mercado"><span class="ic">🛒</span><b>Tienda</b><span>Ropa, monturas, dinos y mercado</span></a><a class="tile" href="#donar"><span class="ic">💝</span><b>Donar</b><span>Comprar AC y ACT</span></a><a class="tile" href="#juegos"><span class="ic">🎲</span><b>Juegos</b><span>Truco, cartas y más con AC</span></a><a class="tile" href="#party"><span class="ic">🤝</span><b>Party</b><span>+25% de vida y stamina juntos</span></a><a class="tile" href="#casamientos"><span class="ic">💍</span><b>Casamientos</b><span>Beneficios para los casados</span></a><a class="tile" href="#pueblo"><span class="ic">🏘️</span><b>El Pueblo</b><span>Los vecinos del server</span></a><a class="tile" href="#bases"><span class="ic">🏚️</span><b>Bases</b><span>Bases abandonadas y martillero</span></a><a class="tile" href="#buscadino"><span class="ic">📍</span><b>Buscar dinos</b><span>Dónde hay salvajes ahora</span></a></div>
+  <div class="tiles"><a class="tile" href="#mercado"><span class="ic">🛒</span><b>Tienda</b><span>Ropa, monturas, dinos y mercado</span></a><a class="tile" href="#donar"><span class="ic">💝</span><b>Donar</b><span>Comprar AC y ACT</span></a><a class="tile" href="#jefes"><span class="ic">👑</span><b>Invocar jefes</b><span>Araña, gorila y dragón con tu ofrenda</span></a><a class="tile" href="#juegos"><span class="ic">🎲</span><b>Juegos</b><span>Truco, cartas y más con AC</span></a><a class="tile" href="#party"><span class="ic">🤝</span><b>Party</b><span>+25% de vida y stamina juntos</span></a><a class="tile" href="#casamientos"><span class="ic">💍</span><b>Casamientos</b><span>Beneficios para los casados</span></a><a class="tile" href="#pueblo"><span class="ic">🏘️</span><b>El Pueblo</b><span>Los vecinos del server</span></a><a class="tile" href="#bases"><span class="ic">🏚️</span><b>Bases</b><span>Bases abandonadas y martillero</span></a><a class="tile" href="#buscadino"><span class="ic">📍</span><b>Buscar dinos</b><span>Dónde hay salvajes ahora</span></a></div>
   <div class="tiles-t">El server</div>
   <div class="tiles"><a class="tile" href="#novedades"><span class="ic">📰</span><b>Novedades</b><span>Lo último que se agregó</span></a><a class="tile" href="#eventos"><span class="ic">🎉</span><b>Eventos</b><span>Lo que se viene</span></a><a class="tile" href="#mapas"><span class="ic">🗺️</span><b>Mapa y campeones</b><span>Quién está jugando</span></a><a class="tile" href="#jugadores"><span class="ic">🏆</span><b>Jugadores</b><span>Rankings y tribus</span></a><a class="tile" href="#dinos"><span class="ic">🦖</span><b>Guía de tameo</b><span>Qué come cada dino</span></a><a class="tile" href="#info"><span class="ic">📜</span><b>Cómo entrar</b><span>IP, reglas y soporte</span></a></div>
 </div></section>
@@ -1215,6 +1216,11 @@ nav.topbar .logo{margin-right:auto}
   <div id="bjCont" style="margin-top:18px"></div>
   <h3 style="margin:22px 0 10px">🤖 Contra la máquina</h3>
   <div id="juegosCont"><p class="mut small">Cargando...</p></div>
+</div></section>
+<section id="jefes" data-tab="jefes"><div class="wrap">
+  <h2>👑 Invocar jefes</h2>
+  <p class="sub">Los jefes no aparecen solos: se invocan acá. El <b>Rey Dios de ArgentoPro</b> pide su ofrenda, como el obelisco en los otros mapas: artefactos y partes de dinos según la dificultad. Llevá la ofrenda en el inventario de tu personaje, estando conectado, y el jefe aparece cerca tuyo. Tienen 60 minutos para matarlo: el que lo mata gana AC y su tribu ACT.</p>
+  <div id="jefesInv"></div>
 </div></section>
 <section id="party" data-tab="party"><div class="wrap">
   <h2>🤝 Party</h2>
@@ -3745,12 +3751,52 @@ setInterval(() => {
   const n = document.getElementById('accName')?.textContent?.trim(), on = document.getElementById('accBox')?.style.display !== 'none';
   if (on && n) { $('subAviso').style.display = 'none'; $('iniHola').textContent = '👋 Hola, ' + n; $('iniCuentaBtn').textContent = '👤 Ir a mi cuenta'; $('tbCuenta').textContent = '👤 ' + n.split(' ')[0]; }
 }, 1500);
+
+// ===== invocar jefes (30/11) =====
+let invData = null; const invDif = {};
+const DIFN = { gamma: 'Gamma', beta: 'Beta', alfa: 'Alfa' };
+async function loadInvocar() {
+  const box = $('jefesInv');
+  if (!getTok()) { box.innerHTML = '<div class="card">🔑 Entrá a <a href="#cuenta">Mi cuenta</a> para invocar jefes. Ahí te mostramos qué llevás y qué te falta.</div>'; return; }
+  box.innerHTML = '<p class="mut small">Revisando tu inventario...</p>';
+  if (apiBase === null) await getStatus().catch(() => { });
+  try { invData = await post('invocar', { token: getTok(), ver: true }); } catch { box.innerHTML = '<p class="mut small">No se pudo conectar.</p>'; return; }
+  renderInvocar();
+}
+function renderInvocar(msg) {
+  const box = $('jefesInv'), d = invData; if (!d) return;
+  if (d.error) { box.innerHTML = '<p class="mut small">' + esc(d.error) + '</p>'; return; }
+  let h = msg || '';
+  if (d.enCurso) h += '<div class="card" style="margin-bottom:12px;border-color:#e74c3c;background:rgba(231,76,60,.12)"><b>⚔️ Hay un jefe suelto ahora</b> en ' + esc(d.enCurso.where) + (d.enCurso.quien ? ' (lo invocó ' + esc(d.enCurso.quien) + ')' : '') + '. Quedan ' + d.enCurso.min + ' minutos. Hasta que termine no se puede invocar otro.</div>';
+  if (!d.online) h += '<div class="card" style="margin-bottom:12px;border-color:var(--acc);background:rgba(240,160,32,.1)">🎮 <b>Entrá al juego</b> para invocar: el Rey Dios revisa la ofrenda en el inventario de tu personaje.</div>';
+  h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';
+  for (const j of d.jefes) {
+    const dif = invDif[j.id] || 'gamma', df = j.dificultades.find(x => x.d === dif);
+    let todo = !!d.tengo;
+    const filas = df.items.map(it => { const t = d.tengo ? (d.tengo[it.c] || 0) : null, ok = t != null && t >= it.n; if (!ok) todo = false;
+      return '<tr><td>' + esc(it.nombre) + '</td><td style="text-align:right">' + it.n + '</td><td style="text-align:right;color:' + (t == null ? 'inherit' : ok ? '#5fd068' : '#ff6b6b') + '">' + (t == null ? '-' : t) + (ok ? ' ✔' : '') + '</td></tr>'; }).join('');
+    const puede = j.activo && d.online && todo && !d.enCurso;
+    h += '<div class="card"><h3 style="font-size:20px;margin:0 0 6px">' + esc(j.nombre) + (j.activo ? '' : ' <span class="tag">pronto</span>') + '</h3>' +
+      '<div class="acts" style="margin-bottom:8px">' + j.dificultades.map(x => '<button data-j="' + j.id + '" data-d="' + x.d + '" onclick="invDif[this.dataset.j]=this.dataset.d;renderInvocar()"' + (x.d === dif ? ' style="background:var(--acc);color:#1a1206"' : '') + '>' + DIFN[x.d] + ' · nv ' + x.nivel + '</button>').join('') + '</div>' +
+      '<table class="small" style="width:100%"><tr class="mut"><td>La ofrenda</td><td style="text-align:right">Pide</td><td style="text-align:right">Llevás</td></tr>' + filas + '</table>' +
+      (j.activo ? '<button class="btn" style="margin-top:10px;width:100%' + (puede ? '' : ';opacity:.5') + '" ' + (puede ? '' : 'disabled ') + 'data-j="' + j.id + '" data-d="' + dif + '" onclick="invocarJefe(this.dataset.j,this.dataset.d)">👑 Ofrecer al Rey Dios e invocar</button>'
+        : '<p class="mut small" style="margin:8px 0 0">Todavía no se puede invocar: lo estamos preparando en la arena de Ragnarok.</p>') + '</div>';
+  }
+  box.innerHTML = h + '</div><p class="mut small" style="margin-top:10px">La ofrenda se cobra de tu inventario recién cuando el jefe aparece. Si algo falla, no se te cobra nada.</p>';
+}
+async function invocarJefe(id, dif) {
+  const j = invData.jefes.find(x => x.id === id);
+  if (!confirm('¿Ofrecer al Rey Dios la ofrenda ' + DIFN[dif] + ' e invocar a ' + j.nombre + '? Aparece cerca tuyo: prepará a tu grupo.')) return;
+  let r; try { r = await post('invocar', { token: getTok(), jefe: id, dif }); } catch { r = { error: 'No se pudo conectar.' }; }
+  await loadInvocar();
+  renderInvocar('<div class="card" style="margin-bottom:12px;border-color:' + (r.ok ? '#5fd068' : '#e74c3c') + '">' + (r.ok ? '👑 ' : '❌ ') + esc(r.text || r.error || '') + '</div>');
+}
 const TAB_OF = { inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
 function showTab() {
   const h = (location.hash || '#inicio').slice(1);
   const tab = TAB_OF[h] || 'inicio';
   showSub(h); marcarMenu(h);
-  if (tab === 'jefes' && typeof loadJefes === 'function') loadJefes();
+  if (tab === 'jefes') loadInvocar();
   if (tab === 'pueblo' && typeof loadPueblo === 'function') loadPueblo();
   if (tab === 'novedades') loadNovedades();
   if (tab === 'juegos') loadJuegos();
@@ -3783,7 +3829,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611291800';
+const WEB_VERSION = '202611301300';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
