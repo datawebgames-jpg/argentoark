@@ -1219,7 +1219,7 @@ nav.topbar .logo{margin-right:auto}
 </div></section>
 <section id="jefes" data-tab="jefes"><div class="wrap">
   <h2>👑 Invocar jefes</h2>
-  <p class="sub">Los jefes no aparecen solos: se invocan acá. El <b>Rey Dios de ArgentoPro</b> pide su ofrenda, como el obelisco en los otros mapas: artefactos y partes de dinos según la dificultad. Llevá la ofrenda en el inventario de tu personaje, estando conectado, y el jefe aparece cerca tuyo. Tienen 60 minutos para matarlo: el que lo mata gana AC y su tribu ACT.</p>
+  <p class="sub">Los jefes no aparecen solos. El <b>Dios de Argento</b> pide su ofrenda, como el obelisco en los otros mapas: artefactos y partes de dinos según la dificultad. Cuando juntás la ofrenda completa en el inventario de tu personaje, <b>el Dios de Argento te avisa en el juego</b>: escribí <code>/pelear</code> en el chat (o tocá el botón acá) y autoriza la pelea para vos y los que estén cerca tuyo. El jefe aparece a unos 150 m. Tienen 60 minutos para matarlo: el que lo mata gana AC y su tribu ACT.</p>
   <div id="jefesInv"></div>
 </div></section>
 <section id="party" data-tab="party"><div class="wrap">
@@ -3779,14 +3779,14 @@ function renderInvocar(msg) {
     h += '<div class="card"><h3 style="font-size:20px;margin:0 0 6px">' + esc(j.nombre) + (j.activo ? '' : ' <span class="tag">pronto</span>') + '</h3>' +
       '<div class="acts" style="margin-bottom:8px">' + j.dificultades.map(x => '<button data-j="' + j.id + '" data-d="' + x.d + '" onclick="invDif[this.dataset.j]=this.dataset.d;renderInvocar()"' + (x.d === dif ? ' style="background:var(--acc);color:#1a1206"' : '') + '>' + DIFN[x.d] + ' · nv ' + x.nivel + '</button>').join('') + '</div>' +
       '<table class="small" style="width:100%"><tr class="mut"><td>La ofrenda</td><td style="text-align:right">Pide</td><td style="text-align:right">Llevás</td></tr>' + filas + '</table>' +
-      (j.activo ? '<button class="btn" style="margin-top:10px;width:100%' + (puede ? '' : ';opacity:.5') + '" ' + (puede ? '' : 'disabled ') + 'data-j="' + j.id + '" data-d="' + dif + '" onclick="invocarJefe(this.dataset.j,this.dataset.d)">👑 Ofrecer al Rey Dios e invocar</button>'
+      (j.activo ? '<button class="btn" style="margin-top:10px;width:100%' + (puede ? '' : ';opacity:.5') + '" ' + (puede ? '' : 'disabled ') + 'data-j="' + j.id + '" data-d="' + dif + '" onclick="invocarJefe(this.dataset.j,this.dataset.d)">👑 Ofrecer al Dios de Argento y pelear</button>'
         : '<p class="mut small" style="margin:8px 0 0">Todavía no se puede invocar: lo estamos preparando en la arena de Ragnarok.</p>') + '</div>';
   }
   box.innerHTML = h + '</div><p class="mut small" style="margin-top:10px">La ofrenda se cobra de tu inventario recién cuando el jefe aparece. Si algo falla, no se te cobra nada.</p>';
 }
 async function invocarJefe(id, dif) {
   const j = invData.jefes.find(x => x.id === id);
-  if (!confirm('¿Ofrecer al Rey Dios la ofrenda ' + DIFN[dif] + ' e invocar a ' + j.nombre + '? Aparece cerca tuyo: prepará a tu grupo.')) return;
+  if (!confirm('¿Ofrecer al Dios de Argento la ofrenda ' + DIFN[dif] + ' e invocar a ' + j.nombre + '? Aparece cerca tuyo: prepará a tu grupo.')) return;
   let r; try { r = await post('invocar', { token: getTok(), jefe: id, dif }); } catch { r = { error: 'No se pudo conectar.' }; }
   await loadInvocar();
   renderInvocar('<div class="card" style="margin-bottom:12px;border-color:' + (r.ok ? '#5fd068' : '#e74c3c') + '">' + (r.ok ? '👑 ' : '❌ ') + esc(r.text || r.error || '') + '</div>');
@@ -3829,7 +3829,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301300';
+const WEB_VERSION = '202611301320';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
