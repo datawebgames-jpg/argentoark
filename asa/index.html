@@ -546,6 +546,14 @@ nav.topbar .logo{margin-right:auto}
 .subbar a.on{background:var(--acc);color:#1b1200;border-color:var(--acc)}
 .subhide{display:none!important}
 .filters,.tnav{top:var(--toph)!important}
+
+/* inicio: el mejor, los tops y los conectados (30/11) */
+#iniRey .camp-rey{padding:22px 26px}#iniRey .camp-rey .cr{font-size:76px}#iniRey .camp-rey b{font-size:38px}
+.ini-on{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.ini-on .dot{width:10px;height:10px;border-radius:50%;background:#46c46a;box-shadow:0 0 8px #46c46a;flex:0 0 auto}
+.ini-on .nm{flex:1;min-width:0}.ini-on .nm b{font-size:16px}.ini-on .nm small{display:block;color:var(--mut);font-size:12.5px}
+.ini-like{background:rgba(77,166,255,.14);border:1px solid rgba(77,166,255,.5);color:#bfe0ff;border-radius:20px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.ini-like:hover{background:rgba(77,166,255,.3)}.ini-like:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -615,6 +623,11 @@ nav.topbar .logo{margin-right:auto}
 <main>
 <section id="ini-sec" data-tab="inicio"><div class="wrap">
   <div class="ini-hola"><h2 id="iniHola">👋 Bienvenido a ArgentoPro</h2><a class="btn" href="#cuenta" id="iniCuentaBtn">👤 Entrar a mi cuenta</a></div>
+  <div id="iniRey"></div>
+  <div class="tiles-t">Lo mejor del server</div>
+  <div class="grid" id="iniTop" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px"></div>
+  <div class="tiles-t">Conectados ahora</div>
+  <div id="iniOnline" style="margin-bottom:20px"><p class="mut small">Cargando...</p></div>
   <a class="ini-busca" href="#buscar"><span class="ic">🔎</span><div><b>Buscar en mi tribu</b><span>Encontrá materiales, monturas, planos y armas en todos los cajones, forjas y fabricadores de tu tribu.</span></div></a>
   <div class="tiles-t">Mi cuenta</div>
   <div class="tiles"><a class="tile" href="#cuenta"><span class="ic">👤</span><b>Mi cuenta</b><span>Saldo, kits, premios y logros</span></a><a class="tile" href="#mitribu"><span class="ic">🏹</span><b>Mi tribu</b><span>Chat, mensajes, rangos y misiones</span></a><a class="tile" href="#cuenta-dinos"><span class="ic">✅</span><b>Dinos por mapa</b><span>Cuántos dinos tiene tu tribu</span></a><a class="tile" href="#misdinos"><span class="ic">🦖</span><b>Mis dinos</b><span>Ficha y stats de cada uno</span></a><a class="tile" href="#cuenta-mas"><span class="ic">💸</span><b>Vender y pagar</b><span>Publicar, pagar, tickets, invitar</span></a><a class="tile" href="#maestrias"><span class="ic">🎖️</span><b>Maestrías</b><span>Subí tus oficios</span></a></div>
@@ -2808,6 +2821,33 @@ async function loadCampeones() {
   J.sort((a, b) => (b.victorias > 0) - (a.victorias > 0) || pri.indexOf(a.juego) - pri.indexOf(b.juego));
   $('campJuegos').innerHTML = J.map(c => card(c.ico, 'Campeón de ' + c.nombre, '155,89,182', c.campeon, c.victorias + (c.victorias === 1 ? ' partida ganada' : ' partidas ganadas'))).join('')
     || '<p class="mut">Todavía no se jugó ninguna mesa. Entrá a Juegos y sé el primer campeón.</p>';
+  try { renderInicio(d, M, rey); } catch (e) { }
+}
+// ---------- inicio: el mejor con corona, los tops y los conectados con like ----------
+function renderInicio(d, M, rey) {
+  const R = d.rankings || {}, top = k => (R[k] || [])[0];
+  const maxM = k => (M || []).filter(x => (x[k]?.[0] || 0) > 0).sort((a, b) => b[k][0] - a[k][0])[0];
+  if ($('iniRey')) $('iniRey').innerHTML = rey ? `<div class="camp-rey"><div class="cr">👑</div><div><small>EL MEJOR DEL SERVER</small><b>${esc(rey[0])}</b><small>${rey[1].toLocaleString('es-AR')} puntos: nivel, tameos, horas jugadas y partidas ganadas</small></div></div>` : '';
+  const card = (ico, t, c, who, val) => `<div class="camp-c${who ? '' : ' vacio'}" style="--c:${c}"><div class="ci">${ico}</div><div class="ct">${t}</div><b>${who ? esc(who) : '¡Sé el primero!'}</b><div class="cv">${who ? val : '&nbsp;'}</div></div>`;
+  const dom = maxM('domador'), tam = top('tames'), vie = maxM('viejo'), mue = top('deaths'), mis = top('misiones'), lik = top('likes');
+  if ($('iniTop')) $('iniTop').innerHTML = [
+    card('🦖', 'El que más tameó', '46,204,113', dom?.char || tam?.name, dom ? dom.domador[0] + ' tameos' : tam ? tam.value + ' tameos' : ''),
+    card('💀', 'El que más murió', '231,76,60', mue?.name, mue ? mue.value + ' muertes' : ''),
+    card('⏳', 'El que más tiempo tiene', '52,152,219', vie?.char, vie ? vie.viejo[0] + ' horas' : ''),
+    card('🎯', 'El que más misiones hizo', '243,156,18', mis?.name, mis ? mis.value + ' misiones' : ''),
+    card('💙', 'El más querido', '77,166,255', lik?.name, lik ? lik.value + ' likes' : ''),
+  ].join('');
+  const on = d.online || [], likesDe = n => (d.players || []).find(p => p.name === n)?.likes || 0;
+  if ($('iniOnline')) $('iniOnline').innerHTML = on.length ? on.map(p => `<div class="ini-on"><span class="dot"></span><div class="nm"><b style="color:${p.hex || 'inherit'}">${esc(p.name)}</b>${p.title ? ' <span class="small" style="color:' + (p.hex || 'var(--mut)') + '">' + esc(p.title) + '</span>' : ''}<small>Nivel ${p.level || '?'}${p.tribe ? ' · ' + esc(p.tribe) : ''} · 💙 ${likesDe(p.name)} likes</small></div><button class="ini-like" data-n="${esc(p.name)}" onclick="darLike(this)">👍 Like</button></div>`).join('')
+    : '<p class="mut small">Ahora no hay nadie conectado. ¡Entrá vos!</p>';
+}
+async function darLike(btn) {
+  const n = btn.dataset.n;
+  if (!getTok()) { alert('Para dar like entrá a Mi cuenta primero.'); location.hash = '#cuenta'; return; }
+  btn.disabled = true;
+  let r; try { r = await post('like', { token: getTok(), to: n }); } catch { r = { error: 'No se pudo conectar.' }; }
+  btn.textContent = r.ok ? '💙 ¡Listo!' : '👍 Like';
+  if (!r.ok) { btn.disabled = false; alert(r.error || 'No se pudo.'); }
 }
 function campIr(tab, re, then) {
   location.hash = '#' + tab;
@@ -3845,7 +3885,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611301530';
+const WEB_VERSION = '202611301600';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
