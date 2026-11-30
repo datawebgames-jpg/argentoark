@@ -1,18 +1,6 @@
 <!doctype html>
 <html lang="es">
 <head>
-<link rel="manifest" href="../manifest.webmanifest">
-<script>(function(){var ev;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(matchMedia('(display-mode: standalone)').matches)return;
-var b=document.createElement('button');b.textContent='📲 Instalar app';b.setAttribute('style','position:fixed;right:14px;bottom:14px;z-index:99999;padding:12px 18px;border:0;border-radius:999px;font:700 15px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff8a1f,#7b3bff);box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer');
-b.onclick=function(){ev.prompt();ev.userChoice.finally(function(){b.remove()})};document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b)});if(document.body)document.body.appendChild(b)});})();</script>
-<meta name="theme-color" content="#0b0f14">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ArgentoPro">
-<link rel="apple-touch-icon" href="../icons/icon-192.png">
-<link rel="icon" type="image/png" href="../icons/icon-192.png">
-<script>if('serviceWorker' in navigator)window.addEventListener('load',function(){try{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}catch(e){}});</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArgentoPro ARK Ascended</title>
@@ -582,6 +570,12 @@ nav.topbar .logo{margin-right:auto}
 .cr-i.oro{border-left-color:#f1c40f}.cr-i.sirve{border-left-color:#2ecc71}.cr-i.poco{border-left-color:#e67e22}
 .cr-i b{font-size:15px}.cr-i small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .cr-i .nt{margin-top:6px;font-size:13px}.cr-i.oro .nt{color:#f7dc6f}.cr-i.sirve .nt{color:#7dcea0}
+
+/* defensa con oleadas (30/11) */
+.ol-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
+.ol-i{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c)}
+.ol-i b{font-size:17px;color:var(--c)}.ol-i small{display:block;color:var(--mut);font-size:12.5px;margin:4px 0}
+.ol-i button{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1266,6 +1260,9 @@ nav.topbar .logo{margin-right:auto}
   <h2>👑 Invocar jefes</h2>
   <p class="sub">Los jefes no aparecen solos. El <b>Dios de Argento</b> pide su ofrenda, como el obelisco en los otros mapas: artefactos y partes de dinos según la dificultad. Cuando juntás la ofrenda completa en el inventario de tu personaje, <b>el Dios de Argento te avisa en el juego</b>: escribí <code>/pelear</code> en el chat (o tocá el botón acá) y autoriza la pelea para vos y los que estén cerca tuyo. El jefe aparece a unos 150 m. Tienen 60 minutos para matarlo: el que lo mata gana AC y su tribu ACT.</p>
   <div id="jefesInv"></div>
+  <h2 style="margin-top:30px">🛰️ Defensa con oleadas</h2>
+  <p class="sub">Como la caja orbital de Extinción: pedís la protección del <b>Dios de Argento</b> donde estás parado y vienen <b>oleadas de dinos corruptos</b>. Hay que quedarse cerca (80 m) y matarlas todas. Si ganan, <b>cada uno que defendió</b> se lleva AC y Element. Si se van todos o se acaba el tiempo (25 min), se pierde. También en el juego: <code>/oleada azul</code>.</p>
+  <div id="olBox"><p class="mut small">Cargando...</p></div>
 </div></section>
 <section id="engramas" data-tab="engramas"><div class="wrap">
   <h2>📘 Aprender engramas</h2>
@@ -1500,6 +1497,24 @@ async function engComprar(btn, item) {
   alert(r.ok ? r.text : (r.error || 'No se pudo.'));
   if (r.ok) { const i = engData.items.findIndex(e => e[0] === item); if (engData.tiene) engData.tiene = engData.tiene.slice(0, i) + '1' + engData.tiene.slice(i + 1); engData.saldo = r.saldo; engRender(); }
   else { btn.disabled = false; btn.textContent = x[5] + ' AC'; }
+}
+
+// ---------- defensa con oleadas ----------
+async function loadOleadas() {
+  const box = $('olBox'); if (!box) return;
+  if (!getTok()) { box.innerHTML = '<p class="mut">Para pedir una defensa entrá primero a <a href="#cuenta">Mi cuenta</a>.</p>'; return; }
+  let r; try { r = await post('oleadas', { token: getTok() }); } catch { box.innerHTML = '<p class="mut small">No se pudo conectar.</p>'; return; }
+  if (r.error) { box.innerHTML = '<p class="mut">' + esc(r.error) + '</p>'; return; }
+  const cur = r.cur ? `<div class="card" style="margin-bottom:10px;border-color:var(--acc)">⚔️ Defensa en curso en <b>${esc(r.cur.where)}</b> (la pidió ${esc(r.cur.quien)}): oleada ${r.cur.oleada}. ¡Andá a ayudar!</div>` : '';
+  box.innerHTML = cur + `<p class="small">Tenés <b>${(r.saldo || 0).toLocaleString('es-AR')} AC</b>. Tenés que estar conectado: la defensa es donde estás parado.</p><div class="ol-l">`
+    + r.niveles.map(L => `<div class="ol-i" style="--c:#${L.color}"><b>Caja ${esc(L.n)}</b><small>${L.oleadas} oleadas · dinos corruptos nivel ${L.nivel}</small><small>Premio para cada defensor: <b>${L.ac.toLocaleString('es-AR')} AC</b> y <b>${L.element} Element</b></small><button ${r.cur ? 'disabled' : ''} onclick="pedirOleada('${L.id}', '${esc(L.n)}', ${L.costo})">Pedir defensa (${L.costo.toLocaleString('es-AR')} AC)</button></div>`).join('') + '</div>'
+    + (r.historia.length ? '<p class="small mut" style="margin-top:10px">Últimas: ' + r.historia.map(h => `${esc(h.quien)} ${h.gano ? '✅ ganó' : '❌ perdió'} la ${esc(h.color)}`).join(' · ') + '</p>' : '');
+}
+async function pedirOleada(id, n, costo) {
+  if (!confirm(`¿Pedir la defensa ${n} donde estás parado ahora? Cuesta ${costo} AC (no se devuelve si pierden). Llamá a tu tribu antes.`)) return;
+  let r; try { r = await post('oleadas', { token: getTok(), color: id }); } catch { r = { error: 'No se pudo conectar.' }; }
+  alert(r.ok ? r.text : (r.error || 'No se pudo.'));
+  loadOleadas();
 }
 async function post(path, data, retry = true) {
   if (apiBase === null) await getStatus().catch(() => { });
@@ -3984,7 +3999,7 @@ function showTab() {
   const h = (location.hash || '#inicio').slice(1);
   const tab = TAB_OF[h] || 'inicio';
   showSub(h); marcarMenu(h);
-  if (tab === 'jefes') loadInvocar();
+  if (tab === 'jefes') { loadInvocar(); loadOleadas(); }
   if (tab === 'engramas') loadEngramas();
   if (tab === 'pueblo' && typeof loadPueblo === 'function') loadPueblo();
   if (tab === 'novedades') loadNovedades();
@@ -4018,7 +4033,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611302205';
+const WEB_VERSION = '202611302300';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
