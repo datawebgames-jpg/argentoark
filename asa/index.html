@@ -3266,6 +3266,12 @@ function findGroups(m) {
     const g = groups.get(name) || { name, en: en && fdNorm(en) !== fdNorm(m.names[n]) ? en + (bp ? ' (blueprint)' : '') : '', cat, total: 0, rows: [] };
     g.total += qty; g.rows.push({ h, qty, eq, stack, rating, id }); groups.set(name, g);
   }
+  // los lugares vacios que coinciden (ej. bombas de aceite que todavia no sacaron nada, 1/12)
+  if (q) m.holders.forEach((x, h) => {
+    if (m.items.some(r => r[0] === h) || !fdCoincide(q, x[1], x[3])) return;
+    const name = x[3] + ' (vacía)', g = groups.get(name) || { name, en: '', cat: 'otros', total: 0, rows: [] };
+    g.rows.push({ h, qty: 0, eq: true, stack: true, rating: 0, id: '' }); groups.set(name, g);
+  });
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 function findRender() {
@@ -3282,7 +3288,7 @@ function findRender() {
   html += shown.map((g, gi) => `<details style="background:#0002;border-radius:6px;padding:6px 8px;margin-bottom:4px" ${fdOpen === g.name ? 'open' : ''} ontoggle="if(this.open)fdOpen=${esc(JSON.stringify(g.name))}">
       <summary style="cursor:pointer"><b>${esc(g.name)}</b>${g.en ? ` <span class="mut small">(${esc(g.en)})</span>` : ''} <span class="mut">· ${g.total.toLocaleString('es-AR')} en ${g.rows.length} lugar${g.rows.length > 1 ? 'es' : ''}</span></summary>
       ${g.rows.map((r, ri) => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #fff1">
-        <span style="flex:1;min-width:200px">${where(r.h)} — ${r.stack ? r.qty.toLocaleString('es-AR') : (r.rating ? 'calidad ' + r.rating : '1')}${r.eq ? ' <span class="mut">(puesto)</span>' : ''}</span>
+        <span style="flex:1;min-width:200px">${where(r.h)} — ${!r.id ? 'vacía por ahora' : r.stack ? r.qty.toLocaleString('es-AR') : (r.rating ? 'calidad ' + r.rating : '1')}${r.eq && r.id ? ' <span class="mut">(puesto)</span>' : ''}</span>
         ${r.eq ? '' : `<button style="font-size:12px;padding:3px 8px" onclick="findMoveForm('${gi}_${ri}', ${r.h}, '${r.id}', ${r.stack}, ${r.qty})">Trasladar</button>`}
         <div id="fdm_${gi}_${ri}" style="width:100%"></div></div>`).join('')}
     </details>`).join('');
@@ -4055,7 +4061,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202611302345';
+const WEB_VERSION = '202612011230';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
