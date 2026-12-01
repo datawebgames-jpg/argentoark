@@ -709,7 +709,7 @@ nav.topbar .logo{margin-right:auto}
 
     <div class="card guia-c" style="border-color:#f1c40f"><h3>💰 ArgenCoins (AC)</h3><ul><li>Ganás <b>1 AC por minuto</b> jugado.</li><li><b>Premio diario</b> al entrar (más grande si venís varios días seguidos).</li><li><b>4 horas jugadas en el día</b> = plano de montura de regalo.</li><li>Votando el server todos los días: <b>100 AC</b>.</li><li>Logros, eventos, misiones e invitar amigos dan más AC.</li><li><code>/saldo</code> te dice cuánto tenés.</li></ul></div>
 
-    <div class="card guia-c"><h3>🛒 Tienda oficial</h3><ul><li>Flechas y dardos, narcóticos, metal, polímero, criopods, leche de wyvern, GPS, transpondedores y un <b>kit de 5 planos de armas</b>.</li><li><b>Monturas:</b> 250 AC (Giga, Carcha y Quetzal plataforma 1500 AC).</li><li><b>Dinos nivel 1 en criopod:</b> 1000 AC, elegís el sexo.</li><li>Comprás desde la <a href="#tienda">Tienda</a> de la página o en el juego: <code>/tienda</code>, <code>/comprar T1</code>, <code>/comprar montura rex</code>, <code>/comprar dino rex hembra</code>.</li><li>Los dinos llegan en criopod: en el juego escribí <code>/recibir</code>.</li></ul></div>
+    <div class="card guia-c"><h3>🛒 Tienda Argento</h3><ul><li>Flechas y dardos, narcóticos, metal, polímero, criopods, leche de wyvern, GPS, transpondedores y un <b>kit de 5 planos de armas</b>.</li><li><b>Monturas:</b> 250 AC (Giga, Carcha y Quetzal plataforma 1500 AC).</li><li><b>Dinos nivel 1 en criopod:</b> 1000 AC, elegís el sexo.</li><li>Comprás desde la <a href="#tienda">Tienda</a> de la página o en el juego: <code>/tienda</code>, <code>/comprar T1</code>, <code>/comprar montura rex</code>, <code>/comprar dino rex hembra</code>.</li><li>Los dinos llegan en criopod: en el juego escribí <code>/recibir</code>.</li></ul></div>
 
     <div class="card guia-c"><h3>📦 Mercado entre jugadores</h3><ul><li>En la Tienda → <b>Vender</b>: elegís qué vender de tu inventario del juego y le ponés precio en AC (tenés que estar <b>conectado</b>).</li><li><b>El item sale de tu inventario</b> y queda publicado: armas, monturas, recursos y <b>criopods con el dino adentro</b>.</li><li>Cuando alguien lo compra, <b>te llegan las AC al instante</b>, el item <b>aparece solo en el inventario del comprador</b> (en cualquier mapa) y la venta desaparece de la página.</li><li>¿Te arrepentiste? Botón <b>↩️ Cancelar y devolver a mi inventario</b> (o <code>/cancelar 12</code>): el item vuelve solo.</li><li>También podés publicar pedidos: <code>/buscar</code>. <b>Canje:</b> garras y dientes de alfa por premios (<code>/canjear</code>).</li></ul></div>
     <div class="card guia-c" style="border-color:#e74c3c"><h3>🏚️ Bases abandonadas</h3><ul><li>Si nadie de la tribu entra <b>4 días</b> (1 hora seguida), la base queda <b>abierta para raidear</b>: se pueden romper sus estructuras y quedarse con sus dinos. Después se borra y los dinos que quedan van al martillero de la página.</li><li>Para salvarla alcanza con que alguien de la tribu se conecte 1 hora seguida.</li></ul></div>
@@ -873,7 +873,7 @@ nav.topbar .logo{margin-right:auto}
     </div>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
       <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">🗳️ Votar el próximo mapa</h3><div class="acts" id="voteBtns"></div></div>
-      <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">🛒 Tienda oficial</h3><div class="acts" id="shopBtns"></div></div>
+      <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">🛒 Tienda Argento</h3><div class="acts" id="shopBtns"></div></div>
       <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">🐎 Monturas y 🦖 dinos</h3>
         <p class="small mut" style="margin:0 0 6px">Montura: llega sola a tu inventario (tenés que estar conectado).</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><select class="inp" id="buySaddle"></select>
@@ -1003,7 +1003,7 @@ nav.topbar .logo{margin-right:auto}
   </button>
   <div class="hub">
     <button class="hub-tile h-ropa" data-p="ropa" onclick="tshow('ropa')"><div class="hub-emoji">👕</div><b>Ropa y skins</b><span>Pelaje, Bob's, Lost Colony y más</span></button>
-    <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda del server</b><span>Flechas, recursos, kits</span></button>
+    <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda Argento</b><span>Flechas, recursos, kits</span></button>
     <button class="hub-tile" data-p="monturas" onclick="tshow('monturas')"><img src="img/wiki/Rex_Saddle.png" alt="" loading="lazy"><b>Monturas</b><span>Desde 250 AC</span></button>
     <button class="hub-tile" data-p="dinos" onclick="tshow('dinos')"><img src="img/wiki/Rex.png" alt="" loading="lazy"><b>Dinos en criopod</b><span>Nivel 1, 1000 AC</span></button>
     <button class="hub-tile" data-p="tribu" onclick="tshow('tribu')"><img src="img/wiki/Assault_Rifle.png" alt="" loading="lazy"><b>Tienda de la tribu</b><span>Con los ACT de tu tribu</span></button>
@@ -1026,7 +1026,7 @@ nav.topbar .logo{margin-right:auto}
   <div id="ropaList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;max-height:640px;overflow:auto;margin-top:8px"></div>
 </div>
   <div class="tpanel" data-p="server">
-    <h3 class="tsec">🛒 Tienda del server</h3><p class="sub" style="margin:-4px 0 12px">Pagás con ArgenCoins y el item llega solo a tu inventario (tenés que estar conectado al juego).</p>
+    <h3 class="tsec">🛒 Tienda Argento</h3><p class="sub" style="margin:-4px 0 12px">Pagás con ArgenCoins y el item llega solo a tu inventario (tenés que estar conectado al juego).</p>
     <div class="tshop-grid" id="shopGrid"></div>
   </div>
   <div class="tpanel" data-p="engramas">
@@ -3677,7 +3677,7 @@ async function shopBuy(cmd) {
 }
 // ---------- centro de tiendas ----------
 const ITEM_ICON = { T1: 'Tranq_Arrow', T2: 'Tranquilizer_Dart', T3: 'Narcotic', T4: 'Stimulant', T5: 'Bola', T6: 'Metal_Ingot', T7: 'Polymer', T8: 'Cementing_Paste',
-  T9: 'Black_Pearl', T10: 'Silica_Pearls', T11: 'Cryopod', T13: 'Raw_Prime_Meat', T14: 'Wyvern_Milk', T15: 'Rex', T16: 'Rex', T17: 'GPS', T18: 'Transponder_Tracker', T19: 'Transponder_Node', T20: 'Rockarrot' };
+  T9: 'Black_Pearl', T10: 'Silica_Pearls', T11: 'Cryopod', T13: 'Raw_Prime_Meat', T14: 'Wyvern_Milk', T15: 'Rex', T16: 'Rex', T17: 'GPS', T18: 'Transponder_Tracker', T19: 'Transponder_Node', T20: 'Rockarrot', T26: 'Medical_Brew', T27: 'Bed' };
 const DINO_ICON = { rex: 'Rex', raptor: 'Raptor', trike: 'Trike', stego: 'Stegosaurus', anquilo: 'Ankylosaurus', argentavis: 'Argentavis', ptera: 'Pteranodon',
   quetzal: 'Quetzal', spino: 'Spino', mamut: 'Mammoth', doedi: 'Doedicurus', sable: 'Sabertooth', lobo: 'Direwolf', thyla: 'Thylacoleo', megalodon: 'Megalodon',
   mosa: 'Mosasaurus', para: 'Parasaur', carno: 'Carnotaurus', alo: 'Allosaurus', theri: 'Therizinosaur', bary: 'Baryonyx', tapejara: 'Tapejara', castor: 'Castoroides_Saddle',
@@ -4061,7 +4061,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612011230';
+const WEB_VERSION = '202612011300';
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
