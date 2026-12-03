@@ -635,6 +635,8 @@ nav.topbar .logo{margin-right:auto}
   <h1>ARGENTOPRO<br><span>ARK Ascended</span></h1>
   <p>Server argentino de ARK: Survival Ascended. Ragnarok con los dinos de todos los mapas, todo x5, PvE y crossplay (PC, Xbox y PlayStation).</p>
   <div class="chips" id="liveChips"><span class="chip">Cargando estado del server...</span></div>
+  <div style="margin-bottom:10px"><a class="btn" href="argentopro://jugar" onclick="jugarClick()" style="background:linear-gradient(90deg,#2ecc71,#27ae60);color:#06110a;font-size:20px;padding:14px 30px;font-weight:800;box-shadow:0 0 22px rgba(46,204,113,.55)">🎮 JUGAR</a>
+    <div id="jugarAyuda" class="small" style="display:none;margin-top:8px;max-width:560px;background:#0006;border:1px solid #2ecc71;border-radius:8px;padding:10px">¿No se abrió el juego? Es la primera vez: <a href="descargas/EntrarArgentoPro.exe" download style="color:#2ecc71;font-weight:700">bajá el programa Entrar a ArgentoPro</a> y abrilo una vez (si Windows avisa, tocá <i>Más información → Ejecutar de todas formas</i>). Abre ARK y entra solo al server. Desde ahí, este botón JUGAR (o el ícono <b>Jugar ArgentoPro</b> del escritorio) te mete directo.</div></div>
   <div><a class="btn" href="#info">Cómo entrar</a> <a class="btn sec" href="#mercado">Tienda</a> <a class="btn sec" href="#dinos">Guía de tameo</a> <a class="btn dc" href="https://tinyurl.com/argentodiscord" target="_blank" rel="noopener">Unite al Discord</a> <a class="btn" style="background:#2ecc71;color:#08130c" href="votar.html" target="_blank" rel="noopener">🗳️ Votá el server</a></div>
   <div class="card qrbox" style="margin-top:18px;max-width:560px;background:rgba(0,0,0,.6)">
     <a href="https://tinyurl.com/argentodiscord" target="_blank" rel="noopener"><img src="img/qr-discord.png" alt="QR del Discord"></a>
@@ -4061,7 +4063,13 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612011330';
+const WEB_VERSION = '202612030800';
+// boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
+function jugarClick() {
+  let salio = false; const fue = () => { salio = true; };
+  window.addEventListener('blur', fue, { once: true });
+  setTimeout(() => { window.removeEventListener('blur', fue); if (!salio && document.getElementById('jugarAyuda')) document.getElementById('jugarAyuda').style.display = 'block'; }, 2500);
+}
 async function checkVersion() {
   try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
 }
