@@ -1,5 +1,36 @@
 [
  {
+  "fecha": "2026-12-04",
+  "titulo": "Dinos por bioma y en su cantidad justa, maestrías nuevas, baúles con clave, /buscar, botón JUGAR y más",
+  "nuevo": [
+   "🦖 DINOS DE OTROS MAPAS: ahora hay 5 de cada especie (aberrantes, X, Genesis, Aberration, Lost Island, Fjordur y demás), repartidos en el bioma que les corresponde: los de nieve en la nieve, los de desierto en el desierto, los de pantano en el pantano y los de mar en el mar. Si matás o tameás uno, a la hora aparece otro. Nunca más miles.",
+   "🌿 MENOS DINOS: 30% menos salvajes en todo el mapa, y topes fijos: nutrias 200 en total, osos polares 15, Spinos 15, Quetzales 6. Ningún bicho grande aparece amontonado (como mucho 2 iguales juntos).",
+   "📍 FAUNA ESPECIAL EN SU LUGAR: Astrocetus en la cumbre más alta, Bloodstalker y Megaraptor en el bosque de secuoyas, Ferox y Reina Segadora en las cuevas de hielo y del drake, Desmodus en las cuevas, Deinonychus en su nido, Karkinos, Raptores de Aberration, Pulmonoscorpius Monarch y Minotauro en el desierto, Palaeoctopus en el mar y un Shastasaurus en mar profundo. Si los matan o los tamean, a la hora reaparecen.",
+   "🥚 NIDOS: acercate a menos de 4 metros de un nido y el huevo pasa a tu inventario. Robalo, incubalo y tenés tu cría.",
+   "🎓 MAESTRÍAS CON REGLAS NUEVAS: cada dino acepta 100 puntos en total. Daño: hasta 10 puntos sin grado; sube con cada salvaje que matan tus dinos (montado o siguiéndote). Peso: hasta 10 puntos; farmeá 30 minutos en el día montado y lo subís sin tope. Velocidad: el Experto domador la sube todo lo que quiera. El avance se avisa en el chat y /maestria muestra todo.",
+   "🌈 CARTEL DE BIENVENIDA: cuando entra un Experto (domador, daño, peso o viejo del server), todos ven un cartel en colores con su nombre.",
+   "🫏 Si querés subirle a un dino algo que tu maestría no permite, sale un cartel rojo explicando por qué. Si insistís... mejor no insistas, BURRO.",
+   "🔒 BAÚLES SEGUROS: nadie que no sea de tu tribu puede abrir tus cajas, armarios, cajas fuerte, dinos ni a tu personaje dormido. Y podés ponerles contraseña: /baulclave, /baul, /baulprivado y /baulpublico.",
+   "🔎 /buscar <nombre del dino>: te guía hasta un compañero de tribu, tu dino con ese nombre o el salvaje más cercano de esa especie.",
+   "🛒 TIENDA ARGENTO (la tienda del server se llama así): 25 pociones medicinales (las rojas) por 50 AC y una cama por 20 AC.",
+   "⬡ HEXÁGONOS POR JUGAR: 200 hexágonos de HLN-A cada 10 minutos conectado (1.200 por hora).",
+   "🎮 BOTÓN JUGAR en la página: bajás EntrarArgentoPro una sola vez y después ARK abre y entra solo al server.",
+   "🗡️ /matarcria y /matardino para sacrificar dinos de tu tribu, y fuego amigo activado.",
+   "💀 DINOS CAÍDOS: en Mi cuenta aparecen los dinos de tu tribu que murieron, y los revivís por 1.500 AC.",
+   "⏰ REINICIO DIARIO a las 7 de la mañana, con avisos antes en el chat y en pantalla.",
+   "💬 Discord avisa quién entra al server, no solo quién sale."
+  ],
+  "arreglado": [
+   "Las maestrías de Daño y Peso no sumaban nunca: ahora cuentan.",
+   "Revivir dinos no guardaba los que morían: arreglado.",
+   "/guardarh guarda los huevos de tu tribu a 500 m a la redonda.",
+   "Los dinos invisibles que mataban sin verse (los de Astraeos) se sacaron del mapa.",
+   "Los dinos trabados abajo de la tierra que pegaban desde abajo se sacaron.",
+   "El buscador de tribu muestra las bombas de aceite aunque estén vacías.",
+   "Los que ya jugaban en el server recuperan todos sus engramas al entrar."
+  ]
+ },
+ {
   "fecha": "2026-11-30",
   "titulo": "Barcos, jefes en la arena (Dragón y titanes), defensa con oleadas, engramas, cría x10 y más",
   "nuevo": [
