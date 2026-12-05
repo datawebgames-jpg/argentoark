@@ -1,5 +1,22 @@
 [
  {
+  "fecha": "2026-12-05",
+  "titulo": "Maestrías nuevas: tus dinos libres hasta 100 puntos y bonos de 5 para los Expertos",
+  "nuevo": [
+   "🎓 MAESTRÍAS, CÓMO ES AHORA: cada dino que tameás se sube libre hasta 100 puntos. En cada nivel le ponés lo que quieras: vida, daño, velocidad, estamina, peso. Se terminaron los topes de daño, de peso y de velocidad.",
+   "🏅 BONO DE EXPERTO: cuando el dino llega a 100 ya no acepta más. Pero cada vez que llegás a Experto en una maestría (daño, peso, domador o viejo del server) ganás 5 puntos más para UN dino, en lo que quieras.",
+   "🔄 EL BONO SE GASTA: cuando le ponés esos 5 puntos a un dino, esa maestría vuelve a 0. Para darle 5 más a otro dino tenés que volver a ser Experto. Si sos Experto en varias, tenés varios bonos. Se usan en este orden: daño, peso, domador y viejo del server. Mirá los tuyos con /maestria.",
+   "🥚 HUEVOS AL MATAR: si matás un Deinonychus, un Rock Drake o un Magmasaurio salvaje, te cae al inventario un huevo fecundado de su especie, de nivel al azar.",
+   "🐉 NIDOS DE RAGNAROK: los nidos de wyvern vuelven a ser los del juego, con el huevo a la vista en el nido. El volcán vuelve a tener sus wyverns de fuego, rayo y veneno.",
+   "🦖 VELONASAURIOS: 6 en el desierto y 6 en la selva, de distintos niveles. Si los matan o los tamean, a la hora aparece el reemplazo.",
+   "⚡ BOTÓN RENDIMIENTO: ahora tiene Gamma 4, Gamma 2, Menos encandilamiento (para las luces y dinos que te dejan ciego), Sin pueblo (no te llega la charla del pueblo) y Sin carteles (no te salen los carteles de anuncios)."
+  ],
+  "arreglado": [
+   "Wyverns de hielo: quedan como mucho 6 salvajes en todo el mapa.",
+   "Los nidos ya no te pasan el huevo solo al acercarte: el huevo está en el nido y lo agarrás vos."
+  ]
+ },
+ {
   "fecha": "2026-12-04",
   "titulo": "Dinos por bioma y en su cantidad justa, maestrías nuevas, baúles con clave, /buscar, botón JUGAR y más",
   "nuevo": [

@@ -1180,12 +1180,12 @@ nav.topbar .logo{margin-right:auto}
 
 <section id="maestrias" data-tab="maestrias"><div class="wrap">
   <h2>🎖️ Maestrías</h2>
-  <p class="sub">Todo el server es <b>x5</b>. Con las maestrías cada personaje se gana sus propias ventajas jugando: de <b>Aprendiz</b> a <b>Oficial</b> y a <b>Experto</b>. Cuando subís de grado sale un cartel para todos. Mirá tu avance en el juego con <code>/maestria</code> (y te va avisando en el chat). <b>Cada dino se sube libre hasta 100 puntos, en lo que quieras</b> (daño, peso, velocidad, vida...). <b>Por cada maestría en la que seas Experto, tus dinos aceptan 5 puntos más</b> para poner donde quieras: con las 4, hasta <b>120</b>. Cuando entra un Experto, sale un cartel de bienvenida para todos.</p>
+  <p class="sub">Todo el server es <b>x5</b>. Con las maestrías cada personaje se gana sus propias ventajas jugando: de <b>Aprendiz</b> a <b>Oficial</b> y a <b>Experto</b>. Cuando subís de grado sale un cartel para todos. Mirá tu avance en el juego con <code>/maestria</code> (y te va avisando en el chat). <b>Cada dino se sube libre hasta 100 puntos, en lo que quieras</b> (vida, daño, velocidad, estamina, peso...). Al llegar a 100 ya no acepta más, salvo con un <b>bono de maestría</b>: cada vez que llegás a <b>Experto</b> en una maestría ganás <b>5 puntos más para UN dino</b>, en lo que quieras. Cuando los gastás, <b>esa maestría vuelve a 0</b> y para otro bono tenés que volver a ser Experto. Cuando entra un Experto, sale un cartel de bienvenida para todos.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px">
-    <div class="card"><h3>🦖 Domador</h3><p class="small">Se gana <b>tameando</b> (también reclamando crías salvajes).</p><p class="small mut" id="maeNivDom"></p><p class="small"><b>Experto:</b> tameás <b>x10</b> y <b>+5 puntos</b> para cada dino.</p></div>
-    <div class="card"><h3>⚔️ Daño</h3><p class="small">Se gana <b>matando salvajes con tus dinos</b> (montado o con dinos que te siguen).</p><p class="small mut" id="maeNivDan"></p><p class="small"><b>Experto:</b> <b>+5 puntos</b> para cada dino.</p></div>
-    <div class="card"><h3>🎒 Peso</h3><p class="small">Se gana <b>farmeando montado en tus dinos</b> (cada minuto que tu dino junta cosas).</p><p class="small mut" id="maeNivPes"></p><p class="small"><b>Experto:</b> <b>+5 puntos</b> para cada dino.</p></div>
-    <div class="card"><h3>🧓 Viejo del server</h3><p class="small">Se gana <b>jugando horas</b>. Cada 4 horas en el día hay premio.</p><p class="small mut" id="maeNivVie"></p><p class="small"><b>Experto:</b> ganás experiencia <b>x10</b> y <b>+5 puntos</b> para cada dino. Los <b>casados</b> también tienen experiencia x10 y +50% de peso cuando andan juntos.</p></div>
+    <div class="card"><h3>🦖 Domador</h3><p class="small">Se gana <b>tameando</b> (también reclamando crías salvajes).</p><p class="small mut" id="maeNivDom"></p><p class="small"><b>Experto:</b> tameás <b>x10</b> y un <b>bono de 5 puntos</b> para un dino pasado los 100 (al gastarlo, esta maestría vuelve a 0).</p></div>
+    <div class="card"><h3>⚔️ Daño</h3><p class="small">Se gana <b>matando salvajes con tus dinos</b> (montado o con dinos que te siguen).</p><p class="small mut" id="maeNivDan"></p><p class="small"><b>Experto:</b> un <b>bono de 5 puntos</b> para un dino pasado los 100 (al gastarlo, esta maestría vuelve a 0).</p></div>
+    <div class="card"><h3>🎒 Peso</h3><p class="small">Se gana <b>farmeando montado en tus dinos</b> (cada minuto que tu dino junta cosas).</p><p class="small mut" id="maeNivPes"></p><p class="small"><b>Experto:</b> un <b>bono de 5 puntos</b> para un dino pasado los 100 (al gastarlo, esta maestría vuelve a 0).</p></div>
+    <div class="card"><h3>🧓 Viejo del server</h3><p class="small">Se gana <b>jugando horas</b>. Cada 4 horas en el día hay premio.</p><p class="small mut" id="maeNivVie"></p><p class="small"><b>Experto:</b> ganás experiencia <b>x10</b> y un <b>bono de 5 puntos</b> para un dino pasado los 100 (al gastarlo, esta maestría vuelve a 0). Los <b>casados</b> también tienen experiencia x10 y +50% de peso cuando andan juntos.</p></div>
   </div>
   <div class="filters"><input id="maeQ" placeholder="Buscar personaje..." autocomplete="off"></div>
   <div id="maeCont"><p class="mut small">Cargando...</p></div>
@@ -4083,7 +4083,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612060430';
+const WEB_VERSION = '202612060500';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
