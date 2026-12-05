@@ -4083,7 +4083,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612060330';
+const WEB_VERSION = '202612060400';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4328,13 +4328,14 @@ body.juego #jg{display:grid;grid-template-columns:220px 1fr;grid-template-rows:a
   </div>
 </div>
 <script>
-const REND = [['neblina', '🌫️ Sin niebla', '🌫️ Niebla'], ['tormentas', '⛈️ Sin tormentas', '⛈️ Tormentas'], ['pasto', '🌾 Sin pastos', '🌾 Pastos'], ['rendimiento', '🚀 Rendimiento', '🎨 Gráficos normales'], ['brillo', '😎 Menos encandilamiento', '💡 Brillo normal']];
+const REND = [['neblina', '🌫️ Sin niebla', '🌫️ Niebla'], ['tormentas', '⛈️ Sin tormentas', '⛈️ Tormentas'], ['pasto', '🌾 Sin pastos', '🌾 Pastos'], ['rendimiento', '🚀 Rendimiento', '🎨 Gráficos normales'], ['brillo', '😎 Menos encandilamiento', '💡 Brillo normal'], ['sinpueblo', '🤫 Sin pueblo', '🏘️ Con pueblo'], ['sincarteles', '🚫 Sin carteles', '📢 Con carteles']];
 let rendEst = null;
 function rendBtn(txt, fn, col) { return `<button onclick="${fn}" style="padding:13px;font-size:17px;font-weight:800;border:0;border-radius:10px;cursor:pointer;background:${col};color:#111">${txt}</button>`; }
 function pintarRend() {
   $('rendBtns').innerHTML = REND.map(([k, si, no]) => rendBtn(rendEst && rendEst[k] ? no : si, `rendToggle('${k}')`, rendEst && rendEst[k] ? '#95a5a6' : '#f1c40f')).join('')
     + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">' + [[4, '☀️ Gamma 4'], [2, '🌗 Gamma 2'], [0, '↩️ Gamma normal']].map(([v, t]) => rendBtn(t, `rendGamma(${v})`, rendEst && (rendEst.gamma || 0) === v ? '#95a5a6' : '#f39c12')).join('') + '</div>'
     + '<p class="small mut" style="margin:0">😎 <b>Menos encandilamiento</b> saca el resplandor de las luces, los destellos y el golpe de luz al salir de una cueva: los dinos y luces que brillan mucho ya no te dejan ciego. El <b>gamma</b> sube o baja el brillo de toda la pantalla.</p>'
+    + '<p class="small mut" style="margin:0">🤫 <b>Sin pueblo</b>: no te llega la charla de los del pueblo en el chat. 🚫 <b>Sin carteles</b>: no te salen los carteles de anuncios y eventos (los avisos de reinicio te llegan igual).</p>'
     + rendBtn('📘 Engramas (hasta tu nivel, 10 AC)', 'rendEngramas()', '#3498db');
 }
 async function abrirRend() {
