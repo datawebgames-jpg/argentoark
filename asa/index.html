@@ -1903,6 +1903,12 @@ async function pedidoDiaria() {
   try { const r = await post('pedidos', { token: getTok(), action: 'diaria' }); alert(r.error ? ('⚠️ ' + r.error) : ('✅ ' + r.text)); } catch { alert('No se pudo conectar con el server.'); }
   loadPueblo();
 }
+async function pedidoNavidad() {
+  const Nq = pedidosData && pedidosData.navidad; if (!Nq) return;
+  if (!confirm('¿Entregarle a ' + Nq.nombre + ' la misión de Navidad?\n\nPide: ' + Nq.pide + '\nPremio: ' + Nq.premio + '\n\nSe sacan de tu inventario en el juego.')) return;
+  try { const r = await post('pedidos', { token: getTok(), action: 'navidad' }); alert(r.error ? ('⚠️ ' + r.error) : ('✅ ' + r.text)); } catch { alert('No se pudo conectar con el server.'); }
+  loadPueblo();
+}
 async function pedidoTruco() {
   try {
     const r = await post('juegosweb', { token: getTok(), action: 'fn', arg: 'fn:truco:desafio' });
@@ -1966,6 +1972,20 @@ async function loadPueblo() {
         : !lg ? '<div class="small" style="color:#f39c12;margin-top:8px">Para participar <a href="#cuenta">vinculá tu cuenta</a>.</div>'
         : '<button class="btn" style="margin-top:8px"' + (conD && ok ? '' : ' disabled') + ' onclick="pedidoDiaria()">📦 Entregar misión diaria</button>' + (conD ? '' : '<p class="small" style="color:#f39c12;margin:6px 0 0">No estás conectado y vivo en el juego.</p>'))
       + '</div>';
+  }
+  // (5/12) mision de Navidad de Dona Rosa (desde el martes 8): solo aparece cuando esta activa
+  const Nq = pedidosData ? pedidosData.navidad : (d.pedidos && d.pedidos.navidad);
+  if (Nq) {
+    const lg = !!getTok(), conN = pedidosData && pedidosData.conectado, okN = Array.isArray(Nq.tiene) && Nq.items.every((it, i) => Nq.tiene[i] >= it.cant);
+    ped += '<div class="card" style="border-color:#e74c3c;margin-bottom:14px;background:linear-gradient(135deg,rgba(231,76,60,.12),rgba(46,204,113,.12))"><h3 style="margin:0 0 2px">🎄 Misión de Navidad · una vez por día</h3>'
+      + '<div style="font-size:17px;margin:4px 0"><b>' + esc(Nq.nombre) + '</b> pide: <b>' + esc(Nq.pide) + '</b></div>'
+      + '<div class="small mut">"' + esc(Nq.dice.charAt(0).toUpperCase() + Nq.dice.slice(1)) + '"</div>'
+      + '<div class="small" style="margin:6px 0">🎁 Premio: <b>' + esc(Nq.premio) + '</b> <span class="mut">(o compralo en la Tienda, T29)</span></div>'
+      + (Array.isArray(Nq.tiene) ? '<div class="small">🎒 Tenés: ' + Nq.items.map((it, i) => '<b style="color:' + (Nq.tiene[i] >= it.cant ? '#2ecc71' : '#e74c3c') + '">' + Nq.tiene[i] + '/' + it.cant + '</b> ' + esc(it.texto.replace(/^\d+ /, ''))).join(' · ') + '</div>' : '')
+      + (Nq.hecho ? '<div class="small" style="color:#2ecc71;margin-top:8px">✅ Ya la hiciste hoy. Mañana podés de nuevo.</div>'
+        : !lg ? '<div class="small" style="color:#f39c12;margin-top:8px">Para participar <a href="#cuenta">vinculá tu cuenta</a>.</div>'
+        : '<button class="btn" style="margin-top:8px"' + (conN && okN ? '' : ' disabled') + ' onclick="pedidoNavidad()">🎄 Entregar y recibir el arbolito</button>' + (conN ? '' : '<p class="small" style="color:#f39c12;margin:6px 0 0">No estás conectado y vivo en el juego.</p>'))
+      + '<div class="small mut" style="margin-top:6px">La montura tiene que estar en tu inventario, no puesta en el dino. En el juego: <code>/navidad</code></div></div>';
   }
   let h = ped + '<div class="card" style="border-color:#f1c40f;margin-bottom:14px"><b>👑 Monarca del momento:</b> ' + (d.monarca ? d.monarca.nombre + ' <span class="mut">(' + d.monarca.tribu + ')</span>' : 'todavía no hay') + '</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px">';
@@ -4063,7 +4083,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612052100';
+const WEB_VERSION = '202612052130';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
