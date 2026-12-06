@@ -978,6 +978,12 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none">🥣 Comprarle a Martita</button>
   </div>
   <div id="martitaBoxT" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card noel-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#e74c3c;background:linear-gradient(90deg,rgba(231,76,60,.18),rgba(255,255,255,.04));cursor:pointer" onclick="noelAbrir()">
+    <div style="font-size:64px;line-height:1;background:radial-gradient(circle,#fff,#e74c3c);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none">🎅</div>
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px"><span style="color:#ff4d4d">PAPÁ</span> <span style="color:#fff">NOEL</span></h3><p class="small mut" style="margin:0">¡JOJO! Ya llegó la Navidad: arbolito, luces, corona, muñeco de nieve, caja de regalo, gorro y suéter navideño. Tocá para comprar.</p></div>
+    <button class="b2 p" style="flex:none;background:#e74c3c;color:#fff">🎁 Regalos de Papá Noel</button>
+  </div>
+  <div id="noelBox" style="display:none;margin:-6px 0 14px"></div>
   <p class="sub">Elegí qué querés ver. Todo se puede mirar; <b>para comprar o vender tenés que vincular tu cuenta</b>.</p>
 
 <div id="armadurasBox" class="card" style="border-color:#95a5a6;margin:12px 0">
@@ -1834,6 +1840,26 @@ async function martitaComprar(n, cant) {
   const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
   show('👵 Martita te está despachando...');
   try { const r = await post('act', { token, cmd: 'martita ' + n + ' ' + cant }); show('👵 ' + (r.error || (r.replies || []).join(' '))); setTimeout(() => { loadMe(); }, 800); }
+  catch { show('No se pudo conectar con el server.'); }
+}
+
+// ===== (6/12) Papa Noel: los productos de Navidad de la tienda (T29 a T36) =====
+const NOEL = [[29, '🎄 Arbolito de Navidad', 150], [30, '💡 Luces de Navidad x5', 80], [31, '🌿 Corona navideña', 50], [32, '🧦 Bota navideña', 50], [33, '⛄ Muñeco de nieve', 80], [34, '🎁 Caja de regalo (baúl)', 100], [35, '🎅 Gorro de Papá Noel (skin)', 100], [36, '🦖 Suéter navideño de Rex (skin)', 150]];
+function noelAbrir() {
+  const box = document.getElementById('noelBox'); if (!box) return;
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  box.innerHTML = `<div class="card" style="border-color:#e74c3c"><p class="small" style="margin:0 0 10px">🎅 <i>"¡JOJO! Se viene la Navidad y ya están rompiendo con los regalitos... ¡Qué ganas de joder, che! Elegí nomás."</i></p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${NOEL.map(k => `<div class="card" style="margin:0;padding:10px 12px">
+      <b style="font-size:16px">${k[1]}</b><div class="small mut">${k[2]} AC</div>
+      <div style="margin-top:8px"><button class="b2 p" style="background:#e74c3c;color:#fff" onclick="noelComprar(${k[0]})">Comprar · ${k[2]} AC</button></div></div>`).join('')}</div>
+    <p class="mut small" style="margin:10px 0 0">Tenés que tener la cuenta vinculada y estar conectado en el juego: va directo a tu inventario. En el chat: <code>/comprar T29</code> (arbolito), etc.</p><div class="noelRes" style="margin-top:8px;font-weight:600"></div></div>`;
+  box.style.display = '';
+}
+async function noelComprar(id) {
+  const out = document.querySelector('.noelRes'), show = t => { if (out) out.textContent = t; };
+  const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
+  show('🎅 Papá Noel está buscando en la bolsa...');
+  try { const r = await post('act', { token, cmd: 'comprar T' + id }); show('🎅 ' + (r.error || (r.replies || []).join(' '))); setTimeout(() => { loadMe(); }, 800); }
   catch { show('No se pudo conectar con el server.'); }
 }
 async function act(cmd) {
@@ -4120,7 +4146,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612061600';
+const WEB_VERSION = '202612061700';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4128,7 +4154,7 @@ function jugarClick() {
   setTimeout(() => { window.removeEventListener('blur', fue); if (!salio && document.getElementById('jugarAyuda')) document.getElementById('jugarAyuda').style.display = 'block'; }, 2500);
 }
 async function checkVersion() {
-  try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) location.reload(); } catch { }
+  try { const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== WEB_VERSION) { let u = 0; try { u = +sessionStorage.getItem('webRecarga') || 0; } catch { } if (Date.now() - u > 600000) { try { sessionStorage.setItem('webRecarga', Date.now()); } catch { } location.reload(); } } } catch { }
 }
 setInterval(checkVersion, 120000); checkVersion();
 $('linkCode').addEventListener('keydown', e => { if (e.key === 'Enter') doLink(); });
