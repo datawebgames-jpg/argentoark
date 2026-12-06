@@ -898,6 +898,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   </div>
   <div class="hub">
     <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda del server</b><span>Flechas, recursos, kits</span></button>
+    <button class="hub-tile" data-p="papanoel" onclick="tshow('papanoel')"><div class="hub-emoji">🎅</div><b>Papá Noel</b><span>Todo de Navidad · desde 50 AC</span></button>
     <button class="hub-tile" data-p="martita" onclick="tshow('martita')"><div class="hub-emoji">👵</div><b>Martita</b><span>Kibbles y piensos · desde 50 AC</span></button>
     <button class="hub-tile" data-p="engramas" onclick="tshow('engramas')"><div class="hub-emoji">📜</div><b>Engramas</b><span>Aquatica y Genesis · 400 AC</span></button>
     <button class="hub-tile" data-p="misiong2" onclick="tshow('misiong2')"><div class="hub-emoji">🎯</div><b>Misiones Genesis 2</b><span>500 AC cada una</span></button>
@@ -915,6 +916,11 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="tpanel" data-p="server">
     <h3 class="tsec">🛒 Tienda del server</h3><p class="sub" style="margin:-4px 0 12px">Pagás con ArgenCoins y el item llega solo a tu inventario (tenés que estar conectado al juego).</p>
     <div class="tshop-grid" id="shopGrid"></div>
+  </div>
+  <div class="tpanel" data-p="papanoel">
+    <h3 class="tsec">🎅 Papá Noel · todo de Navidad</h3><p class="sub" style="margin:-4px 0 12px">Arbolito, luces, coronas, botas, muñecos de nieve, cajas de regalo y la ropa de las fiestas. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). ¿Querés el arbolito gratis? Hacele la <a href="#pueblo">misión de Navidad a Doña Rosa</a> en El Pueblo.</p>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:#e74c3c;margin-bottom:12px"><div style="font-size:60px;line-height:64px">🎅</div><div style="flex:1;min-width:220px"><b>Papá Noel</b><div class="small mut" style="margin-top:2px">Llegó al pueblo con el trineo cargado. Todo lo del evento de invierno, para que cada base tenga su Navidad. Se paga con AC, los mismos que ganás jugando.</div></div></div>
+    <div class="tshop-grid" id="navList"></div>
   </div>
   <div class="tpanel" data-p="martita">
     <h3 class="tsec">👵 Martita · kibbles y piensos</h3><p class="sub" style="margin:-4px 0 12px">Los seis tipos de kibble para tamear, frescos de su olla. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). En el chat: <code>/kibble excepcional 10</code>.</p>
@@ -1716,6 +1722,9 @@ async function pedidoEntregar() {
   try { const r = await post('pedidos', { token: getTok(), action: 'entregar', id: A.id, montura: sel ? sel.value : '' }); alert(r.error ? ('⚠️ ' + r.error) : ('✅ ' + r.text)); } catch { alert('No se pudo conectar con el server.'); }
   loadPueblo();
 }
+async function pedidoNavidad() {
+  try { const r = await post('pedidos', { token: getTok(), action: 'navidad' }); alert(r.error ? ('⚠️ ' + r.error) : ('✅ ' + r.text)); loadPueblo(); loadMe(); } catch { alert('No se pudo conectar.'); }
+}
 async function pedidoDiaria() {
   const Dq = pedidosData && pedidosData.diaria; if (!Dq) return;
   if (!confirm('¿Entregarle a ' + Dq.nombre + ' la misión diaria?\n\nPide: ' + Dq.pide + '\nPremio: ' + Dq.premio + '\n\nSe sacan de tu inventario en el juego.')) return;
@@ -1790,6 +1799,20 @@ async function loadPueblo() {
       + (Dq.hecho ? '<div class="small" style="color:#2ecc71;margin-top:8px">✅ Ya la hiciste hoy. Mañana hay otra.</div>'
         : !lg ? '<div class="small" style="color:#f39c12;margin-top:8px">Para participar <a href="#cuenta">vinculá tu cuenta</a>.</div>'
         : '<button class="btn" style="margin-top:8px"' + (conD && ok ? '' : ' disabled') + ' onclick="pedidoDiaria()">📦 Entregar misión diaria</button>' + (conD ? '' : '<p class="small" style="color:#f39c12;margin:6px 0 0">No estás conectado y vivo en el juego.</p>'))
+      + '</div>';
+  }
+  const Nv = pedidosData ? pedidosData.navidad : (d.pedidos && d.pedidos.navidad);
+  if (Nv) {
+    const lgN = !!getTok(), conN = pedidosData && pedidosData.conectado, tieneN = Array.isArray(Nv.tiene) ? Nv.tiene : null;
+    const okN = tieneN && (Nv.items || []).every((i, k) => tieneN[k] >= i.cant);
+    ped += '<div class="card" style="border:2px solid #e74c3c;background:linear-gradient(160deg,rgba(231,76,60,.14),rgba(46,204,113,.08));margin-bottom:14px"><h3 style="margin:0 0 2px">🎄 Misión de Navidad · una vez por día</h3>'
+      + '<div style="font-size:17px;margin:4px 0"><b>' + esc(Nv.nombre) + '</b> pide: <b>' + esc(Nv.pide) + '</b></div>'
+      + '<div class="small mut">"' + esc(Nv.dice.charAt(0).toUpperCase() + Nv.dice.slice(1)) + '"</div>'
+      + '<div class="small" style="margin:6px 0">🎁 Premio: <b>' + esc(Nv.premio) + '</b> (el arbolito también se compra en la Tienda con <a href="#mercado" onclick="setTimeout(() => tshow(\'papanoel\'), 150)">Papá Noel</a>)</div>'
+      + ((Nv.items || []).length ? '<div class="small">' + Nv.items.map((i, k) => '🎒 ' + esc(i.texto) + (tieneN ? ': <b style="color:' + (tieneN[k] >= i.cant ? '#2ecc71' : '#e74c3c') + '">tenés ' + tieneN[k] + '</b>' : '')).join('<br>') + '</div>' : '')
+      + (Nv.hecho ? '<div class="small" style="color:#2ecc71;margin-top:8px">✅ Ya la hiciste hoy. Mañana podés hacerla de nuevo.</div>'
+        : !lgN ? '<div class="small" style="color:#f39c12;margin-top:8px">Para participar <a href="#cuenta">vinculá tu cuenta</a>.</div>'
+        : '<button class="btn" style="margin-top:8px"' + (conN && okN ? '' : ' disabled') + ' onclick="pedidoNavidad()">🎄 Entregar y llevarme el arbolito</button>' + (conN ? '<div class="small mut" style="margin-top:6px">La montura tiene que estar en tu inventario, no puesta en el dino.</div>' : '<p class="small" style="color:#f39c12;margin:6px 0 0">No estás conectado y vivo en el juego.</p>'))
       + '</div>';
   }
   let h = ped + '<div class="card" style="border-color:#f1c40f;margin-bottom:14px"><b>👑 Monarca del momento:</b> ' + (d.monarca ? d.monarca.nombre + ' <span class="mut">(' + d.monarca.tribu + ')</span>' : 'todavía no hay') + '</div>';
@@ -3505,13 +3528,15 @@ function renderEngramas() {
   $('engPrecio').textContent = eng[0]?.price || 400;
   $('engFiltro').innerHTML = ['', ...grupos].map(g => `<button class="${g === engGrupo ? '' : 'b2'}" onclick="engGrupo='${esc(g)}';renderEngramas()">${g || 'Todos'} (${g ? eng.filter(e => e.grupo === g).length : eng.length})</button>`).join(' ');
   $('engList').innerHTML = eng.filter(e => !engGrupo || e.grupo === engGrupo).map(e => `<div class="tshop-item"><span class="q">${esc(e.grupo)}</span><div class="hub-emoji" style="font-size:44px;line-height:70px">📜</div><div class="nm">${esc(e.name)}</div><div class="pr">${e.price} AC</div><button onclick="shopBuy('comprar engrama ${esc(e.code)}')">Comprar</button></div>`).join('');
+  const NAVI = { T29: '🎄', T30: '✨', T31: '🔔', T32: '🧦', T33: '⛄', T34: '🎁', T35: '🎅', T36: '🧥' };
+  $('navList').innerHTML = (lastData?.shop || []).filter(i => NAVI[i.code]).map(i => `<div class="tshop-item"><span class="q">Navidad</span><div class="hub-emoji" style="font-size:44px;line-height:70px">${NAVI[i.code]}</div><div class="nm">${esc(i.name)}</div><div class="pr">${i.price} AC</div><button onclick="shopBuy('comprar ${esc(i.code)}')">Comprar</button></div>`).join('');
   $('kibList').innerHTML = (x.kibbles || []).map(k => `<div class="tshop-item"><span class="q">Martita</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🍖</div><div class="nm">${esc(k.name)}</div><div class="pr">${k.price} AC c/u</div><button onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('');
   const ms = x.misiones || [];
   if (ms.length) { $('misPrecio').textContent = ms[0].price; $('misHex').textContent = ms[0].hex.toLocaleString('es-AR');
     $('misList').innerHTML = ms.map(m => `<div class="tshop-item"><span class="q">Genesis 2</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🎯</div><div class="nm">${esc(m.name)}</div><div class="pr">${m.price} AC</div><button onclick="shopBuy('comprar mision ${esc(m.code)}')">Completar</button></div>`).join(''); }
 }
 function renderShop() {
-  const sh = lastData?.shop || [];
+  const sh = (lastData?.shop || []).filter(i => !/^T(29|3[0-6])$/.test(i.code));
   $('shopGrid').innerHTML = sh.map(i => card(ITEM_ICON[i.code] || 'Cryopod', i.name, i.price + ' AC', `<button onclick="shopBuy('comprar ${esc(i.code)}')">Comprar</button>`, i.code))
     .join('') + card('Assault_Rifle', 'Kit de 5 planos de armas', '3000 AC', `<button onclick="shopBuy('comprar T12')">Comprar</button>`, 'T12');
   const x = lastData?.shopExtra;
