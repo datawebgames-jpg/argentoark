@@ -918,6 +918,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   </div>
   <div class="tpanel" data-p="martita">
     <h3 class="tsec">👵 Martita · kibbles y piensos</h3><p class="sub" style="margin:-4px 0 12px">Los seis tipos de kibble para tamear, frescos de su olla. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). En el chat: <code>/kibble excepcional 10</code>.</p>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:#f1c40f;margin-bottom:12px"><div style="font-size:60px;line-height:64px">👵</div><div style="flex:1;min-width:220px"><b>Martita, la cocinera del pueblo</b><div class="small mut" style="margin-top:2px">Llegó al pueblo con una olla enorme y un recetario de su abuela. Los más fáciles salen 50 AC, el excepcional 230 AC (10 por 2.000 AC). <a href="#pueblo">Conocela en El Pueblo</a>.</div></div></div>
     <div class="tshop-grid" id="kibList"></div>
   </div>
   <div class="tpanel" data-p="engramas">
@@ -1729,6 +1730,12 @@ async function pedidoTruco() {
     if (typeof loadJuegos === 'function') loadJuegos();
   } catch { alert('No se pudo conectar con el server.'); }
 }
+// Martita: botones para comprar los 6 kibbles (se usa en la Tienda y en El Pueblo)
+function martitaCompras() {
+  const ks = (lastData && lastData.shopExtra && lastData.shopExtra.kibbles) || [];
+  if (!ks.length) return '<p class="small mut">Los precios se cargan en unos segundos: <a href="#mercado" onclick="setTimeout(() => tshow(\'martita\'), 150)">ver en la Tienda</a>.</p>';
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px">' + ks.map(k => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,.06);text-align:center"><div style="font-size:30px;line-height:36px">🍖</div><b>${esc(k.name)}</b><div class="small" style="margin:2px 0 8px;color:#f1c40f">${k.price} AC c/u</div><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('') + '</div>';
+}
 async function loadPueblo() {
   const box = $('puebloCont'); box.innerHTML = '<p class="mut small">Cargando...</p>';
   if (apiBase === null) await getStatus().catch(() => { });
@@ -1787,10 +1794,11 @@ async function loadPueblo() {
   }
   let h = ped + '<div class="card" style="border-color:#f1c40f;margin-bottom:14px"><b>👑 Monarca del momento:</b> ' + (d.monarca ? d.monarca.nombre + ' <span class="mut">(' + d.monarca.tribu + ')</span>' : 'todavía no hay') + '</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px">';
-  for (const p of d.gente) h += '<div class="card" style="border-left:4px solid ' + (col[p.bando] || '#888') + '"><h3 style="margin:0 0 2px">' + (p.id === 'martita' ? '👵 ' : p.sexo === 'mujer' ? '👩 ' : '👨 ') + p.nombre + '</h3><div class="small mut">' + p.oficio + ' · <span style="color:' + (col[p.bando] || '#888') + '">' + p.bando + '</span></div>'
+  for (const p of d.gente) if (p.id === 'martita') h += '<div class="card" style="grid-column:1/-1;border:2px solid #f1c40f;background:linear-gradient(160deg,rgba(241,196,15,.12),rgba(0,0,0,.15))"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:64px;line-height:70px">👵</div><div style="flex:1;min-width:230px"><h3 style="margin:0 0 2px">Martita · la cocinera del pueblo</h3><div class="small mut">' + p.oficio + ' · nueva vecina</div><p class="small" style="margin:8px 0 4px">' + p.historia + '</p><p style="margin:4px 0">💬 <i>"' + p.dice + '"</i></p><p class="small" style="margin:4px 0">Acá le comprás los <b>seis tipos de kibble</b> para tamear, con tus AC: los más fáciles a 50 AC, el excepcional a 230 AC (o 10 por 2.000 AC). Llegan solos a tu inventario, tenés que estar conectado al juego. En el chat: <code>/kibble excepcional 10</code>.</p></div></div>' + (getTok() ? '' : '<div class="small" style="color:#f39c12;margin-top:8px">Para comprar <a href="#cuenta">vinculá tu cuenta</a>.</div>') + martitaCompras() + '</div>';
+    else h += '<div class="card" style="border-left:4px solid ' + (col[p.bando] || '#888') + '"><h3 style="margin:0 0 2px">' + (p.id === 'martita' ? '👵 ' : p.sexo === 'mujer' ? '👩 ' : '👨 ') + p.nombre + '</h3><div class="small mut">' + p.oficio + ' · <span style="color:' + (col[p.bando] || '#888') + '">' + p.bando + '</span></div>'
     + '<p class="small" style="margin:8px 0">' + p.historia + '</p><p style="margin:6px 0">💬 <i>"' + p.dice + '"</i></p><p style="margin:6px 0">👑 <i>"' + p.sobreMonarca + '"</i></p>'
     + (p.mision ? '<div class="small" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05)">📜 <b>' + p.mision.nombre + ':</b> ' + p.mision.que + ' <b>Premio: ' + p.mision.premio + '</b></div>' : '')
-    + (p.id === 'martita' ? '<a class="btn" href="#mercado" style="display:block;text-align:center;margin-top:10px" onclick="setTimeout(() => tshow(\'martita\'), 150)">👵 Comprarle kibbles a Martita</a>' : '') + '</div>';
+    + '</div>';
   box.innerHTML = h + '</div>';
 }
 // ---------- Juegos (misma lógica que el F1) ----------
