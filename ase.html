@@ -898,6 +898,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   </div>
   <div class="hub">
     <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda del server</b><span>Flechas, recursos, kits</span></button>
+    <button class="hub-tile" data-p="martita" onclick="tshow('martita')"><div class="hub-emoji">👵</div><b>Martita</b><span>Kibbles y piensos · desde 50 AC</span></button>
     <button class="hub-tile" data-p="engramas" onclick="tshow('engramas')"><div class="hub-emoji">📜</div><b>Engramas</b><span>Aquatica y Genesis · 400 AC</span></button>
     <button class="hub-tile" data-p="misiong2" onclick="tshow('misiong2')"><div class="hub-emoji">🎯</div><b>Misiones Genesis 2</b><span>500 AC cada una</span></button>
     <button class="hub-tile" data-p="monturas" onclick="tshow('monturas')"><img src="img/wiki/Rex_Saddle.png" alt="" loading="lazy"><b>Monturas</b><span>Desde 250 AC</span></button>
@@ -914,6 +915,10 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="tpanel" data-p="server">
     <h3 class="tsec">🛒 Tienda del server</h3><p class="sub" style="margin:-4px 0 12px">Pagás con ArgenCoins y el item llega solo a tu inventario (tenés que estar conectado al juego).</p>
     <div class="tshop-grid" id="shopGrid"></div>
+  </div>
+  <div class="tpanel" data-p="martita">
+    <h3 class="tsec">👵 Martita · kibbles y piensos</h3><p class="sub" style="margin:-4px 0 12px">Los seis tipos de kibble para tamear, frescos de su olla. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). En el chat: <code>/kibble excepcional 10</code>.</p>
+    <div class="tshop-grid" id="kibList"></div>
   </div>
   <div class="tpanel" data-p="engramas">
     <h3 class="tsec">📜 Engramas de Aquatica y Genesis · <span id="engPrecio">400</span> AC cada uno</h3><p class="sub" style="margin:-4px 0 12px">Se aprenden al instante, sin los Tek. Tenés que estar conectado al juego. Doña Rosa sigue enseñando el resto de los engramas por 50 AC (<code>/engramas</code>). En el juego: <code>/comprar engrama E5</code>.</p>
@@ -1782,9 +1787,10 @@ async function loadPueblo() {
   }
   let h = ped + '<div class="card" style="border-color:#f1c40f;margin-bottom:14px"><b>👑 Monarca del momento:</b> ' + (d.monarca ? d.monarca.nombre + ' <span class="mut">(' + d.monarca.tribu + ')</span>' : 'todavía no hay') + '</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px">';
-  for (const p of d.gente) h += '<div class="card" style="border-left:4px solid ' + (col[p.bando] || '#888') + '"><h3 style="margin:0 0 2px">' + (p.sexo === 'mujer' ? '👩 ' : '👨 ') + p.nombre + '</h3><div class="small mut">' + p.oficio + ' · <span style="color:' + (col[p.bando] || '#888') + '">' + p.bando + '</span></div>'
+  for (const p of d.gente) h += '<div class="card" style="border-left:4px solid ' + (col[p.bando] || '#888') + '"><h3 style="margin:0 0 2px">' + (p.id === 'martita' ? '👵 ' : p.sexo === 'mujer' ? '👩 ' : '👨 ') + p.nombre + '</h3><div class="small mut">' + p.oficio + ' · <span style="color:' + (col[p.bando] || '#888') + '">' + p.bando + '</span></div>'
     + '<p class="small" style="margin:8px 0">' + p.historia + '</p><p style="margin:6px 0">💬 <i>"' + p.dice + '"</i></p><p style="margin:6px 0">👑 <i>"' + p.sobreMonarca + '"</i></p>'
-    + '<div class="small" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05)">📜 <b>' + p.mision.nombre + ':</b> ' + p.mision.que + ' <b>Premio: ' + p.mision.premio + '</b></div></div>';
+    + (p.mision ? '<div class="small" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05)">📜 <b>' + p.mision.nombre + ':</b> ' + p.mision.que + ' <b>Premio: ' + p.mision.premio + '</b></div>' : '')
+    + (p.id === 'martita' ? '<a class="btn" href="#mercado" style="display:block;text-align:center;margin-top:10px" onclick="setTimeout(() => tshow(\'martita\'), 150)">👵 Comprarle kibbles a Martita</a>' : '') + '</div>';
   box.innerHTML = h + '</div>';
 }
 // ---------- Juegos (misma lógica que el F1) ----------
@@ -3491,6 +3497,7 @@ function renderEngramas() {
   $('engPrecio').textContent = eng[0]?.price || 400;
   $('engFiltro').innerHTML = ['', ...grupos].map(g => `<button class="${g === engGrupo ? '' : 'b2'}" onclick="engGrupo='${esc(g)}';renderEngramas()">${g || 'Todos'} (${g ? eng.filter(e => e.grupo === g).length : eng.length})</button>`).join(' ');
   $('engList').innerHTML = eng.filter(e => !engGrupo || e.grupo === engGrupo).map(e => `<div class="tshop-item"><span class="q">${esc(e.grupo)}</span><div class="hub-emoji" style="font-size:44px;line-height:70px">📜</div><div class="nm">${esc(e.name)}</div><div class="pr">${e.price} AC</div><button onclick="shopBuy('comprar engrama ${esc(e.code)}')">Comprar</button></div>`).join('');
+  $('kibList').innerHTML = (x.kibbles || []).map(k => `<div class="tshop-item"><span class="q">Martita</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🍖</div><div class="nm">${esc(k.name)}</div><div class="pr">${k.price} AC c/u</div><button onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('');
   const ms = x.misiones || [];
   if (ms.length) { $('misPrecio').textContent = ms[0].price; $('misHex').textContent = ms[0].hex.toLocaleString('es-AR');
     $('misList').innerHTML = ms.map(m => `<div class="tshop-item"><span class="q">Genesis 2</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🎯</div><div class="nm">${esc(m.name)}</div><div class="pr">${m.price} AC</div><button onclick="shopBuy('comprar mision ${esc(m.code)}')">Completar</button></div>`).join(''); }
