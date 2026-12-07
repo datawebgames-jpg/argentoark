@@ -578,6 +578,18 @@ nav.topbar .logo{margin-right:auto}
 .ol-i button{width:100%;margin-top:8px}
 </style>
 <style>
+.cuida{position:relative;margin-bottom:16px;border-radius:18px;overflow:hidden;aspect-ratio:1408/768;background:#111 url(img/cuidador.webp) center/cover no-repeat;box-shadow:0 6px 30px rgba(0,0,0,.45)}
+.cuida.F{border:3px solid #ff4f8b;box-shadow:0 0 28px rgba(255,79,139,.35)}.cuida.M{border:3px solid #2f7bff;box-shadow:0 0 28px rgba(47,123,255,.35)}
+.cuida .ct{position:absolute;right:1.5%;top:5%;width:37%;text-align:center;padding:12px 10px;border-radius:14px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 75%)}
+.cuida .ct small{display:block;font-family:Cinzel,serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:clamp(9px,1.5vw,15px);color:#fff;text-shadow:0 2px 6px #000}
+.cuida .ct .tt{display:block;font-family:'Cinzel Decorative',Cinzel,serif;font-weight:900;font-size:clamp(14px,2.7vw,30px);line-height:1.1;margin:4px 0}
+.cuida .ct .nm{display:block;font-family:'Cinzel Decorative',Cinzel,serif;font-weight:900;font-size:clamp(20px,5vw,56px);line-height:1.05;margin:6px 0;word-break:break-word}
+.cuida .ct .pt{display:inline-block;font-family:Cinzel,serif;font-weight:700;font-size:clamp(10px,1.6vw,16px);padding:3px 12px;border-radius:20px;color:#fff}
+.cuida.F .tt,.cuida.F .nm{background:linear-gradient(180deg,#ffd1e6,#ff4f8b 45%,#c4002f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #3a0010) drop-shadow(0 0 6px rgba(255,79,139,.6))}
+.cuida.M .tt,.cuida.M .nm{background:linear-gradient(180deg,#bfe3ff,#2f7bff 45%,#071a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 6px rgba(47,123,255,.6))}
+.cuida.F .pt{background:linear-gradient(90deg,#c4002f,#ff4f8b)}.cuida.M .pt{background:linear-gradient(90deg,#000,#2f7bff)}
+.cuida .vacio{position:absolute;right:1.5%;top:8%;width:37%;text-align:center;font-family:Cinzel,serif;font-weight:700;color:#fff;text-shadow:0 2px 6px #000;font-size:clamp(12px,2vw,22px)}
+.cuida-rk{margin:-6px 0 16px}.cuida-rk .r{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.08)}.cuida-rk .r b{flex:1}.cuida-rk .F{color:#ff7fb0}.cuida-rk .M{color:#6fb0ff}
 .fama{position:relative;margin-bottom:14px;padding:18px 16px 16px;border:2px solid #d4a017;border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(241,196,15,.18),rgba(0,0,0,0) 65%),linear-gradient(180deg,rgba(40,28,6,.55),rgba(0,0,0,.25));box-shadow:0 0 24px rgba(241,196,15,.15) inset}
 .fama h3.ft{font-family:'Cinzel Decorative',Cinzel,serif;font-weight:900;font-size:30px;text-align:center;letter-spacing:2px;background:linear-gradient(180deg,#fff6c8,#f1c40f 45%,#b7791f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 10px rgba(241,196,15,.25);margin:0 0 2px}
 .fama .fs{font-family:Cinzel,serif;text-align:center;color:#e8d9a8;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
@@ -662,6 +674,7 @@ nav.topbar .logo{margin-right:auto}
 <section id="ini-sec" data-tab="inicio"><div class="wrap">
   <div class="ini-hola"><h2 id="iniHola">👋 Bienvenido a ArgentoPro</h2><a class="btn" href="#cuenta" id="iniCuentaBtn">👤 Entrar a mi cuenta</a></div>
   <div id="iniRey"></div>
+  <div id="iniCuida"></div>
   <div class="tiles-t">Lo mejor del server</div>
   <div class="grid" id="iniTop" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px"></div>
   <div class="tiles-t">Conectados ahora</div>
@@ -949,6 +962,7 @@ nav.topbar .logo{margin-right:auto}
     <p style="margin:0 0 6px">Cada tameo y cada nivel te suben en el ranking de esta página y suman <b>ACT</b> para tu tribu. El server es <b>PvE</b>: acá se compite tameando, criando y subiendo de nivel.</p>
     <p class="small" style="margin:0">Todos los lunes los <b>reyes de la semana</b> (más nivel, más tameos, más asesinatos y mejor tribu) ganan <b>planos de armas</b>. ¿Quién va a ser el número 1?</p>
   </div>
+  <div id="jugCuida"></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:14px"><div class="card" style="padding:0;overflow:hidden;border-color:#2ecc71"><img src="img/tameadora.jpg" alt="🦖 Mejor tameador/a" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🦖 Mejor tameador/a</h3><div id="topTame" class="small mut">Cargando...</div></div></div><div class="card" style="padding:0;overflow:hidden;border-color:#c0392b"><img src="img/asesina.jpg" alt="🏹 La más asesina" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🏹 La más asesina</h3><div id="topKill" class="small mut">Cargando...</div></div></div></div><div class="fama"><h3 class="ft">Salón de la Fama</h3><div class="fs">Los mejores de ArgentoPro</div><div class="fg"><div><h4>⭐ Mejores jugadores</h4><div id="famaJug"></div></div><div><h4>🛡️ Mejores tribus</h4><div id="famaTri"></div></div></div></div>
   <div class="grid" style="grid-template-columns:minmax(260px,1fr) minmax(300px,2fr)">
     <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Online ahora</h3><ul class="online rank" id="onlineList"><li class="mut">Cargando...</li></ul></div>
@@ -1455,6 +1469,18 @@ function renderOnline() {
   $('onlineList').innerHTML = on.length ? on.map(p => `<li><span class="nm"><span class="dot on"></span>${nameT(p)}</span><span class="mut small">${p.level ? 'Nvl ' + p.level + ' · ' : ''}${p.tribe ? esc(p.tribe) + ' · ' : ''}${esc(p.map)}</span></li>`).join('')
     : '<li class="mut">No hay nadie conectado en este momento.</li>';
 }
+function renderCuida() {
+  try {
+    const C = lastData?.cuidado; if (!C) return;
+    const r = C.rey, F = r && r.sexo === 'F';
+    const banner = r ? `<div class="cuida ${F ? 'F' : 'M'}"><div class="ct"><small>${F ? 'La Reina' : 'El Rey'}</small><span class="tt">${F ? 'Cuidadora' : 'Cuidador'} de Dinos</span><small>de ArgentoPro</small><span class="nm" style="font-size:clamp(16px,${Math.min(5, 42 / Math.max(1, String(r.name).length)).toFixed(2)}vw,${Math.min(56, Math.round(480 / Math.max(1, String(r.name).length)))}px)">${esc(r.name)}</span><span class="pt">💚 ${r.puntos.toLocaleString('es-AR')} puntos de cuidado</span></div></div>`
+      : `<div class="cuida M"><div class="vacio">👑 Rey o Reina Cuidador de Dinos de ArgentoPro<br><small>¡Todavía nadie! Alimentá y cuidá a tus dinos</small></div></div>`;
+    const como = '<p class="small mut" style="margin:-8px 0 10px">💚 Cada vez que le das <b>comida, medicina o macetas</b> a un dino domado de tu tribu sumás 1 punto (2 si estaba con poca vida). Cada <b>100 puntos</b> te llega una <b>montura de color</b> al azar.</p>';
+    const rk = (C.ranking || []).slice(0, 5).map((p, i) => `<div class="r"><span>${['🥇', '🥈', '🥉', '🏅', '🏅'][i]}</span><b class="${p.sexo === 'F' ? 'F' : 'M'}">${esc(p.name)}</b><span class="small mut">${p.tribu ? esc(p.tribu) + ' · ' : ''}${p.premios} montura${p.premios === 1 ? '' : 's'}</span><span>${p.puntos.toLocaleString('es-AR')} pts</span></div>`).join('');
+    if ($('iniCuida')) $('iniCuida').innerHTML = banner;
+    if ($('jugCuida')) $('jugCuida').innerHTML = banner + como + (rk ? `<div class="card cuida-rk">${rk}</div>` : '');
+  } catch (e) { }
+}
 function renderFama() {
   const R = lastData?.rankings || {}, H = lastData?.hazanas || {};
   const cats = [['level', '🎖️', 'Más nivel', 'nivel'], ['tames', '🦖', 'Mejor tameador/a', 'tameos'], ['salvajes', '🏹', 'Más dinos matados', 'dinos'], ['jefes', '👹', 'Cazador/a de jefes', 'jefes'], ['coins', '💰', 'Más ArgenCoins', 'AC']];
@@ -1469,6 +1495,7 @@ function renderRank() {
     const top = (k, id, txt) => { const r = lastData?.rankings?.[k] || []; const el = $(id); if (!el) return; el.innerHTML = r.length ? `<b style="color:var(--txt);font-size:17px">${nameT(r[0])}</b> · ${r[0].value} ${txt}` : 'Todavía nadie. ¡Puede ser tu lugar!'; };
     top('tames', 'topTame', 'tameos'); try { const r = lastData?.hazanas?.salvajes || []; const el = $('topKill'); if (el) el.innerHTML = r.length ? `<b style="color:var(--txt);font-size:17px">${nameT(r[0])}</b> · ${r[0].value} dinos matados` : 'Se cuenta desde el 7/12: ¡salí a cazar!'; } catch { }
     renderFama();
+    renderCuida();
   } catch (e) { }
   const HZ = { jefes: 'jefes', alfas: 'alfas', imp: 'tameos' };
   const list = (HZ[rankKey] ? lastData?.hazanas?.[HZ[rankKey]] : lastData?.rankings?.[rankKey]) || [];
@@ -3046,6 +3073,7 @@ async function loadCampeones() {
 function renderInicio(d, M, rey) {
   const R = d.rankings || {}, top = k => (R[k] || [])[0];
   const maxM = k => (M || []).filter(x => (x[k]?.[0] || 0) > 0).sort((a, b) => b[k][0] - a[k][0])[0];
+  renderCuida();
   if ($('iniRey')) $('iniRey').innerHTML = rey ? `<div class="camp-rey"><div class="cr">👑</div><div><small>EL MEJOR DEL SERVER</small><b>${esc(rey[0])}</b><small>${rey[1].toLocaleString('es-AR')} puntos: nivel, tameos, horas jugadas y partidas ganadas</small></div></div>` : '';
   const card = (ico, t, c, who, val) => `<div class="camp-c${who ? '' : ' vacio'}" style="--c:${c}"><div class="ci">${ico}</div><div class="ct">${t}</div><b>${who ? esc(who) : '¡Sé el primero!'}</b><div class="cv">${who ? val : '&nbsp;'}</div></div>`;
   const dom = maxM('domador'), tam = top('tames'), vie = maxM('viejo'), mue = top('deaths'), mis = top('misiones'), lik = top('likes');
@@ -4168,7 +4196,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612071330';
+const WEB_VERSION = '202612071600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
