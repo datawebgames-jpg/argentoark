@@ -6,7 +6,7 @@
 <title>ArgentoPro ARK Ascended</title>
 <meta name="description" content="Server de ARK: Survival Evolved x5 con cluster, mapa rotativo por votación y guía de tameo de todas las criaturas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0d0c;--card:rgba(20,24,22,.86);--card2:#1a201c;--line:rgba(255,255,255,.09);--txt:#ece9e2;--mut:#a5a89f;--acc:#f0a020;--acc2:#74acdf;--ok:#46c46a;--bad:#e45b4b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -577,6 +577,18 @@ nav.topbar .logo{margin-right:auto}
 .ol-i b{font-size:17px;color:var(--c)}.ol-i small{display:block;color:var(--mut);font-size:12.5px;margin:4px 0}
 .ol-i button{width:100%;margin-top:8px}
 </style>
+<style>
+.fama{position:relative;margin-bottom:14px;padding:18px 16px 16px;border:2px solid #d4a017;border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(241,196,15,.18),rgba(0,0,0,0) 65%),linear-gradient(180deg,rgba(40,28,6,.55),rgba(0,0,0,.25));box-shadow:0 0 24px rgba(241,196,15,.15) inset}
+.fama h3.ft{font-family:'Cinzel Decorative',Cinzel,serif;font-weight:900;font-size:30px;text-align:center;letter-spacing:2px;background:linear-gradient(180deg,#fff6c8,#f1c40f 45%,#b7791f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 10px rgba(241,196,15,.25);margin:0 0 2px}
+.fama .fs{font-family:Cinzel,serif;text-align:center;color:#e8d9a8;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.fama h4{font-family:Cinzel,serif;font-weight:800;font-size:19px;color:#f5d76e;letter-spacing:1.5px;margin:0 0 10px;text-align:center;border-bottom:1px solid rgba(241,196,15,.3);padding-bottom:6px}
+.fama .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.fama .fr{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(241,196,15,.15)}
+.fama .fr .md{font-size:24px;width:30px;text-align:center}
+.fama .fr .fn{flex:1;min-width:0}.fama .fr .fn b{font-family:Cinzel,serif;font-weight:800;font-size:17px;color:#fff}
+.fama .fr .fn small{display:block;color:#c9b98a;font-size:12px}
+.fama .fr .fv{font-family:Oswald,sans-serif;font-size:16px;color:#f1c40f;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="bgimg"></div>
@@ -937,7 +949,7 @@ nav.topbar .logo{margin-right:auto}
     <p style="margin:0 0 6px">Cada tameo y cada nivel te suben en el ranking de esta página y suman <b>ACT</b> para tu tribu. El server es <b>PvE</b>: acá se compite tameando, criando y subiendo de nivel.</p>
     <p class="small" style="margin:0">Todos los lunes los <b>reyes de la semana</b> (más nivel, más tameos, más asesinatos y mejor tribu) ganan <b>planos de armas</b>. ¿Quién va a ser el número 1?</p>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:14px"><div class="card" style="padding:0;overflow:hidden;border-color:#2ecc71"><img src="img/tameadora.jpg" alt="🦖 Mejor tameador/a" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🦖 Mejor tameador/a</h3><div id="topTame" class="small mut">Cargando...</div></div></div><div class="card" style="padding:0;overflow:hidden;border-color:#c0392b"><img src="img/asesina.jpg" alt="🏹 La más asesina" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🏹 La más asesina</h3><div id="topKill" class="small mut">Cargando...</div></div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:14px"><div class="card" style="padding:0;overflow:hidden;border-color:#2ecc71"><img src="img/tameadora.jpg" alt="🦖 Mejor tameador/a" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🦖 Mejor tameador/a</h3><div id="topTame" class="small mut">Cargando...</div></div></div><div class="card" style="padding:0;overflow:hidden;border-color:#c0392b"><img src="img/asesina.jpg" alt="🏹 La más asesina" style="width:100%;height:240px;object-fit:cover;object-position:center 25%;display:block"><div style="padding:12px 14px"><h3 style="font-size:20px;margin:0 0 4px">🏹 La más asesina</h3><div id="topKill" class="small mut">Cargando...</div></div></div></div><div class="fama"><h3 class="ft">Salón de la Fama</h3><div class="fs">Los mejores de ArgentoPro</div><div class="fg"><div><h4>⭐ Mejores jugadores</h4><div id="famaJug"></div></div><div><h4>🛡️ Mejores tribus</h4><div id="famaTri"></div></div></div></div>
   <div class="grid" style="grid-template-columns:minmax(260px,1fr) minmax(300px,2fr)">
     <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Online ahora</h3><ul class="online rank" id="onlineList"><li class="mut">Cargando...</li></ul></div>
     <div class="card">
@@ -1443,10 +1455,20 @@ function renderOnline() {
   $('onlineList').innerHTML = on.length ? on.map(p => `<li><span class="nm"><span class="dot on"></span>${nameT(p)}</span><span class="mut small">${p.level ? 'Nvl ' + p.level + ' · ' : ''}${p.tribe ? esc(p.tribe) + ' · ' : ''}${esc(p.map)}</span></li>`).join('')
     : '<li class="mut">No hay nadie conectado en este momento.</li>';
 }
+function renderFama() {
+  const R = lastData?.rankings || {}, H = lastData?.hazanas || {};
+  const cats = [['level', '🎖️', 'Más nivel', 'nivel'], ['tames', '🦖', 'Mejor tameador/a', 'tameos'], ['kills', '🏹', 'Más asesino/a', 'asesinatos'], ['jefes', '👹', 'Cazador/a de jefes', 'jefes'], ['coins', '💰', 'Más ArgenCoins', 'AC']];
+  const fila = (md, nom, sub, val) => `<div class="fr"><span class="md">${md}</span><div class="fn"><b>${nom}</b><small>${sub}</small></div><span class="fv">${val}</span></div>`;
+  const j = cats.map(([k, md, lab, u]) => { const p = ((k === 'jefes' ? H.jefes : R[k]) || [])[0]; return p ? fila(md, nameT(p), lab, (+p.value || 0).toLocaleString('es-AR') + ' ' + u) : ''; }).join('');
+  const jf = $('famaJug'); if (jf) jf.innerHTML = j || '<p class="mut small">Todavía nadie. ¡Puede ser tu lugar!</p>';
+  const t = (lastData?.tribeLadder?.ranking || []).slice(0, 5);
+  const tf = $('famaTri'); if (tf) tf.innerHTML = t.length ? t.map((x, i) => fila(['🥇', '🥈', '🥉', '🏅', '🏅'][i], esc(x.name), `${x.members} miembro${x.members === 1 ? '' : 's'}${x.owner ? ' · fundador ' + esc(x.owner) : ''}`, x.earned.toLocaleString('es-AR') + ' ACT')).join('') : '<p class="mut small">Todavía no hay tribus con puntos.</p>';
+}
 function renderRank() {
   try {
     const top = (k, id, txt) => { const r = lastData?.rankings?.[k] || []; const el = $(id); if (!el) return; el.innerHTML = r.length ? `<b style="color:var(--txt);font-size:17px">${nameT(r[0])}</b> · ${r[0].value} ${txt}` : 'Todavía nadie. ¡Puede ser tu lugar!'; };
     top('tames', 'topTame', 'tameos'); top('kills', 'topKill', 'asesinatos');
+    renderFama();
   } catch (e) { }
   const HZ = { jefes: 'jefes', alfas: 'alfas', imp: 'tameos' };
   const list = (HZ[rankKey] ? lastData?.hazanas?.[HZ[rankKey]] : lastData?.rankings?.[rankKey]) || [];
@@ -4146,7 +4168,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612061700';
+const WEB_VERSION = '202612071200';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
