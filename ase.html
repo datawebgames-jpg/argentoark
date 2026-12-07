@@ -1745,29 +1745,35 @@ async function pedidoTruco() {
     if (typeof loadJuegos === 'function') loadJuegos();
   } catch { alert('No se pudo conectar con el server.'); }
 }
+const PIN_ICO = { rojo: 'Red', azul: 'Blue', verde: 'Green', amarillo: 'Yellow', negro: 'Black', blanco: 'White', violeta: 'Purple', naranja: 'Orange', marron: 'Brown', celeste: 'Cyan', beige: 'Tan', bosque: 'Forest', pergamino: 'Parchment', rosa: 'Pink', magenta: 'Magenta', magentaviejo: 'Magenta', plata: 'Silver', cielo: 'Sky', mandarina: 'Tangerine', barro: 'Mud', marino: 'Navy', oliva: 'Olive', ladrillo: 'Brick', melon: 'Cantaloupe', pizarra: 'Slate', realeza: 'Royalty' };
+const KIB_ICO = { basico: 'Basic', simple: 'Simple', regular: 'Regular', superior: 'Superior', excepcional: 'Exceptional', extraordinario: 'Extraordinary' };
+const pinImg = (code, px) => '<img src="img/pinturas/' + (PIN_ICO[code] || 'Red') + '.png" width="' + px + '" height="' + px + '" alt="" style="vertical-align:middle">';
+const kibImg = (code, px) => '<img src="img/kibbles/' + (KIB_ICO[code] || 'Basic') + '.png" width="' + px + '" height="' + px + '" alt="" style="vertical-align:middle">';
 // Celeste: selector de color + cantidad (min 10, de a 10) + precio en vivo
 function celesteSel(k) {
   const cs = (lastData && lastData.shopExtra && lastData.shopExtra.pinturas) || null;
   if (!cs) return '<p class="small mut">Los colores se cargan en unos segundos...</p>';
   const pk = cs.pack;
   return '<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:10px">'
-    + '<label class="small" style="display:flex;flex-direction:column;gap:4px">Color<span style="display:flex;gap:8px;align-items:center"><span id="celSw' + k + '" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:' + cs.colores[0].hex + '"></span>'
+    + '<label class="small" style="display:flex;flex-direction:column;gap:4px">Color<span style="display:flex;gap:8px;align-items:center"><span id="celSw' + k + '" style="width:44px;height:44px;display:inline-block">' + pinImg(cs.colores[0].code, 44) + '</span>'
     + '<select id="celCol' + k + '" onchange="celesteUpd(\'' + k + '\')" style="padding:7px;border-radius:8px;min-width:170px">' + cs.colores.map(c => '<option value="' + esc(c.code) + '" data-hex="' + c.hex + '">' + esc(c.name) + '</option>').join('') + '</select></span></label>'
     + '<label class="small" style="display:flex;flex-direction:column;gap:4px">Cantidad<select id="celCant' + k + '" onchange="celesteUpd(\'' + k + '\')" style="padding:7px;border-radius:8px">' + [10, 20, 30, 40, 50, 100, 200, 300, 500].map(n => '<option value="' + n + '">' + n + ' pinturas</option>').join('') + '</select></label>'
     + '<div><div class="small mut">Total</div><b id="celPre' + k + '" style="font-size:20px;color:#f1c40f">' + pk + ' AC</b></div>'
-    + '<button class="btn" onclick="celesteBuy(\'' + k + '\')">🎨 Comprar</button></div>';
+    + '<button class="btn" onclick="celesteBuy(\'' + k + '\')">🎨 Comprar</button></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">' + cs.colores.map(c => '<button type="button" title="' + esc(c.name) + '" onclick="celesteElegir(\'' + k + '\',\'' + esc(c.code) + '\')" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:4px;cursor:pointer;width:62px;color:inherit;font-size:10px;line-height:1.1">' + pinImg(c.code, 40) + '<br>' + esc(c.name.replace(/ \(.*\)/, '')) + '</button>').join('') + '</div>';
 }
 function celesteUpd(k) {
   const cs = lastData.shopExtra.pinturas, sel = $('celCol' + k), n = parseInt($('celCant' + k).value, 10);
-  $('celSw' + k).style.background = sel.options[sel.selectedIndex].dataset.hex;
+  $('celSw' + k).innerHTML = pinImg(sel.value, 44);
   $('celPre' + k).textContent = (n / 10 * cs.pack) + ' AC';
 }
+function celesteElegir(k, code) { $('celCol' + k).value = code; celesteUpd(k); }
 function celesteBuy(k) { shopBuy('pintura ' + $('celCol' + k).value + ' ' + $('celCant' + k).value); }
 // Martita: botones para comprar los 6 kibbles (se usa en la Tienda y en El Pueblo)
 function martitaCompras() {
   const ks = (lastData && lastData.shopExtra && lastData.shopExtra.kibbles) || [];
   if (!ks.length) return '<p class="small mut">Los precios se cargan en unos segundos: <a href="#mercado" onclick="setTimeout(() => tshow(\'martita\'), 150)">ver en la Tienda</a>.</p>';
-  return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px">' + ks.map(k => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,.06);text-align:center"><div style="font-size:30px;line-height:36px">🍖</div><b>${esc(k.name)}</b><div class="small" style="margin:2px 0 8px;color:#f1c40f">${k.price} AC c/u</div><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('') + '</div>';
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px">' + ks.map(k => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,.06);text-align:center"><div style="line-height:0;margin:2px 0 4px">${kibImg(k.code, 56)}</div><b>${esc(k.name)}</b><div class="small" style="margin:2px 0 8px;color:#f1c40f">${k.price} AC c/u</div><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button class="btn" style="margin:2px;font-size:13px;padding:5px 10px" onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('') + '</div>';
 }
 async function loadPueblo() {
   const box = $('puebloCont'); box.innerHTML = '<p class="mut small">Cargando...</p>';
@@ -3556,7 +3562,7 @@ function renderEngramas() {
   const NAVI = { T29: '🎄', T30: '✨', T31: '🔔', T32: '🧦', T33: '⛄', T34: '🎁', T35: '🎅', T36: '🧥' };
   $('navList').innerHTML = (lastData?.shop || []).filter(i => NAVI[i.code]).map(i => `<div class="tshop-item"><span class="q">Navidad</span><div class="hub-emoji" style="font-size:44px;line-height:70px">${NAVI[i.code]}</div><div class="nm">${esc(i.name)}</div><div class="pr">${i.price} AC</div><button onclick="shopBuy('comprar ${esc(i.code)}')">Comprar</button></div>`).join('');
   { const cb = $('celBoxT'); if (cb && !cb.dataset.ok && lastData && lastData.shopExtra && lastData.shopExtra.pinturas) { cb.innerHTML = celesteSel('T'); cb.dataset.ok = '1'; } }
-  $('kibList').innerHTML = (x.kibbles || []).map(k => `<div class="tshop-item"><span class="q">Martita</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🍖</div><div class="nm">${esc(k.name)}</div><div class="pr">${k.price} AC c/u</div><button onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('');
+  $('kibList').innerHTML = (x.kibbles || []).map(k => `<div class="tshop-item"><span class="q">Martita</span><div style="line-height:0;margin:6px 0">${kibImg(k.code, 64)}</div><div class="nm">${esc(k.name)}</div><div class="pr">${k.price} AC c/u</div><button onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('');
   const ms = x.misiones || [];
   if (ms.length) { $('misPrecio').textContent = ms[0].price; $('misHex').textContent = ms[0].hex.toLocaleString('es-AR');
     $('misList').innerHTML = ms.map(m => `<div class="tshop-item"><span class="q">Genesis 2</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🎯</div><div class="nm">${esc(m.name)}</div><div class="pr">${m.price} AC</div><button onclick="shopBuy('comprar mision ${esc(m.code)}')">Completar</button></div>`).join(''); }
