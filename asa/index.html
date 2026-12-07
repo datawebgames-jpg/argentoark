@@ -1457,9 +1457,9 @@ function renderOnline() {
 }
 function renderFama() {
   const R = lastData?.rankings || {}, H = lastData?.hazanas || {};
-  const cats = [['level', '🎖️', 'Más nivel', 'nivel'], ['tames', '🦖', 'Mejor tameador/a', 'tameos'], ['kills', '🏹', 'Más asesino/a', 'asesinatos'], ['jefes', '👹', 'Cazador/a de jefes', 'jefes'], ['coins', '💰', 'Más ArgenCoins', 'AC']];
+  const cats = [['level', '🎖️', 'Más nivel', 'nivel'], ['tames', '🦖', 'Mejor tameador/a', 'tameos'], ['salvajes', '🏹', 'Más dinos matados', 'dinos'], ['jefes', '👹', 'Cazador/a de jefes', 'jefes'], ['coins', '💰', 'Más ArgenCoins', 'AC']];
   const fila = (md, nom, sub, val) => `<div class="fr"><span class="md">${md}</span><div class="fn"><b>${nom}</b><small>${sub}</small></div><span class="fv">${val}</span></div>`;
-  const j = cats.map(([k, md, lab, u]) => { const p = ((k === 'jefes' ? H.jefes : R[k]) || [])[0]; return p ? fila(md, nameT(p), lab, (+p.value || 0).toLocaleString('es-AR') + ' ' + u) : ''; }).join('');
+  const j = cats.map(([k, md, lab, u]) => { const p = ((k === 'jefes' || k === 'salvajes' ? H[k] : R[k]) || [])[0]; return p ? fila(md, nameT(p), lab, (+p.value || 0).toLocaleString('es-AR') + ' ' + u) : ''; }).join('');
   const jf = $('famaJug'); if (jf) jf.innerHTML = j || '<p class="mut small">Todavía nadie. ¡Puede ser tu lugar!</p>';
   const t = (lastData?.tribeLadder?.ranking || []).slice(0, 5);
   const tf = $('famaTri'); if (tf) tf.innerHTML = t.length ? t.map((x, i) => fila(['🥇', '🥈', '🥉', '🏅', '🏅'][i], esc(x.name), `${x.members} miembro${x.members === 1 ? '' : 's'}${x.owner ? ' · fundador ' + esc(x.owner) : ''}`, x.earned.toLocaleString('es-AR') + ' ACT')).join('') : '<p class="mut small">Todavía no hay tribus con puntos.</p>';
@@ -1467,7 +1467,7 @@ function renderFama() {
 function renderRank() {
   try {
     const top = (k, id, txt) => { const r = lastData?.rankings?.[k] || []; const el = $(id); if (!el) return; el.innerHTML = r.length ? `<b style="color:var(--txt);font-size:17px">${nameT(r[0])}</b> · ${r[0].value} ${txt}` : 'Todavía nadie. ¡Puede ser tu lugar!'; };
-    top('tames', 'topTame', 'tameos'); top('kills', 'topKill', 'asesinatos');
+    top('tames', 'topTame', 'tameos'); try { const r = lastData?.hazanas?.salvajes || []; const el = $('topKill'); if (el) el.innerHTML = r.length ? `<b style="color:var(--txt);font-size:17px">${nameT(r[0])}</b> · ${r[0].value} dinos matados` : 'Se cuenta desde el 7/12: ¡salí a cazar!'; } catch { }
     renderFama();
   } catch (e) { }
   const HZ = { jefes: 'jefes', alfas: 'alfas', imp: 'tameos' };
@@ -4168,7 +4168,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612071200';
+const WEB_VERSION = '202612071330';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
