@@ -899,6 +899,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="hub">
     <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda del server</b><span>Flechas, recursos, kits</span></button>
     <button class="hub-tile" data-p="papanoel" onclick="tshow('papanoel')"><div class="hub-emoji">🎅</div><b>Papá Noel</b><span>Todo de Navidad · desde 50 AC</span></button>
+    <button class="hub-tile" data-p="celeste" onclick="tshow('celeste')"><div class="hub-emoji">🎨</div><b>Celeste</b><span>Pinturas · 50 AC el pack de 10</span></button>
     <button class="hub-tile" data-p="martita" onclick="tshow('martita')"><div class="hub-emoji">👵</div><b>Martita</b><span>Kibbles y piensos · desde 50 AC</span></button>
     <button class="hub-tile" data-p="engramas" onclick="tshow('engramas')"><div class="hub-emoji">📜</div><b>Engramas</b><span>Aquatica y Genesis · 400 AC</span></button>
     <button class="hub-tile" data-p="misiong2" onclick="tshow('misiong2')"><div class="hub-emoji">🎯</div><b>Misiones Genesis 2</b><span>500 AC cada una</span></button>
@@ -921,6 +922,11 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <h3 class="tsec">🎅 Papá Noel · todo de Navidad</h3><p class="sub" style="margin:-4px 0 12px">Arbolito, luces, coronas, botas, muñecos de nieve, cajas de regalo y la ropa de las fiestas. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). ¿Querés el arbolito gratis? Hacele la <a href="#pueblo">misión de Navidad a Doña Rosa</a> en El Pueblo.</p>
     <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:#e74c3c;margin-bottom:12px"><div style="font-size:60px;line-height:64px">🎅</div><div style="flex:1;min-width:220px"><b>Papá Noel</b><div class="small mut" style="margin-top:2px">Llegó al pueblo con el trineo cargado. Todo lo del evento de invierno, para que cada base tenga su Navidad. Se paga con AC, los mismos que ganás jugando.</div></div></div>
     <div class="tshop-grid" id="navList"></div>
+  </div>
+  <div class="tpanel" data-p="celeste">
+    <h3 class="tsec">🎨 Celeste · pinturas de todos los colores</h3><p class="sub" style="margin:-4px 0 12px">Packs de 10 del mismo color, 50 AC cada pack (mínimo 10). Pagás con ArgenCoins y llegan solas a tu inventario (tenés que estar conectado al juego). En el chat: <code>/pintura rojo 20</code>.</p>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:#27d3e6;margin-bottom:12px"><img src="img/celeste.webp" alt="Celeste Pinturas" style="width:120px;height:120px;border-radius:14px;flex:none"><div style="flex:1;min-width:220px"><b>Celeste, la pintora del pueblo</b><div class="small mut" style="margin-top:2px">Fabrica las pinturas en el taller del pueblo. Para la ropa, los dinos y las paredes de tu base. <a href="#pueblo">Conocela en El Pueblo</a>.</div></div></div>
+    <div id="celBoxT"></div>
   </div>
   <div class="tpanel" data-p="martita">
     <h3 class="tsec">👵 Martita · kibbles y piensos</h3><p class="sub" style="margin:-4px 0 12px">Los seis tipos de kibble para tamear, frescos de su olla. Pagás con ArgenCoins y llegan solos a tu inventario (tenés que estar conectado al juego). En el chat: <code>/kibble excepcional 10</code>.</p>
@@ -1739,6 +1745,24 @@ async function pedidoTruco() {
     if (typeof loadJuegos === 'function') loadJuegos();
   } catch { alert('No se pudo conectar con el server.'); }
 }
+// Celeste: selector de color + cantidad (min 10, de a 10) + precio en vivo
+function celesteSel(k) {
+  const cs = (lastData && lastData.shopExtra && lastData.shopExtra.pinturas) || null;
+  if (!cs) return '<p class="small mut">Los colores se cargan en unos segundos...</p>';
+  const pk = cs.pack;
+  return '<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:10px">'
+    + '<label class="small" style="display:flex;flex-direction:column;gap:4px">Color<span style="display:flex;gap:8px;align-items:center"><span id="celSw' + k + '" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:' + cs.colores[0].hex + '"></span>'
+    + '<select id="celCol' + k + '" onchange="celesteUpd(\'' + k + '\')" style="padding:7px;border-radius:8px;min-width:170px">' + cs.colores.map(c => '<option value="' + esc(c.code) + '" data-hex="' + c.hex + '">' + esc(c.name) + '</option>').join('') + '</select></span></label>'
+    + '<label class="small" style="display:flex;flex-direction:column;gap:4px">Cantidad<select id="celCant' + k + '" onchange="celesteUpd(\'' + k + '\')" style="padding:7px;border-radius:8px">' + [10, 20, 30, 40, 50, 100, 200, 300, 500].map(n => '<option value="' + n + '">' + n + ' pinturas</option>').join('') + '</select></label>'
+    + '<div><div class="small mut">Total</div><b id="celPre' + k + '" style="font-size:20px;color:#f1c40f">' + pk + ' AC</b></div>'
+    + '<button class="btn" onclick="celesteBuy(\'' + k + '\')">🎨 Comprar</button></div>';
+}
+function celesteUpd(k) {
+  const cs = lastData.shopExtra.pinturas, sel = $('celCol' + k), n = parseInt($('celCant' + k).value, 10);
+  $('celSw' + k).style.background = sel.options[sel.selectedIndex].dataset.hex;
+  $('celPre' + k).textContent = (n / 10 * cs.pack) + ' AC';
+}
+function celesteBuy(k) { shopBuy('pintura ' + $('celCol' + k).value + ' ' + $('celCant' + k).value); }
 // Martita: botones para comprar los 6 kibbles (se usa en la Tienda y en El Pueblo)
 function martitaCompras() {
   const ks = (lastData && lastData.shopExtra && lastData.shopExtra.kibbles) || [];
@@ -1817,7 +1841,8 @@ async function loadPueblo() {
   }
   let h = ped + '<div class="card" style="border-color:#f1c40f;margin-bottom:14px"><b>👑 Monarca del momento:</b> ' + (d.monarca ? d.monarca.nombre + ' <span class="mut">(' + d.monarca.tribu + ')</span>' : 'todavía no hay') + '</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px">';
-  for (const p of d.gente) if (p.id === 'martita') h += '<div class="card" style="grid-column:1/-1;border:2px solid #f1c40f;background:linear-gradient(160deg,rgba(241,196,15,.12),rgba(0,0,0,.15))"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:64px;line-height:70px">👵</div><div style="flex:1;min-width:230px"><h3 style="margin:0 0 2px">Martita · la cocinera del pueblo</h3><div class="small mut">' + p.oficio + ' · nueva vecina</div><p class="small" style="margin:8px 0 4px">' + p.historia + '</p><p style="margin:4px 0">💬 <i>"' + p.dice + '"</i></p><p class="small" style="margin:4px 0">Acá le comprás los <b>seis tipos de kibble</b> para tamear, con tus AC: los más fáciles a 50 AC, el excepcional a 230 AC (o 10 por 2.000 AC). Llegan solos a tu inventario, tenés que estar conectado al juego. En el chat: <code>/kibble excepcional 10</code>.</p></div></div>' + (getTok() ? '' : '<div class="small" style="color:#f39c12;margin-top:8px">Para comprar <a href="#cuenta">vinculá tu cuenta</a>.</div>') + martitaCompras() + '</div>';
+  for (const p of d.gente) if (p.id === 'celeste') h += '<div class="card" style="grid-column:1/-1;border:2px solid #27d3e6;background:linear-gradient(160deg,rgba(39,211,230,.12),rgba(0,0,0,.15))"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="img/celeste.webp" alt="Celeste Pinturas" style="width:150px;height:150px;border-radius:16px;flex:none"><div style="flex:1;min-width:230px"><h3 style="margin:0 0 2px">🎨 Celeste · la pintora del pueblo</h3><div class="small mut">' + p.oficio + ' · nueva vecina</div><p class="small" style="margin:8px 0 4px">' + p.historia + '</p><p style="margin:4px 0">💬 <i>"' + p.dice + '"</i></p><p class="small" style="margin:4px 0">Pinturas de <b>todos los colores</b>, en packs de 10 del mismo color a <b>50 AC</b> cada pack. Llegan solas a tu inventario, tenés que estar conectado al juego. En el chat: <code>/pintura rojo 20</code>.</p></div></div>' + (getTok() ? '' : '<div class="small" style="color:#f39c12;margin-top:8px">Para comprar <a href="#cuenta">vinculá tu cuenta</a>.</div>') + celesteSel('P') + '</div>';
+    else if (p.id === 'martita') h += '<div class="card" style="grid-column:1/-1;border:2px solid #f1c40f;background:linear-gradient(160deg,rgba(241,196,15,.12),rgba(0,0,0,.15))"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:64px;line-height:70px">👵</div><div style="flex:1;min-width:230px"><h3 style="margin:0 0 2px">Martita · la cocinera del pueblo</h3><div class="small mut">' + p.oficio + ' · nueva vecina</div><p class="small" style="margin:8px 0 4px">' + p.historia + '</p><p style="margin:4px 0">💬 <i>"' + p.dice + '"</i></p><p class="small" style="margin:4px 0">Acá le comprás los <b>seis tipos de kibble</b> para tamear, con tus AC: los más fáciles a 50 AC, el excepcional a 230 AC (o 10 por 2.000 AC). Llegan solos a tu inventario, tenés que estar conectado al juego. En el chat: <code>/kibble excepcional 10</code>.</p></div></div>' + (getTok() ? '' : '<div class="small" style="color:#f39c12;margin-top:8px">Para comprar <a href="#cuenta">vinculá tu cuenta</a>.</div>') + martitaCompras() + '</div>';
     else h += '<div class="card" style="border-left:4px solid ' + (col[p.bando] || '#888') + '"><h3 style="margin:0 0 2px">' + (p.id === 'martita' ? '👵 ' : p.sexo === 'mujer' ? '👩 ' : '👨 ') + p.nombre + '</h3><div class="small mut">' + p.oficio + ' · <span style="color:' + (col[p.bando] || '#888') + '">' + p.bando + '</span></div>'
     + '<p class="small" style="margin:8px 0">' + p.historia + '</p><p style="margin:6px 0">💬 <i>"' + p.dice + '"</i></p><p style="margin:6px 0">👑 <i>"' + p.sobreMonarca + '"</i></p>'
     + (p.mision ? '<div class="small" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05)">📜 <b>' + p.mision.nombre + ':</b> ' + p.mision.que + ' <b>Premio: ' + p.mision.premio + '</b></div>' : '')
@@ -3530,6 +3555,7 @@ function renderEngramas() {
   $('engList').innerHTML = eng.filter(e => !engGrupo || e.grupo === engGrupo).map(e => `<div class="tshop-item"><span class="q">${esc(e.grupo)}</span><div class="hub-emoji" style="font-size:44px;line-height:70px">📜</div><div class="nm">${esc(e.name)}</div><div class="pr">${e.price} AC</div><button onclick="shopBuy('comprar engrama ${esc(e.code)}')">Comprar</button></div>`).join('');
   const NAVI = { T29: '🎄', T30: '✨', T31: '🔔', T32: '🧦', T33: '⛄', T34: '🎁', T35: '🎅', T36: '🧥' };
   $('navList').innerHTML = (lastData?.shop || []).filter(i => NAVI[i.code]).map(i => `<div class="tshop-item"><span class="q">Navidad</span><div class="hub-emoji" style="font-size:44px;line-height:70px">${NAVI[i.code]}</div><div class="nm">${esc(i.name)}</div><div class="pr">${i.price} AC</div><button onclick="shopBuy('comprar ${esc(i.code)}')">Comprar</button></div>`).join('');
+  { const cb = $('celBoxT'); if (cb && !cb.dataset.ok && lastData && lastData.shopExtra && lastData.shopExtra.pinturas) { cb.innerHTML = celesteSel('T'); cb.dataset.ok = '1'; } }
   $('kibList').innerHTML = (x.kibbles || []).map(k => `<div class="tshop-item"><span class="q">Martita</span><div class="hub-emoji" style="font-size:44px;line-height:70px">🍖</div><div class="nm">${esc(k.name)}</div><div class="pr">${k.price} AC c/u</div><button onclick="shopBuy('kibble ${esc(k.code)} 1')">Comprar 1</button><button onclick="shopBuy('kibble ${esc(k.code)} 10')">Comprar 10 · ${k.pack10} AC</button></div>`).join('');
   const ms = x.misiones || [];
   if (ms.length) { $('misPrecio').textContent = ms[0].price; $('misHex').textContent = ms[0].hex.toLocaleString('es-AR');
