@@ -1255,6 +1255,17 @@ nav.topbar .logo{margin-right:auto}
     <p class="small" style="margin:0 0 6px">Armó su tallercito al lado del almacén de Doña Rosa y en una semana ya había pintado el cartel del pueblo, la puerta de la iglesia de Sor Clementina y hasta las rayas del Trike del Sargento Ledesma, que no quedó muy conforme. Hoy fabrica <b>más de cien colores</b>: desde el negro más oscuro hasta el rosa algodón de azúcar, y los vende de a 10 para que te alcance para un dino entero.</p>
     <p class="small" style="margin:0 0 6px">En el pueblo se dice de todo: que es hija de Picasso, que no, que el que andaba con la madre era el Mache... Ella no contesta nada, se ríe y sigue pintando. Y como están malas las cosas, <b>cada 5 horas hace una oferta de 10% durante una hora</b>.</p>
     <p class="small mut" style="margin:0"><i>"Un dino sin color es como un asado sin chimichurri, ¿viste?"</i> · Celeste</p></div>
+  <div class="card juancito-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#5ce6c0;background:linear-gradient(90deg,rgba(92,230,192,.14),rgba(140,90,40,.10));cursor:pointer" onclick="juancitoAbrir()">
+    <img src="img/juancito.webp" alt="Juancito, Ministro de Adopción" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;background:radial-gradient(circle,#e8fff8,#5ce6c0);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🍼</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(92,230,192,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#7ff0d0">Juancito <span class="small" style="color:#e8c99a">Ministro de Adopción</span></h3><p class="small mut" style="margin:0">Da <b>bebés dinos en adopción</b>. Lo adoptás, lo criás como a un hijo: te pide de comer en el chat, crece, te gana AC y puntos de papá o mamá. <b>Hasta 3 hijos</b> por personaje. Tocá para hablar con él.</p></div>
+    <button class="b2 p" style="flex:none;background:#5ce6c0;color:#062a20">🍼 Hablar con Juancito</button>
+  </div>
+  <div id="juancitoBox" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card" style="margin:0 0 14px;border-color:#5ce6c0"><h3 style="margin:0 0 6px;color:#7ff0d0">🍼 La historia de Juancito</h3>
+    <p class="small" style="margin:0 0 6px">Juancito era piloto de Argentavis: llevaba cartas, encomiendas y algún que otro chancho de contrabando entre las islas. Un día de tormenta tuvo que aterrizar de emergencia al lado de un nido abandonado y encontró un huevito solo, temblando de frío. Lo abrigó con la campera, lo vio nacer y ese bichito lo siguió a todos lados durante años. Ahí entendió para qué estaba en el mundo.</p>
+    <p class="small" style="margin:0 0 6px">Cuando llegó al pueblo se encontró con un problema grave: <b>Cachito y Emiliano querían ser padres</b>. Cachito ya había perdido tres Dodos en una semana (uno lo cambió por un vino) y Emiliano le daba de comer piedras a un Trike "para que salga fuerte". Juancito hizo las cuentas y llegó a una conclusión científica: <b>si esos dos crían algo, se termina la raza humana</b>, y de paso la de los dinos.</p>
+    <p class="small" style="margin:0 0 6px">Así que se autonombró <b>Ministro de Adopción</b> (nadie lo votó, pero nadie se animó a decirle que no) y armó su sistema: convence a la gente de donar los bebés que les sobran en criobola, y él les busca una buena familia. Bien lejos de Cachito y Emiliano. Revisa a cada papá y mamá, les pregunta si tienen carne en la heladera y les hace jurar que van a sacar al bebé a pasear todos los días.</p>
+    <p class="small mut" style="margin:0"><i>"Un hijo no es un dino de carga, ¿eh? Es para toda la vida. Y si lo ves a Cachito, escondelo."</i> · Juancito</p></div>
   <p class="sub">La gente del pueblito: qué venden, de qué trabajan, sus historias, sus misiones y qué opinan del Monarca del momento (el dueño de la tribu que va primera en el ranking). Lo que dicen cambia todos los días. En el pueblito hay cajones <b>PUEBLO COMPRA</b> y <b>PUEBLO VENTA</b>: comprás y vendés con AC de verdad.</p>
   <div id="puebloCont"><p class="mut small">Cargando...</p></div>
 </div></section>
@@ -1931,6 +1942,35 @@ async function martitaComprar(n, cant) {
   const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
   show('👵 Martita te está despachando...');
   try { const r = await post('act', { token, cmd: 'martita ' + n + ' ' + cant }); show('👵 ' + (r.error || (r.replies || []).join(' '))); setTimeout(() => { loadMe(); }, 800); }
+  catch { show('No se pudo conectar con el server.'); }
+}
+
+// ===== (8/12) JUANCITO, MINISTRO DE ADOPCION: hijos adoptados (hasta 3), tipo tamagotchi =====
+const ETAPA_W = { bebe: '🍼 Bebé', juvenil: '🧒 Juvenil', adolescente: '🧑 Adolescente', adulto: '🦖 Adulto' };
+function juancitoAbrir() {
+  const box = document.getElementById('juancitoBox'); if (!box) return;
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  const A = lastData?.adopcion || { max: 3, papas: [] };
+  const rank = A.papas.length ? A.papas.map((p, i) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="width:22px">${i + 1}</b><div style="flex:1"><b>${esc(p.name)}</b> <span class="small mut">· ${p.puntos} puntos</span><div class="small">${p.hijos.map(h => `${ETAPA_W[h.etapa] || h.etapa} <b>${esc(h.n)}</b> <span class="mut">(${esc(h.esp)}, impronta ${h.imp}%${h.est === 'guardado' ? ', guardado' : ''})</span>${h.pide ? ` <span style="color:#ffcf5c">pide: ${esc(h.pide)}</span>` : ''}`).join('<br>')}</div></div></div>`).join('')
+    : '<p class="small mut" style="margin:0">Todavía nadie adoptó. ¡Podés ser el primero!</p>';
+  box.innerHTML = `<div class="card" style="border-color:#5ce6c0"><p class="small" style="margin:0 0 10px">🍼 <i>"¡Hola! ¿Venís a adoptar? Mirá que un hijo es para toda la vida, ¿eh? Y nada de prestárselo a Cachito."</i></p>
+    <ol class="small" style="margin:0 0 10px;padding-left:20px">
+      <li>Tené al <b>bebé dino en una criobola</b> (de tu tribu) y entrá al juego.</li>
+      <li>Tocá <b>Sí, quiero adoptar</b>. Juancito te da 15 minutos.</li>
+      <li><b>Sacá al bebé de la criobola al lado tuyo</b> (a menos de 30 m). Juancito lo reconoce y queda anotado como tu hijo.</li>
+      <li>Tu hijo te habla en el chat: cuando te ve se pone contento y salta, y <b>te pide cosas</b> ("papá, quiero comer pescado"). Ponéselo en su inventario: gana <b>impronta</b>, vos ganás <b>AC y puntos de papá/mamá</b>, y la primera vez <b>pasa a juvenil</b> y el pueblo te felicita.</li>
+    </ol>
+    <p class="small mut" style="margin:0 0 10px">Máximo ${A.max} hijos por personaje. <b>Próximamente:</b> elegir 2 cualidades que le suben 50% (daño, vida, peso...), enseñarle a pelear y a recolectar, viajar adonde está tu hijo, paseos diarios, la vejez... y el Banco ArgentoPro.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#5ce6c0;color:#062a20" onclick="juancitoAct('adoptar')">🍼 Sí, quiero adoptar</button><button class="b2" onclick="juancitoAct('hijos')">👨‍👧 Ver mis hijos</button></div>
+    <div class="juanRes" style="margin-top:10px;font-weight:600"></div>
+    <h3 style="margin:14px 0 4px;color:#7ff0d0">🏆 Los mejores papás y mamás</h3>${rank}</div>`;
+  box.style.display = '';
+}
+async function juancitoAct(cmd) {
+  const out = document.querySelector('#juancitoBox .juanRes'), show = t => { if (out) out.textContent = t; };
+  const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
+  show('🍼 Juancito está revisando los papeles...');
+  try { const r = await post('act', { token, cmd }); show('🍼 ' + (r.error || (r.replies || []).join(' '))); }
   catch { show('No se pudo conectar con el server.'); }
 }
 
@@ -4286,7 +4326,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612071800';
+const WEB_VERSION = '202612081130';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
