@@ -1951,7 +1951,7 @@ function juancitoAbrir() {
   const box = document.getElementById('juancitoBox'); if (!box) return;
   if (box.style.display !== 'none') { box.style.display = 'none'; return; }
   const A = lastData?.adopcion || { max: 3, papas: [] };
-  const rank = A.papas.length ? A.papas.map((p, i) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="width:22px">${i + 1}</b><div style="flex:1"><b>${esc(p.name)}</b> <span class="small mut">· ${p.puntos} puntos</span><div class="small">${p.hijos.map(h => `${ETAPA_W[h.etapa] || h.etapa} <b>${esc(h.n)}</b> <span class="mut">(${esc(h.esp)}, impronta ${h.imp}%${h.est === 'guardado' ? ', guardado' : ''})</span>${(h.cual || []).map(c => ` <span style="color:#7ff0d0">${c[0] === 'Daño' ? '⚔️' : c[0] === 'Vida' ? '❤️' : c[0] === 'Peso' ? '🎒' : '🏃'} ${esc(c[0])} +${Math.round(50 * c[1] / (A.lecciones || 20))}%</span>`).join('')}${h.pide ? ` <span style="color:#ffcf5c">pide: ${esc(h.pide)}</span>` : ''}`).join('<br>')}</div></div></div>`).join('')
+  const rank = A.papas.length ? A.papas.map((p, i) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="width:22px">${i + 1}</b><div style="flex:1"><b>${esc(p.name)}</b> <span class="small mut">· ${p.puntos} puntos</span><div class="small">${p.hijos.map(h => `${ETAPA_W[h.etapa] || h.etapa} <b>${esc(h.n)}</b> <span class="mut">(${esc(h.esp)}, impronta ${h.imp}%${h.est === 'guardado' ? ', guardado' : ''})</span>${h.etapa === 'adulto' ? ` <span class="small" style="color:${h.anciano ? '#ff8a5c' : '#ffcf5c'}">${h.anciano ? '👴 anciano' : '👴 ' + (h.viejo || 0) + '/' + (A.viejo || 10)} · 🚶 ${h.paseo || 0}/${A.paseo || 60} min hoy</span>` : ''}${(h.cual || []).map(c => ` <span style="color:#7ff0d0">${c[0] === 'Daño' ? '⚔️' : c[0] === 'Vida' ? '❤️' : c[0] === 'Peso' ? '🎒' : '🏃'} ${esc(c[0])} +${Math.round(50 * c[1] / (A.lecciones || 20))}%</span>`).join('')}${h.pide ? ` <span style="color:#ffcf5c">pide: ${esc(h.pide)}</span>` : ''}`).join('<br>')}</div></div></div>`).join('')
     : '<p class="small mut" style="margin:0">Todavía nadie adoptó. ¡Podés ser el primero!</p>';
   box.innerHTML = `<div class="card" style="border-color:#5ce6c0"><p class="small" style="margin:0 0 10px">🍼 <i>"¡Hola! ¿Venís a adoptar? Mirá que un hijo es para toda la vida, ¿eh? Y nada de prestárselo a Cachito."</i></p>
     <ol class="small" style="margin:0 0 10px;padding-left:20px">
@@ -1974,7 +1974,15 @@ function juancitoAbrir() {
       <label class="small">Cualidad 2<br><select class="juanC2"><option value="vida">❤️ Vida</option><option value="dano">⚔️ Daño</option><option value="peso">🎒 Peso</option><option value="estamina">🏃 Estamina</option></select></label>
       <button class="b2" style="border-color:#5ce6c0" onclick="juancitoAct('cualidad ' + document.querySelector('#juancitoBox .juanHijo').value + ' ' + document.querySelector('#juancitoBox .juanC1').value + ' ' + document.querySelector('#juancitoBox .juanC2').value)">🎓 Elegir</button>
     </div>
-    <p class="small mut" style="margin:0 0 10px">Máximo ${A.max} hijos por personaje. El número de hijo es el orden de "Ver mis hijos". En el chat: <code>/cualidad 1 dano vida</code>. <b>Próximamente:</b> viajar adonde está tu hijo, paseos diarios, la vejez... y el Banco ArgentoPro.</p>
+    <p class="small mut" style="margin:0 0 10px">Máximo ${A.max} hijos por personaje. El número de hijo es el orden de "Ver mis hijos". En el chat: <code>/cualidad 1 dano vida</code>.</p>
+    <h3 style="margin:12px 0 4px;color:#7ff0d0">🦖 Cuando es adulto</h3>
+    <ul class="small" style="margin:0 0 8px;padding-left:20px">
+      <li>💪 Pega <b>el doble</b> y recolecta <b>el doble</b>.</li>
+      <li>✈️ Podés <b>viajar adonde está</b> por ${A.viaje || 20} AC (tiene que estar fuera de la criobola). En el chat: <code>/irhijo 1</code>.</li>
+      <li>🚶 Sacalo a pasear <b>${A.paseo || 60} minutos por día</b> (cerca tuyo). Cada día que no, suma <b>1 punto de viejito</b>. Con ${A.viejo || 10} se pone <b>anciano</b> y pierde sus cualidades; con ${A.muere || 20} <b>se muere de viejo</b> y Juancito te cobra <b>500 AC</b>.</li>
+      <li>💀 Si muere de adulto <b>no se puede revivir</b> y pagás <b>200 AC</b> de multa. Las multas te pueden dejar el saldo en negativo.</li>
+    </ul>
+    <div style="margin-bottom:10px"><button class="b2" style="border-color:#5ce6c0" onclick="juancitoAct('irhijo ' + document.querySelector('#juancitoBox .juanHijo').value)">✈️ Viajar al hijo elegido (${A.viaje || 20} AC)</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#5ce6c0;color:#062a20" onclick="juancitoAct('adoptar')">🍼 Sí, quiero adoptar</button><button class="b2" onclick="juancitoAct('hijos')">👨‍👧 Ver mis hijos</button></div>
     <div class="juanRes" style="margin-top:10px;font-weight:600"></div>
     <h3 style="margin:14px 0 4px;color:#7ff0d0">🏆 Los mejores papás y mamás</h3>${rank}</div>`;
@@ -4340,7 +4348,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612081600';
+const WEB_VERSION = '202612082000';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };

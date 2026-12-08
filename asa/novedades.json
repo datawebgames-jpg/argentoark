@@ -1,5 +1,49 @@
 [
  {
+  "fecha": "2026-12-08",
+  "titulo": "Juancito, el Ministro de Adopción: adoptá hijos dinos, enseñales y cuidalos. Alfas por todo el mapa",
+  "nuevo": [
+   "🍼 JUANCITO, MINISTRO DE ADOPCIÓN (en El Pueblo): adoptá un bebé dino. Tenelo en la criobola, tocá \"Sí, quiero adoptar\" (o /juancito en el chat) y sacalo al lado tuyo. Desde ahí es tu hijo: hasta 3 por personaje.",
+   "💬 TU HIJO TE HABLA: cuando te ve se pone contento y salta, y te pide cosas en el chat (\"mamá, quiero comer pescado\"). Dáselo en su inventario y gana impronta, vos ganás AC y puntos de papá/mamá, y la primera vez pasa a juvenil con felicitaciones del pueblo.",
+   "🎓 CUALIDADES: elegí 2 para cada hijo (daño, vida, peso o estamina) y enseñale: pegarle a salvajes, aguantar golpes, recolectar o pasear con vos. Cada una sube hasta +50% en 20 lecciones, y cada lección te paga 5 AC (50 AC más al completarla). En el chat: /cualidad 1 dano vida.",
+   "🦖 HIJO ADULTO: pega el doble y recolecta el doble. Podés viajar adonde está por 20 AC (/irhijo 1 o desde la página).",
+   "👴 PASEOS Y VEJEZ: sacá a tu hijo adulto a pasear 1 hora por día. Cada día que no, suma 1 punto de viejito: con 10 se pone anciano y pierde sus cualidades, con 20 se muere de viejo (500 AC de multa). Si muere de adulto no se puede revivir (200 AC de multa).",
+   "🏆 RANKING DE PAPÁS Y MAMÁS en la página, y la historia de Juancito: por qué no quiere que Cachito y Emiliano sean padres nunca.",
+   "🦖 ALFAS POR TODO EL MAPA: 3 Rex alfa, 20 Raptores alfa y 8 Carnos alfa en lugares al azar. Si los matan o los tamean, a la hora aparecen otros (nunca más de esa cantidad).",
+   "🤖 Tek Giganotosaurio: 2 fijos en el campo. Acrocantosaurios: 20 en todo el mapa."
+  ],
+  "arreglado": [
+   "Dragones: 30% menos wyverns y drakelings en todo el mapa. Los nidos quedan como son en el juego.",
+   "Había muy pocos Acrocantosaurios y los Tek Giganotosaurios no aparecían.",
+   "Si tu saldo queda en negativo por una multa, en la tienda del juego se ve 0 (no rompe nada)."
+  ]
+ },
+ {
+  "fecha": "2026-12-07",
+  "titulo": "Cuidador de Dinos, Celeste vende pinturas, Salón de la Fama",
+  "nuevo": [
+   "🩺 CUIDADOR DE DINOS: cada vez que le das comida, medicina o una maceta a un dino de tu tribu sumás puntos (el doble si tenía menos de la mitad de vida). Cada 100 puntos, una montura de color de regalo. El Rey o la Reina Cuidador sale en el inicio y en Jugadores.",
+   "🎨 CELESTE, LA PINTORA DEL PUEBLO: vende las tinturas del juego, 115 colores, de a 10 del mismo color por 50 AC. Cada 5 horas hay 1 hora de oferta con 10% de descuento. En el Pueblo, en la Tienda o en el chat: /celeste <número> <cantidad>.",
+   "🖼️ Íconos del juego para las pinturas y los kibbles en la página.",
+   "⭐ SALÓN DE LA FAMA: los mejores jugadores y las mejores tribus. La más asesina ahora cuenta también los dinos salvajes que matás."
+  ],
+  "arreglado": []
+ },
+ {
+  "fecha": "2026-12-06",
+  "titulo": "Noche de vampiros, Papá Noel en la tienda y mejores de la semana",
+  "nuevo": [
+   "🧛 NOCHE DE VAMPIROS: algunas noches del juego aparecen vampiros y bichos raros cerca de la base de Trup3r. El pueblo grita y sale el cartel de Crónica TV. Al amanecer se van.",
+   "🎅 PAPÁ NOEL EN LA TIENDA: arbolito, luces, corona, bota, muñeco de nieve, caja de regalo, gorro de Papá Noel y suéter navideño de Rex. Van directo a tu inventario.",
+   "🏹 Mejor tameador/a y La más asesina de la semana, con foto, en la página."
+  ],
+  "arreglado": [
+   "Los nidos de wyvern son los del juego (con el huevo a la vista): te bajás, lo agarrás y te persiguen.",
+   "Los dinos del mar de otros mapas: 10 de cada uno, con reposición a la hora. Los del mar de Ragnarok quedan como son.",
+   "La página se actualiza sola sin quedarse trabada en una versión vieja."
+  ]
+ },
+ {
   "fecha": "2026-12-05",
   "titulo": "Maestrías nuevas: tus dinos libres hasta 100 puntos y bonos de 5 para los Expertos",
   "nuevo": [
@@ -9,11 +53,17 @@
    "🥚 HUEVOS AL MATAR: si matás un Deinonychus, un Rock Drake o un Magmasaurio salvaje, te cae al inventario un huevo fecundado de su especie, de nivel al azar.",
    "🐉 NIDOS DE RAGNAROK: los nidos de wyvern vuelven a ser los del juego, con el huevo a la vista en el nido. El volcán vuelve a tener sus wyverns de fuego, rayo y veneno.",
    "🦖 VELONASAURIOS: 6 en el desierto y 6 en la selva, de distintos niveles. Si los matan o los tamean, a la hora aparece el reemplazo.",
-   "⚡ BOTÓN RENDIMIENTO: ahora tiene Gamma 4, Gamma 2, Menos encandilamiento (para las luces y dinos que te dejan ciego), Sin pueblo (no te llega la charla del pueblo) y Sin carteles (no te salen los carteles de anuncios)."
+   "⚡ BOTÓN RENDIMIENTO: ahora tiene Gamma 4, Gamma 2, Menos encandilamiento (para las luces y dinos que te dejan ciego), Sin pueblo (no te llega la charla del pueblo) y Sin carteles (no te salen los carteles de anuncios).",
+   "🐉 DRAGONES DE CRISTAL: cada hora, de 10 de la mañana a 2 de la mañana, aparecen dos en lugares al azar: la Chupasangre (la ex de Cachito) y Belumena (la ex de Trup3r). Tenés 1 hora para tamearlas o matarlas. En el chat, /dragon te dice dónde están.",
+   "🎄 MISIÓN DE NAVIDAD DE DOÑA ROSA: desde el 8/12, una vez por día, te pide cosas y te da un premio.",
+   "🌋 MAGMASAURIOS: 5 en el volcán y 5 en el desierto, con reposición a la hora.",
+   "🌊 EL MAR SE LLENÓ DE NUEVO: Leedsichthys 25, Mosasaurios 40, Plesiosaurios 40, Tusoteuthis 25 y Basilosaurios 45."
   ],
   "arreglado": [
    "Wyverns de hielo: quedan como mucho 6 salvajes en todo el mapa.",
-   "Los nidos ya no te pasan el huevo solo al acercarte: el huevo está en el nido y lo agarrás vos."
+   "Los nidos ya no te pasan el huevo solo al acercarte: el huevo está en el nido y lo agarrás vos.",
+   "Los magmasaurios ya no se van del volcán al desierto.",
+   "Volvieron los Leedsichthys, que habían desaparecido del mar."
   ]
  },
  {
