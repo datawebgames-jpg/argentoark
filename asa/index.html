@@ -1951,7 +1951,7 @@ function juancitoAbrir() {
   const box = document.getElementById('juancitoBox'); if (!box) return;
   if (box.style.display !== 'none') { box.style.display = 'none'; return; }
   const A = lastData?.adopcion || { max: 3, papas: [] };
-  const rank = A.papas.length ? A.papas.map((p, i) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="width:22px">${i + 1}</b><div style="flex:1"><b>${esc(p.name)}</b> <span class="small mut">· ${p.puntos} puntos</span><div class="small">${p.hijos.map(h => `${ETAPA_W[h.etapa] || h.etapa} <b>${esc(h.n)}</b> <span class="mut">(${esc(h.esp)}, impronta ${h.imp}%${h.est === 'guardado' ? ', guardado' : ''})</span>${h.pide ? ` <span style="color:#ffcf5c">pide: ${esc(h.pide)}</span>` : ''}`).join('<br>')}</div></div></div>`).join('')
+  const rank = A.papas.length ? A.papas.map((p, i) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="width:22px">${i + 1}</b><div style="flex:1"><b>${esc(p.name)}</b> <span class="small mut">· ${p.puntos} puntos</span><div class="small">${p.hijos.map(h => `${ETAPA_W[h.etapa] || h.etapa} <b>${esc(h.n)}</b> <span class="mut">(${esc(h.esp)}, impronta ${h.imp}%${h.est === 'guardado' ? ', guardado' : ''})</span>${(h.cual || []).map(c => ` <span style="color:#7ff0d0">${c[0] === 'Daño' ? '⚔️' : c[0] === 'Vida' ? '❤️' : c[0] === 'Peso' ? '🎒' : '🏃'} ${esc(c[0])} +${Math.round(50 * c[1] / (A.lecciones || 20))}%</span>`).join('')}${h.pide ? ` <span style="color:#ffcf5c">pide: ${esc(h.pide)}</span>` : ''}`).join('<br>')}</div></div></div>`).join('')
     : '<p class="small mut" style="margin:0">Todavía nadie adoptó. ¡Podés ser el primero!</p>';
   box.innerHTML = `<div class="card" style="border-color:#5ce6c0"><p class="small" style="margin:0 0 10px">🍼 <i>"¡Hola! ¿Venís a adoptar? Mirá que un hijo es para toda la vida, ¿eh? Y nada de prestárselo a Cachito."</i></p>
     <ol class="small" style="margin:0 0 10px;padding-left:20px">
@@ -1960,7 +1960,21 @@ function juancitoAbrir() {
       <li><b>Sacá al bebé de la criobola al lado tuyo</b> (a menos de 30 m). Juancito lo reconoce y queda anotado como tu hijo.</li>
       <li>Tu hijo te habla en el chat: cuando te ve se pone contento y salta, y <b>te pide cosas</b> ("papá, quiero comer pescado"). Ponéselo en su inventario: gana <b>impronta</b>, vos ganás <b>AC y puntos de papá/mamá</b>, y la primera vez <b>pasa a juvenil</b> y el pueblo te felicita.</li>
     </ol>
-    <p class="small mut" style="margin:0 0 10px">Máximo ${A.max} hijos por personaje. <b>Próximamente:</b> elegir 2 cualidades que le suben 50% (daño, vida, peso...), enseñarle a pelear y a recolectar, viajar adonde está tu hijo, paseos diarios, la vejez... y el Banco ArgentoPro.</p>
+    <h3 style="margin:12px 0 4px;color:#7ff0d0">🎓 Cualidades: enseñale a tu hijo</h3>
+    <p class="small" style="margin:0 0 6px">Elegí <b>2 cualidades</b> para cada hijo (es para toda la vida). Cada una le sube <b>hasta +50%</b> en ${A.lecciones || 20} lecciones, y <b>cada lección te paga 5 AC</b> (al completarla, 50 AC más):</p>
+    <ul class="small" style="margin:0 0 8px;padding-left:20px">
+      <li>⚔️ <b>Daño</b>: que le pegue a dinos salvajes.</li>
+      <li>❤️ <b>Vida</b>: que pelee y aguante golpes de salvajes.</li>
+      <li>🎒 <b>Peso</b>: que recolecte (pegarle a rocas, árboles y arbustos).</li>
+      <li>🏃 <b>Estamina</b>: salir a pasear con él, caminando y corriendo cerca tuyo.</li>
+    </ul>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
+      <label class="small">Hijo<br><select class="juanHijo"><option value="1">1º</option><option value="2">2º</option><option value="3">3º</option></select></label>
+      <label class="small">Cualidad 1<br><select class="juanC1"><option value="dano">⚔️ Daño</option><option value="vida">❤️ Vida</option><option value="peso">🎒 Peso</option><option value="estamina">🏃 Estamina</option></select></label>
+      <label class="small">Cualidad 2<br><select class="juanC2"><option value="vida">❤️ Vida</option><option value="dano">⚔️ Daño</option><option value="peso">🎒 Peso</option><option value="estamina">🏃 Estamina</option></select></label>
+      <button class="b2" style="border-color:#5ce6c0" onclick="juancitoAct('cualidad ' + document.querySelector('#juancitoBox .juanHijo').value + ' ' + document.querySelector('#juancitoBox .juanC1').value + ' ' + document.querySelector('#juancitoBox .juanC2').value)">🎓 Elegir</button>
+    </div>
+    <p class="small mut" style="margin:0 0 10px">Máximo ${A.max} hijos por personaje. El número de hijo es el orden de "Ver mis hijos". En el chat: <code>/cualidad 1 dano vida</code>. <b>Próximamente:</b> viajar adonde está tu hijo, paseos diarios, la vejez... y el Banco ArgentoPro.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#5ce6c0;color:#062a20" onclick="juancitoAct('adoptar')">🍼 Sí, quiero adoptar</button><button class="b2" onclick="juancitoAct('hijos')">👨‍👧 Ver mis hijos</button></div>
     <div class="juanRes" style="margin-top:10px;font-weight:600"></div>
     <h3 style="margin:14px 0 4px;color:#7ff0d0">🏆 Los mejores papás y mamás</h3>${rank}</div>`;
@@ -4326,7 +4340,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612081130';
+const WEB_VERSION = '202612081600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
