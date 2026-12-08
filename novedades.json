@@ -1,5 +1,22 @@
 [
   {
+    "fecha": "2026-12-08",
+    "titulo": "Juancito y la adopción, Celeste la pintora y compras que ahora sí llegan",
+    "nuevo": [
+      "📢 Cada 2 horas sale un cartel en el juego: ARGENTOPRO ASE COMUNICA. Para que el server siga vivo hacen falta 10 personajes nuevos por día; si no se logra en 1 semana, el server cae. ¡Invitá amigos!",
+      "👥 Botón «Invitar amigos» en el Inicio de la página: copia el link para pasárselo a quien quieras.",
+      "👶 Juancito, Ministro de Adopción, llegó al Pueblo: adoptá un bebé dino (hasta 3 hijos), cuidalo, dale de comer cuando te lo pida en el chat y elegí 2 cualidades (daño, vida, peso o estamina) hasta +50%. Comandos: /adoptar, /juancito, /cualidad, /hijos.",
+      "🎨 Celeste, la nueva vecina del Pueblo, vende pinturas: 50 AC el pack de 10 del mismo color, con selector de color y cantidad (mínimo 10) y todos los colores con su ícono real. Comando /pintura.",
+      "🐾 Los kibbles de Martita ahora muestran el ícono real de cada uno.",
+      "🎄 Cartel y charlas nuevas en el chat del Pueblo con Celeste y Juancito."
+    ],
+    "arreglado": [
+      "📦 Compras que se cobraban y no llegaban al inventario (tienda de Navidad, kibbles de Martita y pinturas): ahora la entrega se verifica y, si falla, se devuelven los AC automáticamente. A los afectados (Kenshi y ArQui) se les entregó todo.",
+      "🎅 Se subieron un poco los precios de la tienda de Navidad y se corrigieron ítems que no se podían entregar (luces y caja de regalo).",
+      "🔌 Se destrabó el personaje de un jugador que había quedado dentro del mapa tras desconectarse."
+    ]
+  },
+  {
     "fecha": "2026-11-26",
     "titulo": "Juegos de la casa renovados y carteles de pesca",
     "nuevo": [

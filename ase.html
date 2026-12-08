@@ -536,6 +536,11 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
+  <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center">
+    <b>🚨 Necesitamos 10 personajes nuevos por día para que el server siga vivo.</b>
+    <div class="small mut" style="margin:4px 0 10px">Si no se logra en 1 semana, el server cae. ¡Traé a tus amigos!</div>
+    <button class="btn" id="btnInvitar" onclick="invitarAmigos()">👥 Invitar amigos</button>
+  </div>
   <h2 class="sec">👑 Salón de la fama</h2>
   <div class="fame" id="fameBig"><div class="card mut">Cargando campeones...</div></div>
   <div class="fame" id="fameSmall" style="margin-top:12px"></div>
@@ -2038,6 +2043,15 @@ async function sdBuscar(esp) {
   $('sdRes').innerHTML = `<p><b>${ds.length} ${nom}</b> salvajes ahora${ds.length >= 150 ? ' (mostrando 150)' : ''} · se cobraron 50 AC (te quedan ${Number(d.balance || 0).toLocaleString('es-AR')}) · <span style="color:#e74c3c">●</span> nivel 120 o más · <a href="javascript:loadSalvajes()">⬅ otro dino</a></p>
     <div class="tmap-wrap">${d.img ? `<img class="base" src="img/wiki/${d.img}" alt="">` : ''}${pins}</div>
     <div class="tmap-list">${ds.slice(0, 40).map(x => `<div>🦖 nv <b>${x.lvl}</b> · ${x.sex} <span class="mut small">Lat ${x.lat} Lon ${x.lon}</span></div>`).join('')}</div>`;
+}
+// ---------- Invitar amigos: copia el link de la página ----------
+async function invitarAmigos() {
+  const url = location.origin + location.pathname;
+  const txt = '¡Veni a jugar a ARGENTOPRO ARK! Server argentino, con tienda, pueblo, juegos y mucho más. Entrá acá: ' + url;
+  const b = $('btnInvitar');
+  try { if (navigator.share) { await navigator.share({ title: 'ARGENTOPRO ARK', text: txt, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch { } t.remove(); }
+  if (b) { const o = b.textContent; b.textContent = '✅ Link copiado, ¡pegalo a tus amigos!'; setTimeout(() => b.textContent = o, 3500); }
 }
 // ---------- Novedades (novedades.json, por fecha) ----------
 async function loadNovedades() {
