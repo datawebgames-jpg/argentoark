@@ -1,7 +1,7 @@
 [
  {
   "fecha": "2026-12-08",
-  "titulo": "Juancito, el Ministro de Adopción: adoptá hijos dinos, enseñales y cuidalos. Alfas por todo el mapa",
+  "titulo": "Juancito, el Ministro de Adopción, el Banco ArgentoPro y alfas por todo el mapa",
   "nuevo": [
    "🍼 JUANCITO, MINISTRO DE ADOPCIÓN (en El Pueblo): adoptá un bebé dino. Tenelo en la criobola, tocá \"Sí, quiero adoptar\" (o /juancito en el chat) y sacalo al lado tuyo. Desde ahí es tu hijo: hasta 3 por personaje.",
    "💬 TU HIJO TE HABLA: cuando te ve se pone contento y salta, y te pide cosas en el chat (\"mamá, quiero comer pescado\"). Dáselo en su inventario y gana impronta, vos ganás AC y puntos de papá/mamá, y la primera vez pasa a juvenil con felicitaciones del pueblo.",
@@ -10,12 +10,14 @@
    "👴 PASEOS Y VEJEZ: sacá a tu hijo adulto a pasear 1 hora por día. Cada día que no, suma 1 punto de viejito: con 10 se pone anciano y pierde sus cualidades, con 20 se muere de viejo (500 AC de multa). Si muere de adulto no se puede revivir (200 AC de multa).",
    "🏆 RANKING DE PAPÁS Y MAMÁS en la página, y la historia de Juancito: por qué no quiere que Cachito y Emiliano sean padres nunca.",
    "🦖 ALFAS POR TODO EL MAPA: 3 Rex alfa, 20 Raptores alfa y 8 Carnos alfa en lugares al azar. Si los matan o los tamean, a la hora aparecen otros (nunca más de esa cantidad).",
-   "🤖 Tek Giganotosaurio: 2 fijos en el campo. Acrocantosaurios: 20 en todo el mapa."
+   "🤖 Tek Giganotosaurio: 2 fijos en el campo. Acrocantosaurios: 20 en todo el mapa.",
+   "🏦 BANCO ARGENTOPRO (en la Tienda y en El Pueblo): si quedaste con saldo negativo, vendele al banco materiales (se sacan de tu inventario) o un dino de tu tribu, o saldá la deuda con una donación. El banco paga solo hasta dejarte en 0. En el chat: /banco y /banco vender lingote 500."
   ],
   "arreglado": [
    "Dragones: 30% menos wyverns y drakelings en todo el mapa. Los nidos quedan como son en el juego.",
    "Había muy pocos Acrocantosaurios y los Tek Giganotosaurios no aparecían.",
-   "Si tu saldo queda en negativo por una multa, en la tienda del juego se ve 0 (no rompe nada)."
+   "Si tu saldo queda en negativo por una multa, en la tienda del juego se ve 0 (no rompe nada).",
+   "Los alfas que matan o tamean vuelven recién a las 2 horas (el mapa los reponía al toque)."
   ]
  },
  {

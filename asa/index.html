@@ -1016,6 +1016,12 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none;background:#e74c3c;color:#fff">🎁 Regalos de Papá Noel</button>
   </div>
   <div id="noelBox" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card banco-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#f1c40f;background:linear-gradient(90deg,rgba(241,196,15,.16),rgba(20,60,40,.12));cursor:pointer" onclick="bancoAbrir('T')">
+    <img src="img/banco.webp" alt="Banco ArgentoPro" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🏦</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(241,196,15,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px"><span style="color:#f1c40f">BANCO</span> <span style="color:#fff">ARGENTOPRO</span></h3><p class="small mut" style="margin:0">¿Quedaste en negativo? Vendele al banco materiales o dinos, o saldá la deuda con una donación.</p></div>
+    <button class="b2 p" style="flex:none;background:#f1c40f;color:#2a2000">🏦 Entrar al banco</button>
+  </div>
+  <div id="bancoBoxT" style="display:none;margin:-6px 0 14px"></div>
   <p class="sub">Elegí qué querés ver. Todo se puede mirar; <b>para comprar o vender tenés que vincular tu cuenta</b>.</p>
 
 <div id="armadurasBox" class="card" style="border-color:#95a5a6;margin:12px 0">
@@ -1261,6 +1267,12 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none;background:#5ce6c0;color:#062a20">🍼 Hablar con Juancito</button>
   </div>
   <div id="juancitoBox" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card banco-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#f1c40f;background:linear-gradient(90deg,rgba(241,196,15,.16),rgba(20,60,40,.12));cursor:pointer" onclick="bancoAbrir('P')">
+    <img src="img/banco.webp" alt="Banco ArgentoPro" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🏦</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(241,196,15,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px"><span style="color:#f1c40f">BANCO</span> <span style="color:#fff">ARGENTOPRO</span></h3><p class="small mut" style="margin:0">¿Quedaste en negativo? Vendele al banco materiales o dinos, o saldá la deuda con una donación.</p></div>
+    <button class="b2 p" style="flex:none;background:#f1c40f;color:#2a2000">🏦 Entrar al banco</button>
+  </div>
+  <div id="bancoBoxP" style="display:none;margin:-6px 0 14px"></div>
   <div class="card" style="margin:0 0 14px;border-color:#5ce6c0"><h3 style="margin:0 0 6px;color:#7ff0d0">🍼 La historia de Juancito</h3>
     <p class="small" style="margin:0 0 6px">Juancito era piloto de Argentavis: llevaba cartas, encomiendas y algún que otro chancho de contrabando entre las islas. Un día de tormenta tuvo que aterrizar de emergencia al lado de un nido abandonado y encontró un huevito solo, temblando de frío. Lo abrigó con la campera, lo vio nacer y ese bichito lo siguió a todos lados durante años. Ahí entendió para qué estaba en el mundo.</p>
     <p class="small" style="margin:0 0 6px">Cuando llegó al pueblo se encontró con un problema grave: <b>Cachito y Emiliano querían ser padres</b>. Cachito ya había perdido tres Dodos en una semana (uno lo cambió por un vino) y Emiliano le daba de comer piedras a un Trike "para que salga fuerte". Juancito hizo las cuentas y llegó a una conclusión científica: <b>si esos dos crían algo, se termina la raza humana</b>, y de paso la de los dinos.</p>
@@ -1994,6 +2006,51 @@ async function juancitoAct(cmd) {
   show('🍼 Juancito está revisando los papeles...');
   try { const r = await post('act', { token, cmd }); show('🍼 ' + (r.error || (r.replies || []).join(' '))); }
   catch { show('No se pudo conectar con el server.'); }
+}
+
+// ===== (8/12) BANCO ARGENTOPRO: saldar deudas (saldo negativo) vendiendo materiales o dinos, o donando =====
+function bancoAbrir(sfx) {
+  const box = document.getElementById('bancoBox' + sfx); if (!box) return;
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  const B = lastData?.banco || { materiales: [], porNivel: 1, dinoMax: 400 };
+  box.innerHTML = `<div class="card" style="border-color:#f1c40f"><p class="small" style="margin:0 0 8px">🏦 <i>"Bienvenido al Banco ArgentoPro. Acá no se fía... pero se arregla."</i></p>
+    <div class="bancoEst" style="font-weight:700;margin-bottom:10px">Consultando tu cuenta...</div>
+    <p class="small" style="margin:0 0 8px">El banco <b>solo compra para saldar deudas</b>: paga hasta que tu saldo vuelva a 0. Las multas de Juancito (y otras) te pueden dejar en negativo; mientras debas, no podés comprar.</p>
+    <h3 style="margin:10px 0 4px;color:#f1c40f">⛏️ Vender materiales</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px">
+      <label class="small">Material<br><select class="bMat">${B.materiales.map(m => `<option value="${m[0]}">${esc(m[1])} · ${m[2]} AC cada 100</option>`).join('')}</select></label>
+      <label class="small">Cantidad<br><input class="bCant" type="number" min="1" step="100" value="100" style="width:100px"></label>
+      <button class="b2 p" style="background:#f1c40f;color:#2a2000" onclick="bancoAct('${sfx}', 'banco vender ' + document.querySelector('#bancoBox${sfx} .bMat').value + ' ' + document.querySelector('#bancoBox${sfx} .bCant').value)">💰 Vender</button>
+    </div>
+    <p class="small mut" style="margin:0 0 8px">Tenés que estar conectado en el juego, con los materiales encima: se sacan de tu inventario. Si ponés de más, el banco solo toma lo necesario. En el chat: <code>/banco vender lingote 500</code>.</p>
+    <h3 style="margin:10px 0 4px;color:#f1c40f">🦖 Vender un dino</h3>
+    <p class="small" style="margin:0 0 6px">${B.porNivel} AC por nivel (tope ${B.dinoMax} AC, y nunca más de lo que debés). El dino desaparece. Los hijos adoptados no se venden.</p>
+    <button class="b2" style="border-color:#f1c40f" onclick="bancoDinos('${sfx}')">🦖 Ver mis dinos</button>
+    <div class="bDinos" style="margin-top:8px"></div>
+    <h3 style="margin:10px 0 4px;color:#f1c40f">💝 Saldar con una donación</h3>
+    <p class="small" style="margin:0 0 6px">Las AC que comprás con una donación tapan la deuda solas. <a href="#donar">Ir a donar</a>.</p>
+    <div class="bRes" style="margin-top:10px;font-weight:700"></div></div>`;
+  box.style.display = '';
+  bancoAct(sfx, 'banco', true);
+}
+async function bancoAct(sfx, cmd, estado) {
+  const box = document.getElementById('bancoBox' + sfx); if (!box) return;
+  const out = box.querySelector(estado ? '.bancoEst' : '.bRes'), show = t => { if (out) out.textContent = t; };
+  const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
+  if (!estado && /dino/.test(cmd) && !confirm('¿Seguro? El dino se lo queda el banco y desaparece.')) return;
+  if (!estado) show('🏦 El banco está contando...');
+  try { const r = await post('act', { token, cmd }); show('🏦 ' + (r.error || (r.replies || []).join(' '))); if (!estado) { bancoAct(sfx, 'banco', true); setTimeout(() => { if (typeof loadMe === 'function') loadMe(); }, 800); } }
+  catch { show('No se pudo conectar con el server.'); }
+}
+async function bancoDinos(sfx) {
+  const box = document.querySelector('#bancoBox' + sfx + ' .bDinos'); if (!box) return;
+  const token = getTok(); if (!token) { box.textContent = 'Primero vinculá tu cuenta (Mi cuenta).'; return; }
+  box.textContent = 'Buscando tus dinos en el mapa...';
+  let r; try { r = await post('misdinos', { token, stat: 0 }); } catch { box.textContent = 'No se pudo conectar.'; return; }
+  if (r.error) { box.textContent = r.error; return; }
+  const B = lastData?.banco || { porNivel: 1, dinoMax: 400 };
+  const L = (r.dinos || []).sort((a, b) => (+b.nivel || 0) - (+a.nivel || 0));
+  box.innerHTML = L.length ? L.map(d => `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)"><div style="flex:1" class="small"><b>${esc(d.nombre || d.especie)}</b> <span class="mut">(${esc(d.especie)} nv ${d.nivel})</span></div><button class="b2" style="border-color:#f1c40f" onclick="bancoAct('${sfx}', 'banco dino ${d.id1} ${d.id2}')">Vender · hasta ${Math.min(B.dinoMax, (+d.nivel || 0) * B.porNivel)} AC</button></div>`).join('') : '<span class="small mut">No encontré dinos de tu tribu en el mapa.</span>';
 }
 
 // ===== (7/12) CELESTE: pinturas, pack de 10 del mismo color, oferta 10% cada 5 horas =====
@@ -4348,7 +4405,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612082000';
+const WEB_VERSION = '202612082100';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
