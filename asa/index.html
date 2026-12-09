@@ -1997,6 +1997,16 @@ function juancitoAbrir() {
     <div style="margin-bottom:10px"><button class="b2" style="border-color:#5ce6c0" onclick="juancitoAct('irhijo ' + document.querySelector('#juancitoBox .juanHijo').value)">✈️ Viajar al hijo elegido (${A.viaje || 20} AC)</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#5ce6c0;color:#062a20" onclick="juancitoAct('adoptar')">🍼 Sí, quiero adoptar</button><button class="b2" onclick="juancitoAct('hijos')">👨‍👧 Ver mis hijos</button></div>
     <div class="juanRes" style="margin-top:10px;font-weight:600"></div>
+    ${(() => { const P = lastData?.pajaritos; if (!P) return ''; return `<h3 style="margin:14px 0 4px;color:#7fd4ff">🐦 Pajaritos de la cueva (Sinomacrops)</h3>
+    <div class="small" style="margin-bottom:6px">${P.afuera ? `<b style="color:#7fd4ff">¡Están afuera!</b> Hay ${P.hay} en su cueva hasta las ${P.hasta} hs.` : `Ahora están adentro. Salen todos los días de <b>${P.desde} a ${P.hasta} hs</b>.`}</div>
+    <ul class="small" style="margin:0 0 8px;padding-left:20px">
+      <li>🎯 Tameá uno y ganás <b>${P.tameo} AC</b>.</li>
+      <li>🐣 Si lo tomás como hijo (<code>/si</code> en el chat o el botón de abajo), <b>${P.hijo} AC más</b>. Se puede tener <b>uno solo</b>.</li>
+      <li>🍗 Te va a pedir cosas por el chat: <i>"por favor dame algo de comer, tengo hambre"</i> y <i>"quiero pasear con vos"</i>. Hacele caso: si no le hacés caso <b>${P.fallas} veces</b> mientras andan juntos, se muere.</li>
+      <li>💀 Si lo perdés, Juancito te cobra <b>${P.multa} AC</b>.</li>
+    </ul>
+    ${(P.hijos || []).length ? `<div class="small" style="margin-bottom:8px">${P.hijos.map(h => `🐦 <b>${esc(h.n)}</b> de ${esc(h.papa)}: sin hacer caso ${h.fallas}/${P.fallas}${h.pide ? ' · pide: ' + esc(h.pide) : ''}`).join('<br>')}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#7fd4ff;color:#062033" onclick="juancitoAct('si')">🐣 Sí, quiero que sea mi hijo</button><button class="b2" onclick="juancitoAct('pajarito')">🐦 Mi pajarito</button></div>`; })()}
     <h3 style="margin:14px 0 4px;color:#7ff0d0">🏆 Los mejores papás y mamás</h3>${rank}</div>`;
   box.style.display = '';
 }
@@ -4405,7 +4415,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612082100';
+const WEB_VERSION = '202612091600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
