@@ -2002,7 +2002,7 @@ function juancitoAbrir() {
     <ul class="small" style="margin:0 0 8px;padding-left:20px">
       <li>🎯 Tameá uno y ganás <b>${P.tameo} AC</b>.</li>
       <li>🐣 Si lo tomás como hijo (<code>/si</code> en el chat o el botón de abajo), <b>${P.hijo} AC más</b>. Se puede tener <b>uno solo</b>.</li>
-      <li>🍗 Te va a pedir cosas por el chat: <i>"por favor dame algo de comer, tengo hambre"</i> y <i>"quiero pasear con vos"</i>. Hacele caso: si no le hacés caso <b>${P.fallas} veces</b> mientras andan juntos, se muere.</li>
+      <li>🍗 Te va a pedir cosas por el chat: <i>"por favor dame algo de comer, tengo hambre"</i> y <i>"quiero pasear con vos"</i>. Te pide algo <b>cada media hora</b> mientras estás conectado, y tenés 10 minutos para cumplir. Si no le hacés caso <b>${P.fallas} veces</b>, se muere.</li>
       <li>💀 Si lo perdés, Juancito te cobra <b>${P.multa} AC</b>.</li>
     </ul>
     ${(P.hijos || []).length ? `<div class="small" style="margin-bottom:8px">${P.hijos.map(h => `🐦 <b>${esc(h.n)}</b> de ${esc(h.papa)}: sin hacer caso ${h.fallas}/${P.fallas}${h.pide ? ' · pide: ' + esc(h.pide) : ''}`).join('<br>')}</div>` : ''}
@@ -4415,7 +4415,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612091600';
+const WEB_VERSION = '202612091700';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
