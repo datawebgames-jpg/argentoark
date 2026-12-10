@@ -1,5 +1,20 @@
 [
  {
+  "fecha": "2026-12-10",
+  "titulo": "Pajaritos que se tamean de verdad, Rock Drakes, Asoladores y más dragones en Dragontopia",
+  "nuevo": [
+   "🐦 TAMEO DE SINOMACROPS: cada vez que el pajarito come te aparece el porcentaje de tameo. Al llegar al 100% queda de tu tribu, en verde, y sale un cartel de felicitaciones con todos los colores y tu nombre.",
+   "🐉 3 ROCK DRAKES nuevos en la zona de las cuevas, de nivel al azar. Si muere uno deja un huevo, y a las 2 horas reales aparece otro.",
+   "🦬 5 ASOLADORES (Ravagers) repartidos por el mapa. Si los matan o los tamean, a las 2 horas reales vuelven a aparecer.",
+   "🔥 DRAGONTOPIA: ahora el evento también trae Lumina y Gargantar, que se van turnando. El Neophyte vuelve a estar en su cueva del volcán."
+  ],
+  "arreglado": [
+   "Los dragones de Dragontopia desaparecían: un control de dragones los borraba. Ya no los toca.",
+   "Los Sinomacrops comían pero no se tameaban, o quedaban como salvajes (amarillos) aunque te siguieran.",
+   "La página no se conectaba con el server: el panel se había cerrado. Ya anda."
+  ]
+ },
+ {
   "fecha": "2026-12-09",
   "titulo": "Los pajaritos de la cueva: Sinomacrops para tamear y criar",
   "nuevo": [
