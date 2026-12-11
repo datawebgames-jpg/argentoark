@@ -1,5 +1,24 @@
 [
  {
+  "fecha": "2026-12-11",
+  "titulo": "Actualización 101.9, VALGUERO, el castillo del Patrón, el Gigante del Desierto y la isla de los Sin Nombre",
+  "nuevo": [
+   "🗺️ VALGUERO: segundo mapa de ArgentoPro ASA, en el mismo cluster que Ragnarok. Buscá \"ArgentoPro ASA - Valguero\" en No oficial, o en la consola: open argentopro.duckdns.org:7789. Podés pasar personaje, dinos e items entre los dos mapas.",
+   "⬆️ El server ya está en la versión 101.9 (la de Dragontopia nueva). Actualizá tu juego para entrar.",
+   "🏰 EL PATRÓN Y SU CASTILLO (Highlands del este): 13 soldados Thrall lo defienden, en el puente y adentro, 3 montados en raptor. Cuando caen todos sale un cartel gigante y llega EL PATRÓN, todo enojado. Al que lo mate el pueblo le paga 1000 AC. Vuelve cada 4 horas.",
+   "🏜️ EL GIGANTE DEL DESIERTO: en el castillo de arena, 20 guardianes (piratas y Thralls con ballestas, escopetas, lanzallamas, látigos y francotirador) por todos los pisos. Si caen todos se despierta el Gigante, un Giganoto Tek. 1000 AC al que lo mate o lo tamee.",
+   "😈 Los soldados caminan por los castillos y te persiguen, pero si te escapás vuelven... y te gritan cagón delante de todos. Si pasás cerca te provocan con un cartel gigante. El pueblo te avisa: no bajes, es un engaño.",
+   "🐒 LA ISLA DE LOS SIN NOMBRE (isla del norte): de 00:00 a 07:00 del juego salen los monos Sin Nombre, los que se matan con luz. Llevá linterna. Martita y Doña Rosa se pelean por el veneno...",
+   "🐉 DRAGONES CLÁSICOS de Dragontopia por todo el mapa: 2 de fuego, 2 de hielo, 2 de cristal y 2 de pasto. Son tranquilos si no los atacás. Si los matan o los tamean, vuelven a las 2 horas.",
+   "🏠 Bases abandonadas: ahora tenés 6 días (antes 4) para que alguien de tu tribu se conecte 1 hora seguida."
+  ],
+  "arreglado": [
+   "/llevar y /retirar no funcionaban en ASA. Ya andan, también para pasar cosas entre Ragnarok y Valguero.",
+   "El salón de la fama mostraba menos tameos de los reales: ahora se suman todos y no se pierden.",
+   "La base de INDO se borró por error y se devolvió completa."
+  ]
+ },
+ {
   "fecha": "2026-12-10",
   "titulo": "Pajaritos que se tamean de verdad, Rock Drakes, Asoladores y más dragones en Dragontopia",
   "nuevo": [
