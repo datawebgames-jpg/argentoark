@@ -13,12 +13,15 @@
    "🏠 Bases abandonadas: ahora tenés 6 días (antes 4) para que alguien de tu tribu se conecte 1 hora seguida.",
    "🌀 TIENDA DE LA TRIBU (con ACT): ahora vende el TELETRANSPORTADOR TEK ya fabricado por 5.000 ACT y el TRANSMISOR TEK por 13.000 ACT. Los compra el fundador de la tribu desde la página o con /tribu item teletransportador y /tribu item transmisor.",
    "🦖 TIENDA DE DINOS COMPLETA: ahora están TODOS los dinos tameables a nivel 1 (más de 100 nuevos: Giganoto, Carcharo, Rock Drake, Wyverns, Managarmr, Velonasaur, Ferox, Magmasaur, Desmodus, Andrewsarchus, Ravager, Karkinos, Grifo y muchos más). Aparecen domados al lado tuyo: tenés que estar vivo en el juego.",
-   "🐎 MONTURAS: se sumaron 56 monturas que faltaban (Rock Drake, Ravager, Karkinos, Managarmr, Velonasaur, Andrewsarchus, Magmasaur, dragones de Dragontopia, plataformas y más). Llegan directo a tu inventario."
+   "🐎 MONTURAS: se sumaron 56 monturas que faltaban (Rock Drake, Ravager, Karkinos, Managarmr, Velonasaur, Andrewsarchus, Magmasaur, dragones de Dragontopia, plataformas y más). Llegan directo a tu inventario.",
+   "👹 LOS DEMONIOS LLEGARON A VALGUERO: El Patrón tiene otro castillo, ahora en Valguero. 13 soldados Thrall lo defienden (3 en raptor). Si caen todos sale el cartel gigante y llega EL PATRÓN, todo enojado: 1000 AC al que lo mate. Los soldados vuelven a la hora y el Patrón cada 4 horas."
   ],
   "arreglado": [
    "/llevar y /retirar no funcionaban en ASA. Ya andan, también para pasar cosas entre Ragnarok y Valguero.",
    "El salón de la fama mostraba menos tameos de los reales: ahora se suman todos y no se pierden.",
-   "La base de INDO se borró por error y se devolvió completa."
+   "La base de INDO se borró por error y se devolvió completa.",
+   "💬 El chat del ASE (The Island y Fjordur) ahora llega a todos los mapas del ASA, también a Valguero (antes solo llegaba a Ragnarok).",
+   "💍 En la lista de la party, tu pareja de casamiento aparece aparte, en ROSA."
   ]
  },
  {
