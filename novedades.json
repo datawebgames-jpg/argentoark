@@ -1,5 +1,18 @@
 [
   {
+    "fecha": "2026-12-11",
+    "titulo": "Tek más barato: Teletransportador y Transmisor con ACT de la tribu",
+    "nuevo": [
+      "🌀 Teletransportador Tek: ahora cuesta 5.000 ACT de la tribu (antes 40.000). Lo compra el líder en la Tienda (Pueblo) o con /tekteleporter.",
+      "📡 Transmisor Tek: nuevo en la tienda por 13.000 ACT de la tribu. Lo compra el líder en la Tienda (Pueblo) o con /tektransmisor.",
+      "🏚️ Bases abandonadas: ya no hay aviso de «se está por abandonar». El cartel sale recién cuando la base se puede raidear, y eso pasa cuando nadie de la tribu se conecta por 5 días. Las bases recién construidas tienen sus 5 días completos."
+    ],
+    "arreglado": [
+      "👶 Adopción: ya no se puede adoptar un «bebé fantasma» y el mensaje explica que el bebé tiene que ser de tu tribu y estar a menos de 30 metros.",
+      "🏠 Estructuras de un jugador que armó una tribu y perdió el acceso a su base: se pasaron a la nueva tribu."
+    ]
+  },
+  {
     "fecha": "2026-12-08",
     "titulo": "Juancito y la adopción, Celeste la pintora y compras que ahora sí llegan",
     "nuevo": [
