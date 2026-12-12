@@ -3,6 +3,8 @@
     "fecha": "2026-12-11",
     "titulo": "Tek más barato: Teletransportador y Transmisor con ACT de la tribu",
     "nuevo": [
+      "⚡ Botón «Rendimiento» en el Inicio de la página: sacá la niebla, las tormentas y los pastos, activá el modo rendimiento, bajá el encandilamiento, cambiá el gamma, silenciá la charla del pueblo o los carteles, y aprendé los engramas. Se aplica en tu juego al instante y queda guardado. También con los comandos /neblina /tormentas /pasto /rendimiento /brillo /gamma /sinpueblo /sincarteles.",
+      "👋 Ahora en el chat del juego se ve cuando alguien entra o sale de un mapa, igual que en Discord.",
       "🌀 Teletransportador Tek: ahora cuesta 5.000 ACT de la tribu (antes 40.000). Lo compra el líder en la Tienda (Pueblo) o con /tekteleporter.",
       "📡 Transmisor Tek: nuevo en la tienda por 13.000 ACT de la tribu. Lo compra el líder en la Tienda (Pueblo) o con /tektransmisor.",
       "🏚️ Bases abandonadas: ya no hay aviso de «se está por abandonar». El cartel sale recién cuando la base se puede raidear, y eso pasa cuando nadie de la tribu se conecta por 5 días. Las bases recién construidas tienen sus 5 días completos."

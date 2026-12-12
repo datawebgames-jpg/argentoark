@@ -536,6 +536,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
+  <div style="margin:10px 0"><a class="btn" href="javascript:void 0" onclick="abrirRend()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-size:20px;padding:14px 26px;font-weight:800">⚡ Rendimiento</a></div>
   <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center">
     <b>🚨 Necesitamos 10 personajes nuevos por día para que el server siga vivo.</b>
     <div class="small mut" style="margin:4px 0 10px">Si no se logra en 1 semana, el server cae. ¡Traé a tus amigos!</div>
@@ -3945,6 +3946,57 @@ body.juego #jg{display:grid;grid-template-columns:220px 1fr;grid-template-rows:a
   if (['donar', 'chat', 'tp', 'votar', 'casar'].includes(ir)) window.jgIr(ir);
   else go(SECS.some(s => s.id === ir) ? ir : SECS.some(s => s.id === start) ? start : 'inicio');
 })();
+</script>
+
+<!-- (12/12) popup Rendimiento: graficos del jugador en el juego -->
+<div id="rendPop" style="display:none;position:fixed;inset:0;background:#000b;z-index:9999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)cerrarRend()">
+  <div style="background:#11161f;border:2px solid #f1c40f;border-radius:14px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 0 30px #f1c40f55">
+    <h3 style="margin:0 0 6px">⚡ Rendimiento</h3>
+    <p class="small" style="margin:0 0 14px">Cambia los gráficos <b>solo en tu juego</b>, al instante. Tenés que estar conectado. Lo que elijas queda guardado y se te pone solo cada vez que entrás. Comandos en el chat: <b>/neblina /tormentas /pasto /rendimiento /brillo /gamma /sinpueblo /sincarteles</b>.</p>
+    <div id="rendBtns" style="display:grid;gap:10px"></div>
+    <p id="rendMsg" class="small" style="min-height:1.2em;margin:12px 0 0"></p>
+    <div style="text-align:right;margin-top:8px"><a class="btn sec" href="javascript:void 0" onclick="cerrarRend()">Cerrar</a></div>
+  </div>
+</div>
+<script>
+const REND = [['neblina', '🌫️ Sin niebla', '🌫️ Niebla'], ['tormentas', '⛈️ Sin tormentas', '⛈️ Tormentas'], ['pasto', '🌾 Sin pastos', '🌾 Pastos'], ['rendimiento', '🚀 Rendimiento', '🎨 Gráficos normales'], ['brillo', '😎 Menos encandilamiento', '💡 Brillo normal'], ['sinpueblo', '🤫 Sin pueblo', '🏘️ Con pueblo'], ['sincarteles', '🚫 Sin carteles', '📢 Con carteles']];
+let rendEst = null;
+function rendBtn(txt, fn, col) { return `<button onclick="${fn}" style="padding:13px;font-size:17px;font-weight:800;border:0;border-radius:10px;cursor:pointer;background:${col};color:#111">${txt}</button>`; }
+function pintarRend() {
+  $('rendBtns').innerHTML = REND.map(([k, si, no]) => rendBtn(rendEst && rendEst[k] ? no : si, `rendToggle('${k}')`, rendEst && rendEst[k] ? '#95a5a6' : '#f1c40f')).join('')
+    + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">' + [[4, '☀️ Gamma 4'], [2, '🌗 Gamma 2'], [0, '↩️ Gamma normal']].map(([v, t]) => rendBtn(t, `rendGamma(${v})`, rendEst && (rendEst.gamma || 0) === v ? '#95a5a6' : '#f39c12')).join('') + '</div>'
+    + '<p class="small mut" style="margin:0">😎 <b>Menos encandilamiento</b> saca el resplandor de las luces, los destellos y el golpe de luz al salir de una cueva. El <b>gamma</b> sube o baja el brillo de toda la pantalla.</p>'
+    + '<p class="small mut" style="margin:0">🤫 <b>Sin pueblo</b>: no te llega la charla de los del pueblo en el chat. 🚫 <b>Sin carteles</b>: no te salen los carteles de colores de anuncios y eventos (los avisos de reinicio te llegan igual).</p>'
+    + rendBtn('📘 Engramas de todos los mapas (Dona Rosa, 50 AC)', 'rendEngramas()', '#3498db');
+}
+async function abrirRend() {
+  $('rendPop').style.display = 'flex'; $('rendMsg').textContent = '';
+  if (!getTok()) { $('rendBtns').innerHTML = '<p class="mut">Primero entrá a <a href="#cuenta" onclick="cerrarRend()">Mi cuenta</a>.</p>'; return; }
+  $('rendBtns').innerHTML = '<p class="mut">Cargando...</p>';
+  let r; try { r = await post('graficos', { token: getTok() }); } catch { r = { error: 'No se pudo conectar con el server.' }; }
+  if (r.error) { $('rendBtns').innerHTML = '<p class="mut">' + r.error + '</p>'; return; }
+  rendEst = r.estado || {}; pintarRend();
+  if (!r.conectado) $('rendMsg').textContent = 'No estás conectado en el juego: entrá y después tocá los botones.';
+}
+function cerrarRend() { $('rendPop').style.display = 'none'; }
+async function rendCmd(cmd) {
+  $('rendMsg').textContent = 'Un momento...';
+  let r; try { r = await post('act', { token: getTok(), cmd }); } catch { r = { replies: ['No se pudo conectar.'] }; }
+  $('rendMsg').textContent = (r.replies || []).join(' ');
+  return r;
+}
+async function rendToggle(k) {
+  const r = await rendCmd(k + ' ' + (rendEst && rendEst[k] ? 'no' : 'si'));
+  if ((r.replies || []).some(t => /^Listo/.test(t))) { rendEst[k] = !rendEst[k]; pintarRend(); }
+}
+async function rendGamma(v) {
+  const r = await rendCmd('gamma ' + (v || 'normal'));
+  if ((r.replies || []).some(t => /^Listo/.test(t))) { rendEst.gamma = v; pintarRend(); }
+}
+async function rendEngramas() {
+  if (!confirm('¿Aprender los engramas de todos los mapas por 50 AC? (sin los Tek; si ya los sabés todos, te devolvemos las AC)')) return;
+  await rendCmd('engramas');
+}
 </script>
 
 </body>
