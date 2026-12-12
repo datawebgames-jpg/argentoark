@@ -700,6 +700,7 @@ nav.topbar .logo{margin-right:auto}
     <a class="camp-btn" style="--c:46,204,113" href="#cuenta" onclick="return campIr('cuenta', /Ir a un compa/)"><span>🌀</span>Teleport a la tribu</a>
     <a class="camp-btn" style="--c:232,79,140" href="#casamientos"><span>💍</span>Casados</a>
     <a class="camp-btn" style="--c:155,89,182" href="#cuenta" onclick="return campIr('cuenta', /Buscador de la tribu/, () => typeof findLoad === 'function' && findLoad())"><span>🔎</span>Buscar y trasladar materiales</a>
+    <a class="camp-btn" style="--c:46,204,113" href="#cuenta" onclick="return campIr('cuenta', /Fabricar con la tribu/, () => typeof fabLoad === 'function' && fabLoad())"><span>🔨</span>Fabricar con la tribu</a>
   </div>
 </div></section>
 
@@ -887,6 +888,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#27ae60"><h3 style="font-size:19px;margin-bottom:8px">🥚 Mis dinos incubando y bebés</h3><p class="mut small" style="margin:0 0 8px">Por mapa: tus huevos fecundados (en el piso, en la incubadora o guardados) y tus bebés. Te dice si tienen <b>mutación</b>, en qué estadística y si <b>sirven</b> para criar. La cría está <b>x10</b>.</p><div id="myDinoMap"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🔷 Hexágonos de HLN-A</h3><div id="myHex" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e67e22"><h3 style="font-size:19px;margin-bottom:8px">🔎 Buscador de la tribu</h3><div id="myFind" class="small"><p class="mut" style="margin:0 0 8px">Buscá materiales, monturas, planos y armas en los cajones, forjas, herrerías, fabricadores y dinos de tu tribu. Trasladalos a donde quieras y mirá quién sacó qué.</p><button onclick="findLoad()">Abrir el buscador</button></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#2ecc71"><h3 style="font-size:19px;margin-bottom:8px">🔨 Fabricar con la tribu</h3><div id="myFab" class="small"><p class="mut" style="margin:0 0 8px">Fabricá narcóticos, pólvora, lingotes, carbón, medicina y más con lo que la tribu tiene guardado, sin ir al juego. Necesitás tener construida la estación (mesa de química, forja, fabricador u olla). Elegís de dónde salen los materiales, dónde va lo fabricado y cuánto hacer.</p><button onclick="fabLoad()">Abrir Fabricar</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2980b9"><h3 style="font-size:19px;margin-bottom:8px">📍 Ir a un compañero de tribu</h3><div id="myTp" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e84f8c"><img src="img/casamientos.jpg" alt="Casamientos" style="width:100%;border-radius:10px;margin-bottom:8px"><h3 style="font-size:19px;margin-bottom:8px">💍 Casamientos</h3><div id="myCasa" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🦖 Dinos caídos: revivir</h3><div id="myRevivir" class="small"><p class="mut">Cargando...</p></div></div>
@@ -4306,7 +4308,7 @@ document.querySelectorAll('#rankTabs button').forEach(b => b.onclick = () => {
 
 // ===== panel de app: pestanias de Mi cuenta (29/11) =====
 const SUB_OF = { cuenta: 'resumen', mitribu: 'tribu', buscar: 'buscar', 'cuenta-dinos': 'dinos', 'cuenta-mas': 'mas' };
-const SUB_IDS = { tribu: ['tribeSel', 'peaceBan', 'myTribeMsgs', 'tChatBox', 'myRangos', 'myDiscord', 'myTAdmin', 'mySolic', 'myTp', 'myHex', 'myWars', 'myGuard', 'myMisiones'], buscar: ['myFind'], dinos: ['myDinoMap', 'myRevivir', 'mySeguro'], mas: ['sWhat', 'tType', 'refCode'] };
+const SUB_IDS = { tribu: ['tribeSel', 'peaceBan', 'myTribeMsgs', 'tChatBox', 'myRangos', 'myDiscord', 'myTAdmin', 'mySolic', 'myTp', 'myHex', 'myWars', 'myGuard', 'myMisiones'], buscar: ['myFind', 'myFab'], dinos: ['myDinoMap', 'myRevivir', 'mySeguro'], mas: ['sWhat', 'tType', 'refCode'] };
 (function marcarSubs() {
   const box = document.getElementById('accBox'); if (!box) return;
   for (const ch of box.children) if (ch.id !== 'subbar') ch.dataset.sub = 'resumen';
@@ -4415,7 +4417,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612121225';
+const WEB_VERSION = '202612121310';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4556,7 +4558,7 @@ body.juego #jg{display:grid;grid-template-columns:220px 1fr;grid-template-rows:a
     { id: 'tribu', i: '👥', t: 'Mi tribu', d: 'Chat, teleport a tus compañeros, rangos, misiones, pactos y guerras', login: true, cols: true,
       move: () => [...cards(/Ir a un compa/), ...cards(/Chat de la tribu/), $('tribeSel'), $('peaceBan'), ...cards(/Mensajes de mi tribu|Rangos y pruebas|Misiones de mi tribu|Pactos de no agresi|Guerras de tribus|Protecci.n por ACT|Canal de Discord de la tribu|Permisos para invitar|Unirme a una tribu/)] },
     { id: 'casamiento', i: '💍', t: 'Casamientos', d: 'Casarse con la ceremonia del Padre, regalos y los casados de Argento', login: true, move: () => cards(/Casamientos/), open: () => { if (typeof loadCasa === 'function') loadCasa(); } },
-    { id: 'buscador', i: '🔎', t: 'Buscador', d: 'Dónde está cada cosa de la tribu, trasladar y quién usó qué', login: true, move: () => cards(/Buscador de la tribu/), open: () => { if (typeof fdData !== 'undefined' && !fdData && typeof findLoad === 'function') findLoad(); } },
+    { id: 'buscador', i: '🔎', t: 'Buscador', d: 'Dónde está cada cosa de la tribu, trasladar y quién usó qué', login: true, move: () => cards(/Buscador de la tribu|Fabricar con la tribu/), open: () => { if (typeof fdData !== 'undefined' && !fdData && typeof findLoad === 'function') findLoad(); } },
     { id: 'viajar', i: '📍', t: 'Viajar', d: 'Teleport a casa y zona segura (a tus compañeros: en Mi tribu)', login: true, move: () => cards(/Teleport a casa/) },
     { id: 'dinos', i: '🥚', t: 'Mis dinos incubando', d: 'Huevos y bebés con mutaciones, revivir caídos y seguro', login: true, move: () => cards(/Mis dinos incubando|Dinos ca.dos|Seguro de dinos/) },
     { id: 'stats', i: '📊', t: 'Stats de dinos', d: 'Ranking de tu tribu por vida, daño, peso... y la ficha de cada dino: padres, mutaciones y si conviene criarlo', login: true, move: () => [$('mdStats'), $('mdCont')], open: () => { if (typeof loadMisDinos === 'function') loadMisDinos(); } },
@@ -4729,6 +4731,55 @@ async function rendGamma(v) {
 async function rendEngramas() {
   if (!confirm('¿Aprender todos los engramas hasta tu nivel por 10 AC? (sin los Tek; si ya los sabés todos, te devolvemos las AC)')) return;
   await rendCmd('engramas');
+}
+</script>
+<script>
+// (12/12) Fabricar con la tribu: recetas leidas del juego, materiales de las cajas de la tribu
+let fabData = null, fabMap = null, fabFrom = '*', fabTo = '=', fabMsg = '';
+async function fabLoad(fresh) {
+  if (!getTok()) { $('myFab').innerHTML = '<p class="mut">Primero entrá a tu cuenta.</p>'; return; }
+  $('myFab').innerHTML = '<p class="mut">Mirando las cajas de la tribu...</p>';
+  try { fabData = await post('buscador', { token: getTok(), action: 'recetas', fresh: !!fresh }); } catch { $('myFab').innerHTML = '<p class="mut">No se pudo conectar con el server.</p>'; return; }
+  if (fabData.error) { $('myFab').innerHTML = '<p class="mut">' + esc(fabData.error) + '</p>'; return; }
+  if (!fabMap || !fabData.maps.find(m => m.id === fabMap)) fabMap = (fabData.maps.find(m => m.id === fabData.online) || fabData.maps[0]).id;
+  fabRender();
+}
+const fabN = n => Math.floor(n).toLocaleString('es-AR');
+function fabMax(m, r) { const st = m.stock[fabFrom] || {}; return Math.min(...r.ing.map(i => Math.floor((st[i.c] || 0) / i.n))); }
+function fabRender() {
+  const R = fabData, m = R.maps.find(x => x.id === fabMap); if (!m) return;
+  const lugares = m.holders.filter(h => h[2] !== 'otro' || /Jugador|Inventario/.test(h[1]));
+  const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>';
+  if (fabFrom !== '*' && !m.holders.some(h => h[0] === fabFrom)) fabFrom = '*';
+  let h = (R.maps.length > 1 ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + R.maps.map(x => '<button onclick="fabMap=\'' + x.id + '\';fabFrom=\'*\';fabTo=\'=\';fabRender()" style="font-size:12px;padding:4px 10px;' + (x.id === fabMap ? 'background:#2ecc71;color:#06110a' : '') + '">' + esc(x.name) + '</button>').join('') + '</div>' : '')
+    + '<div style="margin-bottom:8px">Estaciones de <b>' + esc(m.tribu) + '</b> en ' + esc(m.name) + ': ' + Object.entries(R.estacionesN).filter(([k]) => k !== 'herreria').map(([k, n]) => (m.estaciones[k] ? '✅ ' : '❌ ') + n).join(' · ') + '</div>'
+    + '<div style="display:grid;gap:6px;margin-bottom:10px;max-width:520px">'
+    + '<label>Sacar los materiales de: <select onchange="fabFrom=this.value;fabRender()" style="max-width:100%">' + opt('*', 'Todas las cajas y heladeras de la tribu', fabFrom) + lugares.map(x => opt(x[0], x[1] + ' (' + x[3] + ')', fabFrom)).join('') + '</select></label>'
+    + '<label>Poner lo fabricado en: <select onchange="fabTo=this.value" style="max-width:100%">' + opt('=', 'El mismo lugar de donde salen los materiales', fabTo) + opt('yo', 'Mi inventario (tengo que estar conectado)', fabTo) + lugares.filter(x => !/Inventario/.test(x[1])).map(x => opt(x[0], x[1] + ' (' + x[3] + ')', fabTo)).join('') + '</select></label></div>'
+    + (fabMsg ? '<p style="margin:0 0 10px;font-weight:700">' + fabMsg + '</p>' : '')
+    + '<div style="display:grid;gap:8px">';
+  for (const r of m.recetas) {
+    const st = m.stock[fabFrom] || {}, mx = fabMax(m, r);
+    h += '<div style="border:1px solid #2a3442;border-radius:10px;padding:10px;' + (r.ok ? '' : 'opacity:.55') + '">'
+      + '<b style="font-size:15px">' + esc(r.n) + '</b> <span class="mut">· ' + esc(r.estN) + (r.da > 1 ? ' · salen ' + r.da + ' por vez' : '') + '</span><br>'
+      + '<span class="mut">Cada uno lleva: </span>' + r.ing.map(i => i.n + ' ' + esc(i.nom) + ' <span style="color:' + ((st[i.c] || 0) >= i.n ? '#58d68d' : '#e74c3c') + '">(hay ' + fabN(st[i.c] || 0) + ')</span>').join(' + ')
+      + (!r.ok ? '<br><b>Falta construir: ' + esc(r.estN) + '</b>' : mx > 0
+        ? '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">Te alcanza para <b>' + fabN(mx * r.da) + '</b>. Hacer <input id="fabq_' + r.id + '" type="number" min="1" max="' + mx + '" value="' + Math.min(mx, 10) + '" style="width:90px"> <button onclick="fabHacer(\'' + r.id + '\',0)">🔨 Fabricar</button> <button onclick="fabHacer(\'' + r.id + '\',1)" style="background:#2ecc71;color:#06110a">Máximo (' + fabN(mx * r.da) + ')</button></div>'
+        : '<br><span class="mut">No alcanzan los materiales de ese lugar.</span>')
+      + '</div>';
+  }
+  h += '</div><p class="mut" style="margin:10px 0 0">Las recetas son las del juego. Solo se usa lo que vos pedís; queda anotado en el registro del buscador. <a href="javascript:void 0" onclick="fabMsg=\'\';fabLoad(true)">Actualizar</a></p>';
+  $('myFab').innerHTML = h;
+}
+async function fabHacer(id, max) {
+  const m = fabData.maps.find(x => x.id === fabMap), r = m.recetas.find(x => x.id === id);
+  const q = max ? 0 : Math.max(1, Math.floor(+($('fabq_' + id)?.value) || 1));
+  const cuantos = max ? fabMax(m, r) : Math.min(q, fabMax(m, r));
+  if (!confirm('¿Fabricar ' + fabN(cuantos * r.da) + ' ' + r.n + '? Se usan: ' + r.ing.map(i => fabN(i.n * cuantos) + ' ' + i.nom).join(', ') + '.')) return;
+  fabMsg = 'Fabricando...'; fabRender();
+  let res; try { res = await post('buscador', { token: getTok(), action: 'fabricar', map: fabMap, receta: id, from: fabFrom, to: fabTo, qty: q }); } catch { res = { error: 'No se pudo conectar.' }; }
+  fabMsg = res.error ? '❌ ' + esc(res.error) : '✅ ' + esc(res.text);
+  await fabLoad(true);
 }
 </script>
 </body>
