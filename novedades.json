@@ -1,9 +1,11 @@
 [
   {
-    "fecha": "2026-12-11",
+    "fecha": "2026-12-12",
     "titulo": "Tek más barato: Teletransportador y Transmisor con ACT de la tribu",
     "nuevo": [
       "⚡ Botón «Rendimiento» en el Inicio de la página: sacá la niebla, las tormentas y los pastos, activá el modo rendimiento, bajá el encandilamiento, cambiá el gamma, silenciá la charla del pueblo o los carteles, y aprendé los engramas. Se aplica en tu juego al instante y queda guardado. También con los comandos /neblina /tormentas /pasto /rendimiento /brillo /gamma /sinpueblo /sincarteles.",
+      "🏆 Cada 4 horas sale un cartel en el juego con los campeones: quien más domó, quien mató más alfas y la tribu que más misiones hizo. Todos los datos y rankings están en la página.",
+      "📣 Meta diaria: hacen falta 10 personajes conectados por día para que el server siga online. Sale un cartel cada 2 horas con cuántos van, otro de felicitaciones al llegar a 10 y uno rojo si no se llega.",
       "👋 Ahora en el chat del juego se ve cuando alguien entra o sale de un mapa, igual que en Discord.",
       "🌀 Teletransportador Tek: ahora cuesta 5.000 ACT de la tribu (antes 40.000). Lo compra el líder en la Tienda (Pueblo) o con /tekteleporter.",
       "📡 Transmisor Tek: nuevo en la tienda por 13.000 ACT de la tribu. Lo compra el líder en la Tienda (Pueblo) o con /tektransmisor.",
