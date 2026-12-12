@@ -892,7 +892,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#e67e22"><h3 style="font-size:19px;margin-bottom:8px">🔎 Buscador de la tribu</h3><div id="myFind" class="small"><p class="mut" style="margin:0 0 8px">Buscá materiales, monturas, planos y armas en los cajones, forjas, herrerías, fabricadores y dinos de tu tribu. Trasladalos a donde quieras y mirá quién sacó qué.</p><button onclick="findLoad()">Abrir el buscador</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2ecc71"><h3 style="font-size:19px;margin-bottom:8px">🔨 Fabricar con la tribu</h3><div id="myFab" class="small"><p class="mut" style="margin:0 0 8px">Fabricá narcóticos, pólvora, lingotes, carbón, medicina y más con lo que la tribu tiene guardado, sin ir al juego. Necesitás tener construida la estación (mesa de química, forja, fabricador u olla). Elegís de dónde salen los materiales, dónde va lo fabricado y cuánto hacer.</p><button onclick="fabLoad()">Abrir Fabricar</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e74c3c"><h3 style="font-size:19px;margin-bottom:8px">🍖 Dar de comer</h3><div id="myComer" class="small"><p class="mut" style="margin:0 0 8px">Elegí una heladera de la tribu y la comida, y llevala a los comederos o directo al inventario de los bebés que elijas, sin ir al juego.</p><button onclick="comLoad()">Abrir Dar de comer</button></div></div>
-    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><h3 style="font-size:19px;margin-bottom:8px">🍼 Impronta</h3><div id="myImp" class="small"><p class="mut" style="margin:0 0 8px">Mirá qué pide cada bebé de la tribu y dale la impronta desde acá: el abrazo, o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impLoad()">Abrir Impronta</button></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><h3 style="font-size:19px;margin-bottom:8px">🍼 Impronta</h3><div id="myImp" class="small"><p class="mut" style="margin:0 0 8px">Mirá qué pide cada bebé de la tribu y dale la impronta desde acá (cualquiera de la tribu puede): el abrazo, o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impLoad()">Abrir Impronta</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2980b9"><h3 style="font-size:19px;margin-bottom:8px">📍 Ir a un compañero de tribu</h3><div id="myTp" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e84f8c"><img src="img/casamientos.jpg" alt="Casamientos" style="width:100%;border-radius:10px;margin-bottom:8px"><h3 style="font-size:19px;margin-bottom:8px">💍 Casamientos</h3><div id="myCasa" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🦖 Dinos caídos: revivir</h3><div id="myRevivir" class="small"><p class="mut">Cargando...</p></div></div>
@@ -4421,7 +4421,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612121400';
+const WEB_VERSION = '202612121420';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4849,7 +4849,7 @@ function impRender() {
     h += '<div style="margin:8px 0 4px;font-weight:800">' + esc(m.name) + ' · ' + esc(m.tribu) + '</div>';
     if (!m.bebes.length) { h += '<p class="mut" style="margin:0">No hay bebés de la tribu en este mapa.</p>'; continue; }
     h += '<div style="display:grid;gap:6px">' + m.bebes.map(b => {
-      const otro = b.quien && b.quien.toLowerCase() !== String(R.yo).toLowerCase();
+      const otro = false; // (12/12) cualquiera de la tribu puede darle impronta, como en el server
       const pide = b.pide === 'abrazo' ? '🤗 un abrazo' : b.pide === 'comida' ? '🍖 ' + esc(b.comida || 'comida') : b.pide === 'paseo' ? '🚶 salir a pasear' : '-';
       if (b.ahora && b.pide !== 'paseo' && !otro) piden++;
       return '<div style="border:1px solid ' + (b.ahora ? '#ff7eb6' : '#2a3442') + ';border-radius:10px;padding:8px">'
@@ -4862,7 +4862,7 @@ function impRender() {
   }
   $('myImp').innerHTML = (impMsg ? '<p style="margin:0 0 8px;font-weight:700">' + impMsg + '</p>' : '')
     + (piden > 1 ? '<button onclick="impTodos()" style="background:#ff7eb6;color:#2a0016;font-weight:800;margin-bottom:6px">🍼 Dar impronta a los ' + piden + ' que piden</button>' : '')
-    + h + '<p class="mut" style="margin:10px 0 0">La primera impronta queda a nombre de quien la da (como en el juego). <a href="javascript:void 0" onclick="impMsg=\'\';impLoad()">Actualizar</a></p>';
+    + h + '<p class="mut" style="margin:10px 0 0">Cualquiera de la tribu puede darle impronta, como en el juego; el bebé queda a nombre de quien le dio la primera. <a href="javascript:void 0" onclick="impMsg=\'\';impLoad()">Actualizar</a></p>';
 }
 async function impDar(map, dino, sinRecargar) {
   let r; try { r = await post('buscador', { token: getTok(), action: 'impronta', map, dino }); } catch { r = { error: 'No se pudo conectar.' }; }
@@ -4871,7 +4871,7 @@ async function impDar(map, dino, sinRecargar) {
 }
 async function impTodos() {
   const msgs = [];
-  for (const m of impData.maps) for (const b of m.bebes) if (b.ahora && b.pide !== 'paseo' && !(b.quien && b.quien.toLowerCase() !== String(impData.yo).toLowerCase())) {
+  for (const m of impData.maps) for (const b of m.bebes) if (b.ahora && b.pide !== 'paseo') {
     const r = await impDar(m.id, b.key, true); msgs.push(esc(b.n) + ': ' + (r.error ? '❌ ' + esc(r.error) : '✅ ' + esc(r.text)));
   }
   impMsg = msgs.join('<br>'); await impLoad();

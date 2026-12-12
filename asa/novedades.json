@@ -1,5 +1,21 @@
 [
  {
+  "fecha": "2026-12-12",
+  "titulo": "Fabricar, dar de comer e impronta desde la página, mejor calidad para tu PC y la tribu entre mapas",
+  "nuevo": [
+   "🔨 FABRICAR CON LA TRIBU (Mi cuenta > Buscar en la tribu): narcóticos, estimulantes, polvo de chispa, pólvora, pasta de cemento, lingotes de metal, carbón, gasolina, polímero, electrónica, brebaje medicinal y de energía, con lo que la tribu tiene guardado y sin entrar al juego. Elegís de dónde salen los materiales (todas las cajas, un cajón, un dino o un inventario), dónde va lo fabricado y cuánto hacer, o el máximo. Hace falta tener la estación construida en ese mapa (mesa de química, forja, fabricador u olla). Las recetas son las del juego.",
+   "🍖 DAR DE COMER: elegís una heladera de la tribu y la comida, y la llevás a los comederos o directo al inventario de los bebés que marques.",
+   "🍼 IMPRONTA DESDE LA PÁGINA: ves qué pide cada bebé de la tribu y cuándo. Si pide un abrazo se lo das con un botón. Si pide comida o kibble, sale de las cajas, y si no hay, se cocina con lo que tengan (hace falta una olla). Cualquiera de la tribu puede darle impronta, como en el juego. Si pide pasear, tenés que estar conectado y hacerlo vos.",
+   "🖥️ MEJOR CALIDAD TU PC (botón ⚡ Rendimiento): la página reconoce tu placa de video y pone en tu juego la calidad que mejor se ve sin trabarse (Ultra, Alta, Media o Baja). También la podés elegir a mano o con /calidad alta. Abrila desde la PC donde jugás.",
+   "🤝 LA MISMA TRIBU EN LOS DOS MAPAS: el juego crea una tribu nueva en cada mapa. Si sos líder en los dos, al llegar al otro mapa te pregunta si querés seguir con la misma tribu: con /tribu si comparten los ACT, con /tribu no quedan separadas."
+  ],
+  "arreglado": [
+   "🔎 El buscador de la tribu ya no pierde lo de Ragnarok después de pasar por Valguero: ahora ve las tribus de los dos mapas.",
+   "🔎 El buscador también muestra los comederos.",
+   "👋 El cartel de bienvenida de Valguero ya dice Valguero (antes decía Ragnarok)."
+  ]
+ },
+ {
   "fecha": "2026-12-11",
   "titulo": "Actualización 101.9, VALGUERO, el castillo del Patrón, el Gigante del Desierto y la isla de los Sin Nombre",
   "nuevo": [
