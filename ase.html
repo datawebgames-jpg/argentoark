@@ -738,6 +738,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
       <p class="mut small" id="pinMsg"></p></div>
   </div>
   <div id="accBox" style="display:none">
+    <div class="card" id="accDiario" style="margin-bottom:14px"></div>
     <div class="card" id="pinSet" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"><b>🔑 Creá tu código personal</b> (4 a 6 números). Si el navegador de Steam se olvida de tu sesión, entrás con tu nombre y este código, sin pedir otro <code>/vincular</code>.
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="Ej: 4821" style="width:150px"><button class="b2 p" onclick="savePin()">Guardar mi código</button></div>
       <p class="mut small" id="pinSetMsg"></p></div>
@@ -1331,6 +1332,7 @@ function renderHome() {
   try {
     const hc = $('homeChips'); if (hc) hc.innerHTML = $('liveChips').innerHTML;
     const dg = lastData?.diario, db0 = $('diarioBox');
+    if (dg && $('accDiario')) $('accDiario').innerHTML = `<h3 style="margin:0 0 6px">📈 Jugadores</h3><div style="display:flex;gap:24px;flex-wrap:wrap"><div><div style="font:700 32px Oswald;color:#2ecc71">${(lastData?.online || []).length}</div><div class="small mut">conectados ahora</div></div><div><div style="font:700 32px Oswald;color:${dg.hoy >= dg.meta ? '#2ecc71' : '#ff8a7a'}">${dg.hoy}</div><div class="small mut">entraron hoy (meta ${dg.meta})</div></div></div><p class="small mut" style="margin:8px 0 0">Ayer: ${(dg.dias.slice(-2, -1)[0] || {}).n ?? '-'} · Para que el server siga online hacen falta ${dg.meta} por día.</p>`;
     if (db0 && dg) {
       const mx = Math.max(dg.meta, ...dg.dias.map(x => x.n), 1);
       db0.innerHTML = `<h3 style="margin:0 0 6px">📈 Jugadores por día</h3><p class="small" style="margin:0 0 10px">Para que el server siga online hacen falta <b>${dg.meta}</b> personajes distintos por día. Hoy van <b style="color:${dg.hoy >= dg.meta ? '#2ecc71' : '#ff8a7a'}">${dg.hoy}</b> de ${dg.meta}. ¡Invitá amigos!</p>`
