@@ -629,6 +629,7 @@ nav.topbar .logo{margin-right:auto}
   <a href="#party" data-t="party"><span class="ic">🤝</span>Party</a>
   <a href="#casamientos" data-t="casamientos"><span class="ic">💍</span>Casamientos</a>
   <div class="sg">Jugar</div>
+  <a href="#navidad" data-t="navidad" class="dest"><span class="ic">🎄</span>Navidad Argenta</a>
   <a href="#jefes" data-t="jefes" class="dest"><span class="ic">👑</span>Invocar jefes</a>
   <a href="#engramas" data-t="engramas" class="dest"><span class="ic">📘</span>Aprender engramas</a>
   <a href="#barcos" data-t="barcos" class="dest"><span class="ic">⛵</span>Barcos</a>
@@ -1362,6 +1363,11 @@ nav.topbar .logo{margin-right:auto}
   <h2>📘 Aprender engramas</h2>
   <p class="sub">Acá podés aprender <b>cualquier engrama del juego</b>, también los que no te aparecen en la lista de engramas del juego (como la <b>Montura de Burrowbuck</b>, el conejo). Cada engrama cuesta <b>50 AC</b> y cada <b>montura 240 AC</b>. Los <b>Tek</b> que dan los jefes cuestan según la dificultad del jefe que los da: <b>Gamma 1.500 AC</b>, <b>Beta 4.000 AC</b> y <b>Alfa 8.000 AC</b> (los Tek que no da ningún jefe, 8.000 AC). Se respeta el nivel: si el engrama pide nivel 60, tenés que ser nivel 60. Tenés que estar <b>conectado en el juego</b>: lo aprendés al instante y ya lo podés fabricar. Si ya lo sabés, no se te cobra.</p>
   <div id="engBox"><p class="mut">Cargando engramas...</p></div>
+</div></section>
+<section id="navidad" data-tab="navidad"><div class="wrap">
+  <h2>🎄 Navidad Argenta</h2>
+  <p class="sub">Del <b>14 de diciembre al 6 de enero</b>, solo en ArgentoPro: calendario de regalos, el arbolito que da regalos, el Grinch, los renos de Papá Noel, concurso de bases, amigo invisible y rates <b>x15</b> el 24, 25, 31 y 1.</p>
+  <div id="navBox"><p class="mut">Cargando la Navidad...</p></div>
 </div></section>
 <section id="barcos" data-tab="barcos"><div class="wrap">
   <h2>⛵ Barcos</h2>
@@ -4381,7 +4387,7 @@ async function invocarJefe(id, dif) {
   await loadInvocar();
   renderInvocar('<div class="card" style="margin-bottom:12px;border-color:' + (r.ok ? '#5fd068' : '#e74c3c') + '">' + (r.ok ? '👑 ' : '❌ ') + esc(r.text || r.error || '') + '</div>');
 }
-const TAB_OF = { barcos: 'barcos', engramas: 'engramas', inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
+const TAB_OF = { navidad: 'navidad', barcos: 'barcos', engramas: 'engramas', inicio: 'inicio', mitribu: 'cuenta', buscar: 'cuenta', 'cuenta-dinos': 'cuenta', 'cuenta-mas': 'cuenta', casamientos: 'casamientos', misdinos: 'misdinos', maestrias: 'maestrias', jefes: 'jefes', guia: 'guia', reputacion: 'jugadores', soporte: 'info', tickets: 'info', eventos: 'eventos', novedades: 'novedades', mapas: 'mapas', cuenta: 'cuenta', mercado: 'mercado', tienda: 'mercado', jugadores: 'jugadores', tribus: 'jugadores', dinos: 'dinos', info: 'info', pvp: 'info', reglas: 'info', entrar: 'info', pueblo: 'pueblo', juegos: 'juegos', party: 'party', buscadino: 'buscadino', bases: 'bases', martillero: 'bases', donar: 'mercado' };
 function showTab() {
   const h = (location.hash || '#inicio').slice(1);
   const tab = TAB_OF[h] || 'inicio';
@@ -4389,6 +4395,7 @@ function showTab() {
   if (tab === 'jefes') { loadInvocar(); loadOleadas(); }
   if (tab === 'engramas') loadEngramas();
   if (tab === 'barcos') loadBarcos();
+  if (tab === 'navidad' && typeof loadNavidad === 'function') loadNavidad();
   if (tab === 'pueblo' && typeof loadPueblo === 'function') loadPueblo();
   if (tab === 'novedades') loadNovedades();
   if (tab === 'juegos') loadJuegos();
@@ -4421,7 +4428,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612121420';
+const WEB_VERSION = '202612130640';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4785,6 +4792,58 @@ async function fabHacer(id, max) {
   fabMsg = res.error ? '❌ ' + esc(res.error) : '✅ ' + esc(res.text);
   await fabLoad(true);
 }
+</script>
+<script>
+// (13/12) Navidad Argenta: calendario, arbolito, Grinch, renos, brindis, concurso de bases y amigo invisible
+let navD = null, navMsg = '';
+async function loadNavidad() {
+  try { navD = await post('navidad', { token: getTok() }); } catch { $('navBox').innerHTML = '<p class="mut">No se pudo conectar con el server.</p>'; return; }
+  navRender();
+}
+async function navAccion(action, extra) {
+  navMsg = '⏳ ...'; navRender();
+  let r; try { r = await post('navidad', { token: getTok(), action, ...(extra || {}) }); } catch { r = { error: 'No se pudo conectar.' }; }
+  navMsg = r.error ? '❌ ' + esc(r.error) : '✅ ' + esc(r.text || 'Listo');
+  await loadNavidad();
+}
+function navRender() {
+  const N = navD; if (!N) return;
+  const log = !!getTok(), card = (b, t, h) => '<div class="card" style="margin-bottom:14px;border-color:' + b + '"><h3 style="font-size:19px;margin-bottom:8px">' + t + '</h3>' + h + '</div>';
+  let h = (navMsg ? '<p style="font-weight:700;margin:0 0 12px">' + navMsg + '</p>' : '') + (!N.activa ? '<p class="small" style="color:#f5b041">⏳ La Navidad Argenta arranca el 14 de diciembre. Ya podés ver todo lo que viene.</p>' : '');
+  // calendario
+  const C = N.cal;
+  h += card('#e74c3c', '🎁 Calendario de adviento (14 al 25/12)', '<p class="small mut" style="margin:0 0 10px">Cada día que estés <b>conectado en el juego</b> abrís la ventanita de hoy y el regalo te llega al inventario. En el chat: <code>/navidad</code>. Si abrís los 12 días, el 25 te llevás <b>' + (C ? C.constancia : 2000) + ' AC</b> de premio de constancia.</p>'
+    + (C ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' + C.dias.map(d => '<div style="border:2px solid ' + (d.abierto ? '#2ecc71' : d.hoy ? '#f1c40f' : '#2a3442') + ';border-radius:10px;padding:8px;text-align:center;' + (d.futuro && !d.hoy ? 'opacity:.6' : '') + '"><div style="font-size:22px;font-weight:800">' + (d.abierto ? '✅' : d.hoy ? '🎁' : '🔒') + ' ' + d.dia + '/12</div><div class="small" style="margin:4px 0">' + esc(d.regalo) + '</div>' + (d.hoy && !d.abierto && N.activa ? '<button onclick="navAccion(\'abrir\')" style="background:#f1c40f;color:#1a1206;font-weight:700">Abrir</button>' : '') + '</div>').join('') + '</div><p class="small mut" style="margin:8px 0 0">Abriste ' + C.abiertos + ' de 12.</p>' : '<p class="mut">Entrá a tu cuenta para abrir tus regalos.</p>'));
+  // arbolito
+  h += card('#27ae60', '🎄 El arbolito da regalos', '<p class="small" style="margin:0">Poné un <b>arbolito de Navidad</b> en tu base (lo da Doña Rosa en El Pueblo, o la tienda). <b>Una vez por día</b>, cuando pases a menos de 30 m de un arbolito, te aparece un regalo en el inventario: AC, kibble, brebajes, criopods o tinturas.</p>');
+  // grinch
+  const G = N.grinch;
+  h += card('#2ecc71', '😈 El Grinch Argento', '<p class="small" style="margin:0 0 6px">Todas las noches a las <b>' + G.hora + ' hs</b> (menos el 24 y el 31) el Grinch se roba los regalos del pueblo: un <b>Gigantopithecus nivel 150</b> en el mapa con más gente. Sale un cartel grande con dónde está. <b>Los que lo cazan cobran ' + G.ac + ' AC y una caja de regalo cada uno.</b> Si en 90 minutos nadie lo caza, se escapa.</p>'
+    + (G.ahora ? '<p style="color:#2ecc71;font-weight:800;margin:6px 0">¡AHORA ESTÁ SUELTO! ' + esc(G.ahora.mapa) + ' · Lat ' + G.ahora.lat + ' Lon ' + G.ahora.lon + '</p>' : '')
+    + (G.hist.length ? '<p class="small mut" style="margin:6px 0 0">Últimas noches: ' + G.hist.map(x => esc(x.dia.slice(8) + '/' + x.dia.slice(5, 7)) + ' ' + esc(x.fin) + (x.quienes && x.quienes.length ? ' (' + esc(x.quienes.join(', ')) + ')' : '')).join(' · ') + '</p>' : ''));
+  // renos
+  const R = N.renos;
+  h += card('#c0392b', '🦌 Renos de Papá Noel', '<p class="small" style="margin:0 0 6px">Todos los días a las <b>' + R.hora + ' hs</b> se escapan los renos de Papá Noel (Megalocerus nivel 120) en los mapas donde haya gente. <b>El que tamea uno gana ' + R.ac + ' AC.</b> A las ' + R.hasta + ' hs vuelven al Polo Norte.</p>'
+    + (R.hoy.length ? '<ul class="small" style="margin:4px 0 0">' + R.hoy.map(r => '<li>' + esc(r.mapa) + ' · Lat ' + r.lat + ' Lon ' + r.lon + ': ' + (r.est === 'tameado' ? '✅ lo atrapó ' + esc(r.quien || '?') : r.est === 'suelto' ? '🦌 suelto' : r.est === 'volvio' ? 'volvió al Polo Norte' : 'ya no está') + '</li>').join('') + '</ul>' : ''));
+  // brindis
+  h += card('#f1c40f', '🥂 Nochebuena y Año Nuevo', '<p class="small" style="margin:0">El <b>24, 25, 31 y 1</b>: experiencia, tameo y farmeo <b>x15</b>. A las <b>00:00</b> del 25 y del 1: brindis con cartel gigante, <b>fuegos artificiales</b> y a todos los conectados <b>' + N.brindisAc + ' AC, una caja de regalo y un muñeco de nieve</b>.</p>');
+  // concurso
+  const K = N.concurso;
+  h += card('#9b59b6', '🏠 Concurso de bases navideñas', '<p class="small" style="margin:0 0 8px">Decorá tu base y, <b>parado adentro</b>, escribí <code>/concurso</code> en el chat del juego (hasta el 26/12). Acá se vota hasta el 27/12: un voto por jugador y no podés votar la tuya. Premios: <b>' + K.premios.map((p, i) => (i + 1) + '° ' + p + ' AC').join(', ') + '</b>. Andá a ver las bases con sus coordenadas.</p>'
+    + (K.premiado ? '<p style="font-weight:800">🏆 ' + K.premiado.map((x, i) => (i + 1) + '. ' + esc(x.tribu) + ' (' + x.votos + ' votos)').join(' · ') + '</p>' : '')
+    + (K.bases.length ? '<div style="display:grid;gap:6px">' + K.bases.map(b => '<div style="border:1px solid #2a3442;border-radius:8px;padding:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span><b>' + esc(b.tribu) + '</b> <span class="mut small">· ' + esc(b.mapa) + ' Lat ' + b.lat + ' Lon ' + b.lon + ' · ' + b.votos + ' votos</span></span>' + (log && !K.premiado ? (K.miVoto === b.i ? '<b style="color:#2ecc71">✅ Tu voto</b>' : '<button onclick="navAccion(\'votar\',{i:' + b.i + '})">Votar</button>') : '') + '</div>').join('') + '</div>' : '<p class="mut small">Todavía no se anotó ninguna base.</p>'));
+  // amigo invisible
+  const A = N.amigo;
+  let ah = '<p class="small" style="margin:0 0 8px">Anotate hasta el <b>20/12</b>. El <b>21/12</b> sale el sorteo y te decimos a quién le regalás (secreto). Le mandás AC desde acá y el <b>24/12 a las 22</b> le llegan con <b>+' + (A ? A.extra * 100 : 50) + '% del pueblo</b>. Al que nadie le regala, el pueblo le da 200 AC: nadie se queda sin regalo.</p>';
+  if (!A) ah += '<p class="mut">Entrá a tu cuenta para anotarte.</p>';
+  else if (!A.anotado) ah += A.sorteado ? '<p class="mut">El sorteo ya salió.</p>' : '<button onclick="navAccion(\'amigo\')" style="background:#c0392b;color:#fff;font-weight:700">🎅 Anotarme</button> <span class="small mut">Ya hay ' + A.anotados + ' anotados.</span>';
+  else if (!A.sorteado) ah += '<p style="color:#2ecc71;font-weight:700">✅ Estás anotado (' + A.anotados + ' en total). El 21/12 sale el sorteo.</p>';
+  else if (A.entregado) ah += '<p>🎁 Los regalos ya se entregaron. ¡Feliz Navidad!</p>';
+  else ah += '<p>🤫 Te toca regalarle a <b style="font-size:17px">' + esc(A.para || '?') + '</b>.</p><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">Le regalo <input id="navAmigoAc" type="number" min="' + A.min + '" max="' + A.max + '" value="' + (A.regalo || A.min) + '" style="width:100px"> AC <button onclick="navAccion(\'regalar\',{ac:$(\'navAmigoAc\').value})">' + (A.regalo ? 'Cambiar' : 'Regalar') + '</button></div>' + (A.regalo ? '<p class="small" style="color:#2ecc71">Ya le regalás ' + A.regalo + ' AC (le llegan ' + Math.floor(A.regalo * (1 + A.extra)) + ').</p>' : '');
+  h += card('#e67e22', '🎅 Amigo invisible', ah);
+  $('navBox').innerHTML = h;
+}
+if (location.hash === '#navidad') loadNavidad();
 </script>
 <script>
 // (12/12) Dar de comer: de una heladera a los comederos o a los bebes
