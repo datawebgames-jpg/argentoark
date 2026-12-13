@@ -4048,11 +4048,9 @@ async function shopBuy(cmd) {
 // ---------- centro de tiendas ----------
 const ITEM_ICON = { T1: 'Tranq_Arrow', T2: 'Tranquilizer_Dart', T3: 'Narcotic', T4: 'Stimulant', T5: 'Bola', T6: 'Metal_Ingot', T7: 'Polymer', T8: 'Cementing_Paste',
   T9: 'Black_Pearl', T10: 'Silica_Pearls', T11: 'Cryopod', T13: 'Raw_Prime_Meat', T14: 'Wyvern_Milk', T15: 'Rex', T16: 'Rex', T17: 'GPS', T18: 'Transponder_Tracker', T19: 'Transponder_Node', T20: 'Rockarrot', T26: 'pocion-roja.svg', T27: 'cama.svg' };
-const DINO_ICON = { rex: 'Rex', raptor: 'Raptor', trike: 'Trike', stego: 'Stegosaurus', anquilo: 'Ankylosaurus', argentavis: 'Argentavis', ptera: 'Pteranodon',
-  quetzal: 'Quetzal', spino: 'Spino', mamut: 'Mammoth', doedi: 'Doedicurus', sable: 'Sabertooth', lobo: 'Direwolf', thyla: 'Thylacoleo', megalodon: 'Megalodon',
-  mosa: 'Mosasaurus', para: 'Parasaur', carno: 'Carnotaurus', alo: 'Allosaurus', theri: 'Therizinosaur', bary: 'Baryonyx', tapejara: 'Tapejara', castor: 'Castoroides_Saddle',
-  oso: 'Dire_Bear', megatherium: 'Megatherium', bronto: 'Brontosaurus', paracer: 'Paraceratherium', yuty: 'Yutyrannus', daeodon: 'Daeodon', equus: 'Equus',
-  pela: 'Pelagornis', rino: 'Woolly_Rhinoceros', tortuga: 'Carbonemys' };
+// (13/12) cada dino de la tienda con su icono; los que no tienen imagen llevan un dibujo segun el bicho
+const DINO_ICON = {"rex":"Rex","raptor":"Raptor","trike":"Trike","stego":"Stegosaurus","anquilo":"Ankylosaurus","argentavis":"Argentavis","ptera":"Pteranodon","quetzal":"Quetzal","spino":"Spino","mamut":"Mammoth","doedi":"Doedicurus","sable":"Sabertooth","lobo":"Direwolf","thyla":"Thylacoleo","megalodon":"Megalodon","mosa":"Mosasaurus","para":"Parasaur","carno":"Carnotaurus","alo":"Allosaurus","theri":"Therizinosaur","bary":"Baryonyx","tapejara":"Tapejara","castor":"Giant_Beaver","oso":"Dire_Bear","megatherium":"Megatherium","bronto":"Brontosaurus","paracer":"Paraceratherium","yuty":"Yutyrannus","daeodon":"Daeodon","equus":"Equus","pela":"Pelagornis","rino":"Woolly_Rhinoceros","tortuga":"Carbonemys","xiph":"Xiphactinus","dodo":"Dodo","dilo":"Dilophosaur","compy":"Compy","dimetro":"Dimetrodon","diplocaulus":"Diplocaulus","diplo":"Diplodocus","galli":"Gallimimus","iguanodon":"Iguanodon","kairuku":"Kairuku","kapro":"Kaprosuchus","kentro":"Kentrosaurus","lystro":"Lystrosaurus","ciervo":"Megaloceros","megalania":"Megalania","megalosaurio":"Megalosaurus","microraptor":"Microraptor","moschops":"Moschops","onyc":"Onyc","pachy":"Pachy","pego":"Pegomastax","phiomia":"Phiomia","canguro":"Procoptodon","escorpion":"Scorpion","purlovia":"Purlovia","sarco":"Sarco","terror":"Terror_Bird","chali":"Chalicotherium","escarabajo":"Dung_Beetle","arthro":"Arthropluera","araneo":"Spider","sapo":"Beelzebufo","dunkle":"Dunkleosteus","anguila":"Electrophorus","ichthyornis":"Ichthyornis","ictio":"Ichthyosaurus","manta":"Manta","hesperornis":"Hesperornis","plesio":"Plesiosaur","basilo":"Basilosaurus","tuso":"Tusoteuthis","giga":"Giganotosaurus","gigantopithecus":"Gigantopithecus","mesopithecus":"Mesopithecus","hyaenodon":"Hyaenodon","archa":"Archaeopteryx","nutria":"Otter","oveja":"Ovis","deinonychus":"Deinonychus","grifo":"Griffin","morellatops":"Morellatops","mantis":"Mantis","lymantria":"Lymantria","golem":"Rock_Elemental","thorny":"Thorny_Dragon","buitre":"Vulture","wyvernfuego":"Wyvern","wyvernrayo":"Wyvern","wyvernveneno":"Wyvern","rockdrake":"Rock_Drake","andrewsarchus":"Andrewsarchus","desmodus":"Desmodus","amarga":"Amargasaurus","dinopithecus":"Dinopithecus","sinomacrops":"Sinomacrops","buho":"Snow_Owl","tekrex":"Rex"};
+const DINO_EMO = {"acro":"🦖","cerato":"🦖","cryo":"🦖","concavenator":"🦖","deinosuchus":"🐊","deinotherium":"🐘","archelon":"🐢","gigantoraptor":"🦖","fasola":"🐊","megaraptor":"🦖","bisonte":"🦬","boaratos":"🐍","camaleon":"🦎","cerbero":"🐕","leon":"🦁","jackalope":"🐭","maeguana":"🦎","yiling":"🦅","gato":"🐱","helicoprion":"🐟","shasta":"🐟","tortugar":"🐢","dread":"🦖","dimorph":"🦅","oviraptor":"🦖","pachyrhino":"🦖","troodon":"🦖","caracol":"🐌","carcha":"🦖","rhynio":"🦅","trope":"🦅","jerboa":"🐭","basilisco":"🐉","ravager":"🐺","karkinos":"🦀","featherlight":"🐦","shinehorn":"🐐","glowtail":"🦎","bulbdog":"🐺","rollrat":"🐭","gasbags":"🎈","managarmr":"🐉","velonasaur":"🦖","ferox":"🦖","megachelon":"🐢","magmasaur":"🦖","bloodstalker":"🕷️","astrodelphis":"🦅","loro":"🦜","axolotl":"🦎","pulpo":"🐙","zorroangel":"🐺","zorrodiablo":"🐺","dragonnieve":"🐉","monstruonieve":"👹","pegaso":"🦄","dragonhombro":"🐉","osoespiritu":"🐻","gacha":"🦖","maewing":"🦖","doggo":"🐺"};
 const SADDLE_ICON = { raptor: 'Raptor', rex: 'Rex', trike: 'Trike', stego: 'Stego', anquilo: 'Ankylo', argentavis: 'Argentavis', ptera: 'Pteranodon', quetzal: 'Quetz',
   spino: 'Spino', mamut: 'Mammoth', doedi: 'Doedicurus', sable: 'Sabertooth', thyla: 'Thylacoleo', megalodon: 'Megalodon', mosa: 'Mosasaur', para: 'Parasaur',
   carno: 'Carno', alo: 'Allosaurus', theri: 'Therizinosaurus', bary: 'Baryonyx', tapejara: 'Tapejara', castor: 'Castoroides', oso: 'Dire_Bear', megatherium: 'Megatherium',
@@ -4072,6 +4070,7 @@ function tshow(p) {
   if (p === 'mapa') loadTribeMap();
   if (p === 'slots') renderSlots();
 }
+const cardEmo = (emo, name, price, buyHtml, tag) => `<div class="tshop-item">${tag ? '<span class="q">' + tag + '</span>' : ''}<div class="hub-emoji" style="font-size:44px;line-height:70px">${emo}</div><div class="nm">${esc(name)}</div><div class="pr">${price}</div>${buyHtml}</div>`;
 const card = (img, name, price, buyHtml, tag) => `<div class="tshop-item">${tag ? '<span class="q">' + tag + '</span>' : ''}<img src="${wikiIcon(img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="nm">${esc(name)}</div><div class="pr">${price}</div>${buyHtml}</div>`;
 function renderTribeRank() {
   const r = lastData?.tribeLadder?.ranking || [];
@@ -4276,7 +4275,7 @@ function renderShop() {
   if (x) {
     $('saddlePrice').textContent = x.saddlePrice; $('dinoPrice').textContent = x.dinoPrice;
     $('saddleList').innerHTML = x.saddles.map(m => card((SADDLE_ICON[m.code] || 'Rex') + '_Saddle', 'Montura de ' + m.name, (m.price || x.saddlePrice) + ' AC', `<button onclick="shopBuy('comprar montura ${esc(m.code)}')">Comprar</button>`)).join('');
-    $('dinoList').innerHTML = x.dinos.map(d => card(DINO_ICON[d.code] || 'Rex', d.name + ' nv 1', x.dinoPrice + ' AC',
+    $('dinoList').innerHTML = x.dinos.map(d => (DINO_ICON[d.code] ? card : cardEmo)(DINO_ICON[d.code] || DINO_EMO[d.code] || '🦖', d.name + ' nv 1', x.dinoPrice + ' AC',
       `<button onclick="shopBuy('comprar dino ${esc(d.code)}')">Comprar</button><div class="sx"><button onclick="shopBuy('comprar dino ${esc(d.code)} hembra')">♀ Hembra</button><button onclick="shopBuy('comprar dino ${esc(d.code)} macho')">♂ Macho</button></div>`, x.cryo ? 'CRIOPOD' : '')).join('');
   }
   renderEngramas();
@@ -4432,7 +4431,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612131700';
+const WEB_VERSION = '202612131900';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
