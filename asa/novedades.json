@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-13",
+  "titulo": "🐉 NUEVO MAPA: DRAGONTOPIA ya está abierto en ArgentoPro",
+  "nuevo": [
+   "🗺️ Sumamos un TERCER MAPA: Dragontopia, el mundo de los dragones. Sin mods, no hay que bajar nada: buscalo en la lista como \"ArgentoPro ASA - Dragontopia\".",
+   "🌉 Está en el mismo cluster que Ragnarok y Valguero: podés viajar entre los tres mapas con tu personaje, tus dinos y tus cosas.",
+   "💰 Tus AC, la tienda, los kits y la Navidad Argenta son los mismos en los tres mapas.",
+   "🔄 Además hoy actualizamos el server a la última versión de ARK."
+  ]
+ },
+ {
+  "fecha": "2026-12-13",
   "titulo": "🎄 Navidad Argenta: del 14/12 al 6/1, solo en ArgentoPro",
   "nuevo": [
    "🎁 CALENDARIO DE ADVIENTO (14 al 25/12): cada día que estés conectado abrís el regalo de hoy desde la página (Navidad Argenta) o con /navidad. Si abrís los 12, el 25 te llevás 2000 AC de premio.",
