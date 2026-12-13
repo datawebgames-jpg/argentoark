@@ -537,6 +537,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
   <div style="margin:10px 0"><a class="btn" href="javascript:void 0" onclick="abrirRend()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-size:20px;padding:14px 26px;font-weight:800">⚡ Rendimiento</a></div>
+  <div id="diarioBox" class="card" style="margin:10px 0"></div>
   <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center">
     <b>🚨 Necesitamos 10 personajes nuevos por día para que el server siga vivo.</b>
     <div class="small mut" style="margin:4px 0 10px">Si no se logra en 1 semana, el server cae. ¡Traé a tus amigos!</div>
@@ -1329,6 +1330,12 @@ function renderRank() {
 function renderHome() {
   try {
     const hc = $('homeChips'); if (hc) hc.innerHTML = $('liveChips').innerHTML;
+    const dg = lastData?.diario, db0 = $('diarioBox');
+    if (db0 && dg) {
+      const mx = Math.max(dg.meta, ...dg.dias.map(x => x.n), 1);
+      db0.innerHTML = `<h3 style="margin:0 0 6px">📈 Jugadores por día</h3><p class="small" style="margin:0 0 10px">Para que el server siga online hacen falta <b>${dg.meta}</b> personajes distintos por día. Hoy van <b style="color:${dg.hoy >= dg.meta ? '#2ecc71' : '#ff8a7a'}">${dg.hoy}</b> de ${dg.meta}. ¡Invitá amigos!</p>`
+        + dg.dias.slice().reverse().map(x => `<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span class="small mut" style="width:62px">${x.dia.slice(8)}/${x.dia.slice(5, 7)}</span><div class="bar" style="flex:1"><i style="width:${x.n / mx * 100}%;background:${x.n >= dg.meta ? '#2ecc71' : '#e45b4b'}"></i></div><b class="small" style="width:28px;text-align:right">${x.n}</b></div>`).join('');
+    }
     const R = lastData?.rankings || {}, H = lastData?.hazanas || {};
     const CH = [
       ['Mejor jugador', '👑', R.level, v => 'Nivel ' + v],
