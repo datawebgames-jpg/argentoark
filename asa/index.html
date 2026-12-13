@@ -674,6 +674,10 @@ nav.topbar .logo{margin-right:auto}
 <main>
 <section id="ini-sec" data-tab="inicio"><div class="wrap">
   <div class="ini-hola"><h2 id="iniHola">👋 Bienvenido a ArgentoPro</h2><a class="btn" href="#cuenta" id="iniCuentaBtn">👤 Entrar a mi cuenta</a></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px">
+    <a href="https://www.tiktok.com/@argentopro/live" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1a0b12,#3a0f1f);border:2px solid #ff2d55;color:#fff;text-decoration:none"><span style="font-size:30px">🔴</span><div><b style="font-size:17px">Mirá el DIRECTO en TikTok</b><br><span class="small" style="color:#ffb3c1">@argentopro · el server en vivo, te saludamos cuando entrás. ¡Seguinos!</span></div></a>
+    <a href="#navidad" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0b1a10,#123a1c);border:2px solid #2ecc71;color:#fff;text-decoration:none"><span style="font-size:30px">🎄</span><div><b style="font-size:17px">Navidad Argenta · 14/12 al 6/1</b><br><span class="small" style="color:#b8f5c8">Regalos todos los días, el Grinch, renos, x15 en las fiestas y más</span></div></a>
+  </div>
   <div id="iniRey"></div>
   <div id="iniCuida"></div>
   <div class="tiles-t">Lo mejor del server</div>
@@ -4428,7 +4432,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612130640';
+const WEB_VERSION = '202612131700';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
