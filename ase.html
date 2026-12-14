@@ -623,8 +623,8 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <div class="card guia-c"><h3>🛒 Tienda oficial</h3><ul><li>Flechas y dardos, narcóticos, metal, polímero, criopods, leche de wyvern, GPS, transpondedores y un <b>kit de 5 planos de armas</b>.</li><li><b>Monturas:</b> 250 AC (Giga, Carcha y Quetzal plataforma 1500 AC).</li><li><b>Dinos nivel 1 en criopod:</b> 1000 AC, elegís el sexo.</li><li>Comprás desde la <a href="#tienda">Tienda</a> de la página o en el juego: <code>/tienda</code>, <code>/comprar T1</code>, <code>/comprar montura rex</code>, <code>/comprar dino rex hembra</code>.</li><li>Los dinos llegan en criopod: en el juego escribí <code>/recibir</code>.</li></ul></div>
 
     <div class="card guia-c"><h3>📦 Mercado entre jugadores</h3><ul><li>En la Tienda → <b>Vender</b>: elegís qué vender de tu inventario del juego y le ponés precio en AC (tenés que estar <b>conectado</b>).</li><li><b>El item sale de tu inventario</b> y queda publicado: armas, monturas, recursos y <b>criopods con el dino adentro</b>.</li><li>Cuando alguien lo compra, <b>te llegan las AC al instante</b>, el item <b>aparece solo en el inventario del comprador</b> (en cualquier mapa) y la venta desaparece de la página.</li><li>¿Te arrepentiste? Botón <b>↩️ Cancelar y devolver a mi inventario</b> (o <code>/cancelar 12</code>): el item vuelve solo.</li><li>También podés publicar pedidos: <code>/buscar</code>. <b>Canje:</b> garras y dientes de alfa por premios (<code>/canjear</code>).</li></ul></div>
-    <div class="card guia-c" style="border-color:#e74c3c"><h3>⚔️ Guerras de tribus</h3><ul><li>Pausadas: el server es PvE y no hay PvP.</li></ul></div>
-    <div class="card guia-c" style="border-color:#c0392b"><h3>🎯 El más buscado</h3><ul><li>El más asesino de la semana (mínimo 3) queda marcado.</li><li>En PvP, cada 5 minutos se anuncia dónde anda.</li><li>La recompensa crece sola y <b>el que lo mata la cobra</b>.</li></ul></div>
+    
+    
     <div class="card guia-c" style="border-color:#27ae60"><h3>🗺️ Expediciones (sábados 18:00)</h3><ul><li>Aparecen 5 alfas nivel 150 en una zona anunciada.</li><li>La tribu que más alfas mate en 2 horas gana <b>1.500 ACT</b>.</li><li>En el juego: <code>/expedicion</code>.</li></ul></div>
     <div class="card guia-c" style="border-color:#1abc9c"><h3>🛡️ Seguro y 🐣 adopción</h3><ul><li><b>Seguro:</b> 300 AC por 30 días; si el dino muere, te pagamos 1.000 AC.</li><li><b>Adopción:</b> los veteranos donan dinos (y ganan 100 AC); los nuevos adoptan 1 por semana por 100 AC.</li><li><code>/matarbebe</code> para sacrificar bebés de tu tribu.</li></ul></div>
     <div class="card guia-c" style="border-color:#16a085"><h3>🧭 Comandos útiles</h3><ul><li><code>/gps</code>: tus coordenadas. <code>/gps on</code> te las va diciendo cada 20 segundos (5 minutos); <code>/gps off</code> lo apaga.</li><li><code>/dino</code>: mirando de frente a un dino tuyo o salvaje (a menos de 30 m), te muestra nivel, sexo, vida, energía, oxígeno, comida, peso, daño, velocidad y los puntos de cada estadística.</li><li><code>/buscar Nombre</code>: marca en tu pantalla, con la distancia, a un compañero de tribu o a un dino tuyo con ese nombre (10 minutos). <code>/buscar off</code> lo saca.</li><li><code>/cuerpo</code>: te pasa a tu inventario las cosas de tu último cuerpo o bolsa de muerte por <b>100 AC</b>. Si te mató otro jugador, esperás 15 minutos (así el que ganó puede lootear).</li><li>🏗️ <b>Estructuras:</b> las podés levantar en cualquier momento, no hace falta romperlas.</li><li>🧊 Los dinos que salen del criopod <b>no se duermen</b>.</li></ul></div>
@@ -676,7 +676,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
     <div class="card"><h3 style="font-size:20px;margin-bottom:6px">🎯 Desafío del día</h3><div id="evChallenge" class="small"></div></div>
     <div class="card"><h3 style="font-size:20px;margin-bottom:6px">🏹 Cazador del día</h3><p class="mut small" style="margin:0 0 6px">El que más tamea hoy gana <b>100 AC</b> a la medianoche.</p><ol class="rank" id="evHunter"></ol></div>
-    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">💀 Se busca</h3><p class="mut small" style="margin:0 0 6px">Poné AC por la cabeza de alguien con <code>/recompensa jugador 100</code>. Quien lo mate en el PvP cobra todo.</p><ol class="rank" id="evBounties"></ol></div>
+    <div class="card" style="display:none"><h3 style="font-size:20px;margin-bottom:6px">💀 Se busca</h3><p class="mut small" style="margin:0 0 6px">Poné AC por la cabeza de alguien con <code>/recompensa jugador 100</code>. Quien lo mate en el PvP cobra todo.</p><ol class="rank" id="evBounties"></ol></div>
   </div>
   <h3 style="font-size:24px;margin:26px 0 10px">🎯 Misiones de tribu · Mejor tribu del server</h3>
   <p class="sub">Cada lunes salen 5 misiones nuevas. La tribu que más puntos de misión junta en el mes es la <b>MEJOR TRIBU DEL SERVER</b> y gana ACT (<span id="msPrizes"></span>).</p>
@@ -699,7 +699,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   </div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:19px;margin-bottom:8px">📖 Todos los logros</h3><div id="lgAll" class="lg-all"></div></div>
   <h3 style="font-size:24px;margin:26px 0 10px">👑 Reyes de la semana</h3>
-  <p class="sub">Cada lunes: rey del tameo, rey del PvP, rey del nivel y la mejor tribu. Premio: <b>1 plano de más nivel</b> (~180 a 220% de daño) para cada uno — y para cada miembro de la mejor tribu. Se reclama con <code>/premio</code> en el juego, en Mi cuenta o en Discord (tenés que estar conectado al juego para recibirlo).</p>
+  <p class="sub">Cada lunes: rey del tameo, rey del nivel y la mejor tribu. Premio: <b>1 plano de más nivel</b> (~180 a 220% de daño) para cada uno — y para cada miembro de la mejor tribu. Se reclama con <code>/premio</code> en el juego, en Mi cuenta o en Discord (tenés que estar conectado al juego para recibirlo).</p>
   <div class="grid" id="evKings"></div>
   <h3 style="font-size:24px;margin:26px 0 10px">📅 Calendario de eventos</h3>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
@@ -771,7 +771,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <div class="card" style="margin-bottom:14px;border-color:#e84f8c"><img src="img/casamiento.svg" alt="Casamientos" style="width:100%;border-radius:10px;margin-bottom:8px"><h3 style="font-size:19px;margin-bottom:8px">💍 Casamientos</h3><div id="myCasa" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🦖 Dinos caídos: revivir</h3><div id="myRevivir" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#16a085"><h3 style="font-size:19px;margin-bottom:8px">🛡️ Seguro de dinos</h3><div id="mySeguro" class="small"><p class="mut">Cargando...</p></div></div>
-    <div class="card" style="margin-bottom:14px;border-color:#e74c3c;background:radial-gradient(circle at 0% 0%,rgba(231,76,60,.15),rgba(0,0,0,0) 60%)"><h3 style="font-size:19px;margin-bottom:8px">⚔️ Guerras de tribus</h3><div id="myWars" class="small"></div></div>
+    <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">⚔️ Guerras de tribus</h3><div id="myWars" class="small"></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#3498db"><h3 style="font-size:19px;margin-bottom:8px">🛡️ Protección por ACT</h3><div id="myGuard" class="small"></div></div>
     <div class="card" style="margin-bottom:14px"><h3 style="font-size:20px;margin-bottom:10px">🏅 Mis logros</h3><div id="myLogros" class="lg-grid"><p class="mut small">Cargando...</p></div></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:14px">
@@ -806,12 +806,12 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
         <div id="refBox" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b class="small">¿Te invitó alguien?</b>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input class="inp" id="refInput" placeholder="Código, ej: ARG-TRUP3R" style="flex:1;min-width:140px;text-transform:uppercase"><button class="b2" onclick="act('referido ' + $('refInput').value.trim())">Cargar</button></div></div></div>
       <div class="card"><h3 style="font-size:19px;margin-bottom:8px">🎫 Abrir un ticket</h3>
-        <select class="inp" id="tType" style="width:100%;margin-bottom:6px"><option value="reporte">🚨 Reporte de jugador</option><option value="asedio">🏰 Asedio fuera de horario</option><option value="soporte">🛟 Soporte / ayuda</option><option value="bug">🐛 Bug o problema del server</option><option value="apelacion">⚖️ Apelación de ban</option><option value="sugerencia">💡 Sugerencia</option></select>
+        <select class="inp" id="tType" style="width:100%;margin-bottom:6px"><option value="reporte">🚨 Reporte de jugador</option><option value="soporte">🛟 Soporte / ayuda</option><option value="bug">🐛 Bug o problema del server</option><option value="apelacion">⚖️ Apelación de ban</option><option value="sugerencia">💡 Sugerencia</option></select>
         <textarea class="inp" id="tText" rows="3" placeholder="Qué pasó, quién, dónde y cuándo" style="width:100%;margin-bottom:6px;resize:vertical"></textarea>
         <input class="inp" id="tProof" placeholder="Link a captura o video (opcional)" style="width:100%;margin-bottom:6px">
         <button class="b2 p" onclick="openTicket()">Enviar ticket</button>
         <div id="myTickets" style="margin-top:10px"></div></div>
-      <div class="card"><h3 style="font-size:19px;margin-bottom:8px">💀 Poner precio a una cabeza</h3>
+      <div class="card" style="display:none"><h3 style="font-size:19px;margin-bottom:8px">💀 Poner precio a una cabeza</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="bTo" placeholder="Jugador" style="flex:1;min-width:120px"><input class="inp" id="bAmt" type="number" min="20" placeholder="AC" style="width:90px"><button class="b2 p" onclick="bounty()">Publicar</button></div>
         <p class="mut small" style="margin:6px 0 0">Quien lo mate en el PvP cobra. Si nadie lo mata en 7 días, te devolvemos las AC.</p></div>
       <div class="card"><h3 style="font-size:19px;margin-bottom:8px">🤝 Pagar a un jugador</h3>
@@ -846,7 +846,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Online ahora</h3><ul class="online rank" id="onlineList"><li class="mut">Cargando...</li></ul></div>
     <div class="card">
       <div class="tabs" id="rankTabs">
-        <button data-r="level" class="on">Nivel</button><button data-r="kills">Asesinatos</button><button data-r="deaths">Muertes</button><button data-r="tames">Tameos</button><button data-r="jefes">👑 Jefes</button><button data-r="alfas">⚔️ Alfas</button><button data-r="imp">🦖 Tameos top</button><button data-r="coins">Más ricos</button><button data-r="likes">Más queridos</button>
+        <button data-r="level" class="on">Nivel</button><button data-r="tames">Tameos</button><button data-r="jefes">👑 Jefes</button><button data-r="alfas">⚔️ Alfas</button><button data-r="imp">🦖 Tameos top</button><button data-r="coins">Más ricos</button><button data-r="likes">Más queridos</button>
       </div>
       <ol class="rank" id="rankList"></ol>
       <p class="mut small" style="margin:10px 0 0">Tameos: se cuentan del registro de cada tribu, así que armá tu tribu (aunque sea solo) para entrar al ranking. Asesinatos: jugadores y dinos de otras tribus (ARK no registra los dinos salvajes).</p>
@@ -972,7 +972,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   </div>
   </div>
   <div class="tpanel" data-p="ranking">
-    <h3 class="tsec">🏆 Ranking de tribus</h3><p class="sub" style="margin:-4px 0 12px">Las tribus que más ACT juntaron. Todos los miembros suman jugando, tameando y en PvP legal.</p>
+    <h3 class="tsec">🏆 Ranking de tribus</h3><p class="sub" style="margin:-4px 0 12px">Las tribus que más ACT juntaron. Todos los miembros suman jugando y tameando.</p>
     <div id="tribeRank" class="rank-list"></div>
   </div>
   <div class="tpanel" data-p="adopcion">
@@ -1206,7 +1206,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <h2>Reglas, kits y comandos</h2>
   <p class="sub">ArgentoPro es un server <b>PvE</b>: no hay PvP, nadie te puede matar ni romper tu base. La única excepción son las bases abandonadas (más abajo).</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">🕊️ Server PvE</h3>
+    <div class="card" style="display:none"><h3 style="font-size:20px;margin-bottom:8px">🕊️ Server PvE</h3>
       <p id="pvpNow" class="small" style="margin:0 0 8px"></p>
       <ul class="online rank" id="pvpList"></ul>
       <p class="mut small" style="margin:8px 0 0">Sin PvP ni asedios: se juega en paz, las 24 horas.</p></div>
@@ -1221,7 +1221,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
         <li><code>/saldo</code> <code>/pagar</code><span class="mut">ArgenCoins</span></li>
         <li><code>/kit</code><span class="mut">regalos por nivel</span></li>
         <li><code>/discord</code><span class="mut">enlace del Discord</span></li>
-        <li><code>/pvp</code><span class="mut">horarios</span></li>
+        
         <li><code>/votar</code><span class="mut">mapa rotativo</span></li>
         <li><code>/ayuda</code><span class="mut">todos los comandos</span></li>
       </ul></div>
@@ -1232,7 +1232,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <h2>Soporte y reportes</h2>
   <p class="sub">¿Alguien rompió las reglas, tenés un problema o querés apelar un ban? Abrí un <b>ticket</b> y los admins te responden.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
-    <div class="card"><h3 style="font-size:19px;margin-bottom:8px">🎮 Desde el juego</h3><span class="cmd">/ticket asedio Juan me rompió la base el martes 15 hs en Fjordur</span><p class="mut small" style="margin:6px 0 0">Tipos: reporte, asedio, soporte, bug, apelacion, sugerencia. Ver los tuyos: <code>/mistickets</code></p></div>
+    <div class="card"><h3 style="font-size:19px;margin-bottom:8px">🎮 Desde el juego</h3><span class="cmd">/ticket reporte Juan usó un bug en Fjordur el martes 15 hs</span><p class="mut small" style="margin:6px 0 0">Tipos: reporte, soporte, bug, apelacion, sugerencia. Ver los tuyos: <code>/mistickets</code></p></div>
     <div class="card"><h3 style="font-size:19px;margin-bottom:8px">💬 Desde Discord</h3><p class="small" style="margin:0">Usá <code>/ticket</code>: el bot te pide el tipo, qué pasó y un link a la prueba. La respuesta te llega por mensaje privado. Sirve aunque no tengas el personaje vinculado (por ejemplo, para apelar un ban).</p></div>
     <div class="card"><h3 style="font-size:19px;margin-bottom:8px">🌐 Desde esta página</h3><p class="small" style="margin:0">En <a href="#cuenta">Mi cuenta</a> → "Abrir un ticket". Ahí también ves las respuestas de los admins.</p></div>
   </div>
@@ -1343,7 +1343,7 @@ function renderHome() {
       ['Más recompensas', '🎁', R.coins, v => Number(v).toLocaleString('es-AR') + ' AC'],
       ['El que más alfas mató', '⚔️', H.alfas, v => v + ' alfas'],
     ];
-    const SM = [['El más asesino', '🗡️', R.kills, v => v + ' asesinatos'], ['Cazador de jefes', '🐉', H.jefes, v => v + ' jefes']];
+    const SM = [['Cazador de jefes', '🐉', H.jefes, v => v + ' jefes']];
     const card = ([what, ic, list, fmt], small) => {
       const t = (list || []).slice(0, 3), p = t[0];
       if (!p) return '<a class="champ" href="#jugadores"><span class="crown">' + ic + '</span><div class="what">' + what + '</div><div class="sub2" style="margin-top:10px">Todavía sin campeón</div></a>';
@@ -3395,7 +3395,7 @@ function renderMarked() {
 }
 function renderRep() {
   const L = lastData?.titleLegend; if (!L) return;
-  $('legend').innerHTML = '<div style="color:#ff1a1a"><b>● Criminal</b> <span class="mut">(10 asesinatos ilegales)</span></div><b>Por asesinatos de personajes</b>' + L.killer.slice().reverse().map(t => `<div style="color:${t.hex}">● ${esc(t.title)} <span class="mut">(${t.min}+)</span></div>`).join('')
+  $('legend').innerHTML = ''
     + '<b style="display:block;margin-top:8px">Por likes</b>' + L.good.slice().reverse().map(t => `<div style="color:${t.hex}">● ${esc(t.title)} <span class="mut">(${t.min}+ likes)</span></div>`).join('');
   $('likeHint').innerHTML = me ? 'Tocá 👍 para darle like.' : '<a href="#cuenta">Vinculá tu cuenta</a> para dar likes desde acá.';
   const list = (lastData.players || []).slice(0, 40);
@@ -4006,5 +4006,9 @@ async function rendEngramas() {
 }
 </script>
 
+<script>
+// 14/12: server PvE, se apagan las partes de PvP
+window.renderWars = function () { }; window.renderWanted = function () { }; window.renderWarsPublic = function () { };
+</script>
 </body>
 </html>
