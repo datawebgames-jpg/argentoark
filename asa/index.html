@@ -609,6 +609,7 @@ nav.topbar .logo{margin-right:auto}
   <button class="tb-btn tb-menu" onclick="document.body.classList.toggle('menu-open')" aria-label="Menú">☰</button>
   <div class="logo"><b>ARGENTO</b>PRO</div>
   <a class="tb-btn tb-don" href="#donar">💝 Donar · AC</a>
+  <button class="tb-btn" id="tbBell" style="position:relative;background:#2471a3;color:#fff" onclick="consCampana()" aria-label="Consultas">💬 Consultas 🔔<span id="tbBellN" style="display:none;position:absolute;top:-4px;right:-4px;background:#e74c3c;color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px"></span></button>
   <a class="tb-btn acc" href="#cuenta" id="tbCuenta">👤 Mi cuenta</a>
 </nav>
 <div class="side-fondo" onclick="document.body.classList.remove('menu-open')"></div>
@@ -677,7 +678,9 @@ nav.topbar .logo{margin-right:auto}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px">
     <a href="https://www.tiktok.com/@argentopro/live" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1a0b12,#3a0f1f);border:2px solid #ff2d55;color:#fff;text-decoration:none"><span style="font-size:30px">🔴</span><div><b style="font-size:17px">Mirá el DIRECTO en TikTok</b><br><span class="small" style="color:#ffb3c1">@argentopro · el server en vivo, te saludamos cuando entrás. ¡Seguinos!</span></div></a>
     <a href="#navidad" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0b1a10,#123a1c);border:2px solid #2ecc71;color:#fff;text-decoration:none"><span style="font-size:30px">🎄</span><div><b style="font-size:17px">Navidad Argenta · 14/12 al 6/1</b><br><span class="small" style="color:#b8f5c8">Regalos todos los días, el Grinch, renos, x15 en las fiestas y más</span></div></a>
+    <a href="#pueblo" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1a1405,#3a2c0a);border:2px solid #ffbf4d;color:#fff;text-decoration:none"><span style="font-size:30px">🦜</span><div><b style="font-size:17px">El Loro Argento y Petero Mache</b><br><span class="small" style="color:#ffe2a8">Todos los días de 12 a 23 hs sale en Ragnarok. Tocá y mirá cómo tamearlo (El Pueblo)</span></div></a>
   </div>
+  <div id="iniCons"></div>
   <div id="iniRey"></div>
   <div id="iniCuida"></div>
   <div class="tiles-t">Lo mejor del server</div>
@@ -979,7 +982,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Online ahora</h3><ul class="online rank" id="onlineList"><li class="mut">Cargando...</li></ul></div>
     <div class="card">
       <div class="tabs" id="rankTabs">
-        <button data-r="level" class="on">Nivel</button><button data-r="kills">Asesinatos</button><button data-r="deaths">Muertes</button><button data-r="tames">Tameos</button><button data-r="jefes">👑 Jefes</button><button data-r="alfas">⚔️ Alfas</button><button data-r="imp">🦖 Tameos top</button><button data-r="coins">Más ricos</button><button data-r="likes">Más queridos</button>
+        <button data-r="level" class="on">Nivel</button><button data-r="kills">Asesinatos</button><button data-r="deaths">Muertes</button><button data-r="tames">Tameos</button><button data-r="jefes">👑 Jefes</button><button data-r="alfas">⚔️ Alfas</button><button data-r="imp">🦖 Tameos top</button><button data-r="coins">Más ricos</button><button data-r="likes">Más queridos</button><button data-r="consultas">💬 Más consultaron</button>
       </div>
       <ol class="rank" id="rankList"></ol>
       <p class="mut small" style="margin:10px 0 0">Tameos: se cuentan del registro de cada tribu, así que armá tu tribu (aunque sea solo) para entrar al ranking. Asesinatos: jugadores y dinos de otras tribus (ARK no registra los dinos salvajes).</p>
@@ -1033,6 +1036,17 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none;background:#e74c3c;color:#fff">🎁 Regalos de Papá Noel</button>
   </div>
   <div id="noelBox" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card peteroCard" style="margin:0 0 14px;border-color:#ffbf4d;background:linear-gradient(90deg,rgba(255,191,77,.14),rgba(40,90,50,.12))">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="font-size:56px;line-height:1">🦜</div>
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffc96b">Petero Mache <span class="small" style="color:#e8c99a">el que sabe del Loro Argento</span></h3>
+    <p class="small mut" style="margin:0">Una vez por día, de 12 a 23 hs del juego, sale el Loro Argento en una isla de Ragnarok. Leé la historia y aceptá la misión.</p></div></div>
+    <div style="background:#10241a;border:1px solid #2f6b43;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
+      <b style="color:#ffbf4d">📜 La historia de Petero Mache</b><br>
+      "Mirá, pibe, yo soy Petero Mache y hace años que ando por las islas de Ragnarok. Un día me crucé con un loro viejo, pirata de los de antes, que había visto de todo y decía de todo. Quise llevármelo y se me escapó en las narices: el loro no soporta a los que llegan a los gritos y sin respeto. Solo se deja agarrar por los que van <b>vestidos de cuero</b> (gorro, camisa, guantes, pantalón y botas), lo duermen despacito, le dan <b>1 carne de cordero cocinada</b> y le pagan <b>300 AC</b> por el trabajo. Si venís con la manga de locos, se toma el palo y no vuelve hasta mañana. Y si lo domás, vas a ser mejor Petero que yo."
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b2 p" style="background:#5dff8a;color:#06200f" onclick="peteroAcepto()">✅ Leí la historia y ACEPTO la misión</button><span class="small peteroRes"></span></div>
+    <p class="small mut" style="margin:8px 0 0">Ya tameado, cuando estés a 2 metros el loro te pregunta qué decir: escribí <code>/lorodice hola papito loco</code> en el chat. Para repasar: <code>/petero</code>.</p>
+  </div>
   <div class="card banco-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#f1c40f;background:linear-gradient(90deg,rgba(241,196,15,.16),rgba(20,60,40,.12));cursor:pointer" onclick="bancoAbrir('T')">
     <img src="img/banco.webp" alt="Banco ArgentoPro" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🏦</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(241,196,15,.45)">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px"><span style="color:#f1c40f">BANCO</span> <span style="color:#fff">ARGENTOPRO</span></h3><p class="small mut" style="margin:0">¿Quedaste en negativo? Vendele al banco materiales o dinos, o saldá la deuda con una donación.</p></div>
@@ -1291,6 +1305,17 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none;background:#5ce6c0;color:#062a20">🍼 Hablar con Juancito</button>
   </div>
   <div id="juancitoBox" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card peteroCard" style="margin:0 0 14px;border-color:#ffbf4d;background:linear-gradient(90deg,rgba(255,191,77,.14),rgba(40,90,50,.12))">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="font-size:56px;line-height:1">🦜</div>
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffc96b">Petero Mache <span class="small" style="color:#e8c99a">el que sabe del Loro Argento</span></h3>
+    <p class="small mut" style="margin:0">Una vez por día, de 12 a 23 hs del juego, sale el Loro Argento en una isla de Ragnarok. Leé la historia y aceptá la misión.</p></div></div>
+    <div style="background:#10241a;border:1px solid #2f6b43;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
+      <b style="color:#ffbf4d">📜 La historia de Petero Mache</b><br>
+      "Mirá, pibe, yo soy Petero Mache y hace años que ando por las islas de Ragnarok. Un día me crucé con un loro viejo, pirata de los de antes, que había visto de todo y decía de todo. Quise llevármelo y se me escapó en las narices: el loro no soporta a los que llegan a los gritos y sin respeto. Solo se deja agarrar por los que van <b>vestidos de cuero</b> (gorro, camisa, guantes, pantalón y botas), lo duermen despacito, le dan <b>1 carne de cordero cocinada</b> y le pagan <b>300 AC</b> por el trabajo. Si venís con la manga de locos, se toma el palo y no vuelve hasta mañana. Y si lo domás, vas a ser mejor Petero que yo."
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b2 p" style="background:#5dff8a;color:#06200f" onclick="peteroAcepto()">✅ Leí la historia y ACEPTO la misión</button><span class="small peteroRes"></span></div>
+    <p class="small mut" style="margin:8px 0 0">Ya tameado, cuando estés a 2 metros el loro te pregunta qué decir: escribí <code>/lorodice hola papito loco</code> en el chat. Para repasar: <code>/petero</code>.</p>
+  </div>
   <div class="card banco-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#f1c40f;background:linear-gradient(90deg,rgba(241,196,15,.16),rgba(20,60,40,.12));cursor:pointer" onclick="bancoAbrir('P')">
     <img src="img/banco.webp" alt="Banco ArgentoPro" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🏦</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(241,196,15,.45)">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px"><span style="color:#f1c40f">BANCO</span> <span style="color:#fff">ARGENTOPRO</span></h3><p class="small mut" style="margin:0">¿Quedaste en negativo? Vendele al banco materiales o dinos, o saldá la deuda con una donación.</p></div>
@@ -1532,7 +1557,7 @@ async function live() {
   lastData = d; try { loadCampeones(); } catch { } if (d.ip) document.querySelectorAll('.srvip').forEach(e => { e.textContent = d.ip; }); renderOnline(); renderCasados(); renderRank(); renderTribes(); renderMarket(); renderPvp(); renderShop(); renderVoteSites(); renderDonations(); renderTribeShop(); renderAccButtons(); renderEvents(); renderRep(); renderMarked();
 }
 let lastData = null, rankKey = 'level';
-const RLABEL = { level: 'nivel', kills: 'asesinatos', deaths: 'muertes', tames: 'tameos', coins: 'ArgenCoins', likes: 'likes', jefes: 'jefes matados', alfas: 'alfas matados', imp: 'tameos importantes' };
+const RLABEL = { level: 'nivel', kills: 'asesinatos', deaths: 'muertes', tames: 'tameos', coins: 'ArgenCoins', likes: 'likes', jefes: 'jefes matados', alfas: 'alfas matados', imp: 'tameos importantes', consultas: 'consultas' };
 function renderOnline() {
   const on = lastData?.online || [];
   $('onlineList').innerHTML = on.length ? on.map(p => `<li><span class="nm"><span class="dot on"></span>${nameT(p)}</span><span class="mut small">${p.level ? 'Nvl ' + p.level + ' · ' : ''}${p.tribe ? esc(p.tribe) + ' · ' : ''}${esc(p.map)}</span></li>`).join('')
@@ -2026,6 +2051,19 @@ function juancitoAbrir() {
     <div style="margin-bottom:10px"><button class="b2" style="border-color:#5ce6c0" onclick="juancitoAct('irhijo ' + document.querySelector('#juancitoBox .juanHijo').value)">✈️ Viajar al hijo elegido (${A.viaje || 20} AC)</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#5ce6c0;color:#062a20" onclick="juancitoAct('adoptar')">🍼 Sí, quiero adoptar</button><button class="b2" onclick="juancitoAct('hijos')">👨‍👧 Ver mis hijos</button></div>
     <div class="juanRes" style="margin-top:10px;font-weight:600"></div>
+    ${(() => { const L = lastData?.loro; if (!L) return ''; return `<h3 style="margin:14px 0 4px;color:#5dff8a">🦜 El Loro Argento</h3>
+    <div class="small" style="margin-bottom:6px">${L.afuera ? `<b style="color:#5dff8a">¡Está afuera!</b> Anda por la isla Lat ${L.lat} / Lon ${L.lon} (Ragnarok) hasta las ${L.hasta} hs.` : `Sale <b>1 vez por día</b>, de ${L.desde} a ${L.hasta} hs del juego, en una isla chica de Ragnarok.`}</div>
+    <ul class="small" style="margin:0 0 8px;padding-left:20px">
+      <li>👢 Para que <b>no se escape</b>: andá <b>todo vestido de cuero</b> (gorro, camisa, guantes, pantalón y botas). Si se acerca alguien sin cuero, se va.</li>
+      <li>😴 Dormilo, llevá <b>1 carne de cordero cocinada</b> y <b>${L.ac} AC</b>, y quedate a 2 metros para tamearlo.</li>
+      <li>🗣️ Ya tameado, cuando estés a 2 metros te pregunta qué decir: escribí <code>/lorodice hola papito loco</code> y lo dice en el chat de todos.</li>
+      <li>📖 <code>/petero</code> en el chat te recuerda lo que hay que hacer.</li>
+    </ul>
+    <div style="background:#10241a;border:1px solid #2f6b43;border-radius:8px;padding:10px;margin:6px 0 8px" class="small">
+      <b style="color:#ffbf4d">📜 La historia de Petero Mache</b><br>
+      "Mirá, pibe, yo soy Petero Mache y hace años que ando por las islas de Ragnarok. Un día me crucé con un loro viejo, pirata de los de antes, que había visto de todo y decía de todo. Quise llevármelo y se me escapó en las narices: el loro no soporta a los que llegan a los gritos y sin respeto. Solo se deja agarrar por los que van <b>vestidos de cuero</b>, como los viejos marinos, lo duermen despacito, le dan <b>carne de cordero cocinada</b> y le pagan <b>${L.ac} AC</b> por el trabajo. Si venís con la manga de locos, se toma el palo y no vuelve hasta mañana. Y si lo domás, vas a ser mejor Petero que yo."
+      <div style="margin-top:8px"><button class="b2 p" style="background:#5dff8a;color:#06200f" onclick="juancitoAct('loroacepto')">✅ Leí la historia y ACEPTO la misión</button></div>
+    </div>`; })()}
     ${(() => { const P = lastData?.pajaritos; if (!P) return ''; return `<h3 style="margin:14px 0 4px;color:#7fd4ff">🐦 Pajaritos de la cueva (Sinomacrops)</h3>
     <div class="small" style="margin-bottom:6px">${P.afuera ? `<b style="color:#7fd4ff">¡Están afuera!</b> Hay ${P.hay} en su cueva hasta las ${P.hasta} hs.` : `Ahora están adentro. Salen todos los días de <b>${P.desde} a ${P.hasta} hs</b>.`}</div>
     <ul class="small" style="margin:0 0 8px;padding-left:20px">
@@ -2038,6 +2076,12 @@ function juancitoAbrir() {
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2 p" style="background:#7fd4ff;color:#062033" onclick="juancitoAct('si')">🐣 Sí, quiero que sea mi hijo</button><button class="b2" onclick="juancitoAct('pajarito')">🐦 Mi pajarito</button></div>`; })()}
     <h3 style="margin:14px 0 4px;color:#7ff0d0">🏆 Los mejores papás y mamás</h3>${rank}</div>`;
   box.style.display = '';
+}
+async function peteroAcepto() {
+  const show = t => document.querySelectorAll('.peteroRes').forEach(o => { o.textContent = t; });
+  const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
+  try { const r = await post('act', { token, cmd: 'loroacepto' }); show('🦜 ' + (r.error || (r.replies || []).join(' '))); }
+  catch { show('No se pudo conectar con el server.'); }
 }
 async function juancitoAct(cmd) {
   const out = document.querySelector('#juancitoBox .juanRes'), show = t => { if (out) out.textContent = t; };
@@ -4494,13 +4538,71 @@ $('mapGuide').innerHTML = WIKI_MAPS.map(([n, w, dlc]) => {
     <a class="b2" target="_blank" rel="noopener" href="${u('Resource_Map')}">⛏️ Recursos</a></div></div>`;
 }).join('');
 
+
+// ===== CONSULTAS: chat con AdminMauri / AdminKaro (14/12) =====
+let cons = { est: null, abierto: false, admin: null, hilo: null, lado: null, ver: null, timer: null };
+const cFecha = t => new Date(t).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+async function consPost(data) { try { return await post('consultas', { token: getTok(), ...data }); } catch { return { error: 'No se pudo conectar.' }; } }
+function consBadge(n) { return n > 0 ? `<span style="background:#e74c3c;color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:1px 7px;margin-left:6px">${n}</span>` : ''; }
+async function consRefrescar(mudo) {
+  if (!getTok()) { cons.est = null; if (!mudo) consRender(); return; }
+  const r = await consPost({ action: 'estado' });
+  if (!r.ok) { if (!mudo) consRender(); return; }
+  const antes = cons.est?.total || 0; cons.est = r;
+  const b = $('tbBell'), n = $('tbBellN'); n.style.display = r.total ? '' : 'none'; n.textContent = r.total;
+  if (cons.hilo && cons.abierto) { const v = await consPost({ action: 'ver', id: cons.hilo.id }); if (v.ok) { const nuevo = v.hilo.msgs.length !== cons.hilo.msgs.length; cons.hilo = v.hilo; if (nuevo) { consRender(); return; } } }
+  if (!mudo || r.total !== antes) consRender();
+}
+function consCampana() { cons.abierto = true; if (location.hash !== '#inicio') location.hash = '#inicio'; consRender(); setTimeout(() => $('iniCons')?.scrollIntoView({ behavior: 'smooth' }), 100); }
+function consToggle() { cons.abierto = !cons.abierto; if (!cons.abierto) { cons.hilo = null; cons.admin = null; } consRender(); }
+async function consElegir(k) { cons.admin = k; cons.ver = null; const r = await consPost({ action: 'abrir', admin: k }); cons.hilo = r.hilo || null; cons.lado = 'j'; await consRefrescar(true); consRender(); }
+async function consVer(id) { const r = await consPost({ action: 'ver', id }); if (r.ok) { cons.hilo = r.hilo; cons.lado = r.lado; cons.admin = r.hilo.admin; await consRefrescar(true); } consRender(); }
+async function consEnviar() {
+  const t = $('consTxt'); const txt = t.value.trim(); if (!txt) return;
+  const r = await consPost(cons.hilo ? { action: 'enviar', id: cons.hilo.id, txt } : { action: 'enviar', admin: cons.admin, txt });
+  if (r.error) { alert(r.error); return; }
+  cons.hilo = r.hilo; cons.lado = r.lado; await consRefrescar(true); consRender();
+}
+async function consCerrar() { if (!cons.hilo || !confirm('¿Marcar esta consulta como solucionada? Pasa al historial.')) return; const r = await consPost({ action: 'cerrar', id: cons.hilo.id }); if (r.error) alert(r.error); cons.hilo = null; await consRefrescar(true); consRender(); }
+function consChat() {
+  const h = cons.hilo, cerrada = h && h.estado === 'solucionada', soyA = cons.lado === 'a';
+  const nombre = soyA ? esc(h.jugador) : esc(h?.nombreAdmin || cons.est?.admins.find(a => a.id === cons.admin)?.nombre || '');
+  let m = (h ? h.msgs : []).map(x => { const mio = (x.de === 'a') === soyA; return `<div style="display:flex;justify-content:${mio ? 'flex-end' : 'flex-start'};margin:5px 0"><div style="max-width:80%;padding:7px 11px;border-radius:12px;background:${mio ? '#1f5f3a' : '#2a2f3a'}"><div class="small mut" style="font-size:11px">${esc(x.quien)} · ${cFecha(x.t)}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(x.txt)}</div></div></div>`; }).join('');
+  if (!m) m = '<p class="mut small">Todavía no hay mensajes. Escribí tu consulta abajo.</p>';
+  return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>💬 Chat con ${nombre}${cerrada ? ' <span class="mut small">(solucionada)</span>' : ''}</b>${soyA && h && !cerrada ? '<button class="b2" onclick="consCerrar()">✅ Marcar solucionado</button>' : ''}</div><div id="consMsgs" style="max-height:340px;overflow:auto;margin:8px 0">${m}</div>${cerrada ? '' : `<div style="display:flex;gap:6px"><input id="consTxt" maxlength="600" placeholder="Escribí tu mensaje..." style="flex:1" onkeydown="if(event.key==='Enter')consEnviar()"><button onclick="consEnviar()">Enviar</button></div>`}</div>`;
+}
+function consRender() {
+  const el = $('iniCons'); if (!el) return;
+  const keep = $('consTxt')?.value || '', foco = document.activeElement?.id === 'consTxt';
+  const e = cons.est, logged = !!getTok() && e;
+  let h = `<div style="margin:0 0 16px"><button onclick="consToggle()" style="font-size:18px;padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#0b1a2a,#123a5c);border:2px solid #3498db;color:#fff;border-radius:14px;cursor:pointer">💬 CONSULTAS${consBadge(e?.total || 0)}</button>`;
+  if (cons.abierto) {
+    if (!logged) h += '<p class="mut" style="margin:10px 0">Entrá a <a href="#cuenta">Mi cuenta</a> para escribirle a los admins.</p>';
+    else {
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">' + e.admins.map(a => `<button class="${cons.admin === a.id && !cons.ver ? '' : 'b2'}" onclick="consElegir('${a.id}')" style="font-size:16px;padding:10px 18px">👤 ${esc(a.nombre)}${consBadge(a.nuevos)}</button>`).join('') + '</div>';
+      if (cons.admin || cons.hilo) h += consChat();
+      const cerradas = e.mias.filter(x => x.estado === 'solucionada');
+      if (e.esAdmin) {
+        h += `<div class="card" style="margin-top:12px;border-color:#f1c40f"><h3 style="margin:0 0 6px">📥 Bandeja de ${esc(e.nombreAdmin)} ${consBadge(e.noLeidosA)}</h3>` + (e.bandeja.length ? e.bandeja.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">${x.nuevos ? '🔴' : '⚪'} <b>${esc(x.jugador)}</b> <span class="mut small">· ${esc((x.ult?.txt || '').slice(0, 60))} · ${cFecha(x.ult?.t || x.creada)}</span>${consBadge(x.nuevos)}</div>`).join('') : '<p class="mut small">No hay consultas abiertas.</p>') + '</div>';
+        h += `<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">🗂️ Acuse: consultas solucionadas</h3>` + (e.acuse.length ? e.acuse.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">✅ <b>${esc(x.jugador)}</b> <span class="mut small">· ${x.n} mensajes · cerrada ${cFecha(x.cerrada)}</span></div>`).join('') : '<p class="mut small">Todavía no cerraste ninguna.</p>') + '</div>';
+      }
+      h += `<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">🗂️ Mis consultas solucionadas</h3>` + (cerradas.length ? cerradas.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">✅ <b>${esc(x.nombreAdmin)}</b> <span class="mut small">· ${x.n} mensajes · cerrada ${cFecha(x.cerrada)}</span></div>`).join('') : '<p class="mut small">Acá quedan tus consultas ya solucionadas.</p>') + '</div>';
+    }
+  }
+  el.innerHTML = h + '</div>';
+  const ms = $('consMsgs'); if (ms) ms.scrollTop = ms.scrollHeight;
+  const tx = $('consTxt'); if (tx && keep) { tx.value = keep; if (foco) tx.focus(); }
+}
+consRender(); consRefrescar(false);
+setInterval(() => { if (!document.hidden && getTok()) consRefrescar(true); }, 20000);
+
 live(); setInterval(live, 30000);
 if (REF_IN && !location.hash) location.hash = '#cuenta';
 renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612141300';
+const WEB_VERSION = '202612141745';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
