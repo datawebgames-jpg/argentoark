@@ -1072,7 +1072,7 @@ nav.topbar .logo{margin-right:auto}
     <span class="sell-ico">💰</span><span><b>VENDÉ LO QUE TENÉS</b><small>Dinos, armas, monturas y recursos de tu inventario: le ponés precio y el server te paga solo</small></span><span class="sell-go">VENDER ➜</span>
   </button>
   <div class="hub">
-    <button class="hub-tile h-ropa" data-p="ropa" onclick="tshow('ropa')"><div class="hub-emoji">👕</div><b>Ropa y skins</b><span>Pelaje, Bob's, Lost Colony y más</span></button>
+    <button class="hub-tile h-ropa" data-p="ropa" onclick="tshow('ropa')"><img src="img/ruperta.webp" alt="" loading="lazy" style="object-fit:cover;border-radius:12px"><b>Ruperta: ropa</b><span>Armaduras, dracónica y Tek</span></button>
     <button class="hub-tile" data-p="server" onclick="tshow('server')"><img src="img/wiki/Cryopod.png" alt="" loading="lazy"><b>Tienda Argento</b><span>Flechas, recursos, kits</span></button>
     <button class="hub-tile" data-p="monturas" onclick="tshow('monturas')"><img src="img/wiki/Rex_Saddle.png" alt="" loading="lazy"><b>Monturas</b><span>Desde 250 AC</span></button>
     <button class="hub-tile" data-p="dinos" onclick="tshow('dinos')"><img src="img/wiki/Rex.png" alt="" loading="lazy"><b>Dinos en criopod</b><span>Nivel 1, 1000 AC</span></button>
@@ -1085,11 +1085,18 @@ nav.topbar .logo{margin-right:auto}
     <button class="hub-tile" data-p="slots" onclick="tshow('slots')"><span style="font-size:58px;line-height:72px">🎰</span><b>Tragamonedas</b><span>Jugá con tus AC</span></button>
   </div>
 <div class="tpanel" data-p="ropa" id="ropaBox">
-  <h3 class="tsec">👕 Ropa, armaduras y skins</h3>
+  <h3 class="tsec">🧵 Ruperta: ropa y armaduras</h3>
+  <div class="card ruperta-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#ffb066;background:linear-gradient(90deg,rgba(255,176,102,.16),rgba(120,80,40,.10));cursor:pointer" onclick="rupertaAbrir('T')">
+    <img src="img/ruperta.webp" alt="Ruperta" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(255,176,102,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffc58a">Ruperta</h3><p class="small mut" style="margin:0">La costurera del pueblo. Vende <b>toda la ropa y armaduras de ARK</b>: tela, cuero, pelaje, quitina, metal, ghillie, desierto, antidisturbios, buceo, ártico, dracónica de Dragontopia y Galaxy Wars. <b>La Tek es por misión.</b> Tocá para ver todo.</p></div>
+    <button class="b2 p" style="flex:none;background:#ffb066;color:#3a2006">🧵 Comprarle a Ruperta</button>
+  </div>
+  <div id="rupertaBoxT" style="display:none;margin:-6px 0 14px"></div>
+  <h3 class="tsec" style="margin-top:18px">✨ Skins y decoración</h3>
   <p class="small mut" style="margin:0 0 10px">Toda la ropa de ARK Ascended: pelaje, cuero, skins de eventos, Bob's Tall Tales, Lost Colony y disfraces de dinos. Y la decoración de los eventos: Halloween, Navidad, San Valentín y Pascua. Llega sola a tu inventario (tenés que estar conectado). <b style="color:#ffb347">⚠️ Las que dicen DLC solo las podés usar si tenés ese DLC.</b></p>
   <div class="filters" style="margin-bottom:8px">
     <input id="ropaQ" placeholder="Buscar: fur, bob, colony, hat..." autocomplete="off">
-    <select id="ropaCat"><option value="">Todo</option><option>Armadura</option><option>Skin</option><option>Disfraz de dino</option><option>Decoracion: Halloween</option><option>Decoracion: Navidad</option><option>Decoracion: San Valentin</option><option>Decoracion: Pascua</option><option>Decoracion: Accion de Gracias</option><option>Decoracion: Decoracion</option></select>
+    <select id="ropaCat"><option value="">Todo</option><option>Skin</option><option>Disfraz de dino</option><option>Decoracion: Halloween</option><option>Decoracion: Navidad</option><option>Decoracion: San Valentin</option><option>Decoracion: Pascua</option><option>Decoracion: Accion de Gracias</option><option>Decoracion: Decoracion</option></select>
     <select id="ropaDlc"><option value="">Con y sin DLC</option><option value="-">Solo sin DLC</option><option>Bob's Tall Tales</option><option>Lost Colony</option><option>Astraeos</option><option>Pack premium</option></select>
   </div>
   <div class="small mut" id="ropaCount"></div>
@@ -1289,6 +1296,17 @@ nav.topbar .logo{margin-right:auto}
     <p class="small" style="margin:0 0 6px">Dicen que es <b>re fumadora rara</b>: se sienta horas mirando el obelisco y jura que <b>ve visiones</b>. Que un Rex le habló en ojotas, que la luna le guiña el ojo, que los Trikes cantan tango cuando nadie los mira. Los del pueblo le tienen un poco de miedo, sobre todo desde que la vieron <b>juntarse todas las noches con el fumón de xMONOx</b> detrás del almacén de Doña Rosa, rodeados de humo verde y riéndose de nada.</p>
     <p class="small" style="margin:0 0 6px">Doña Rosa esconde las plantas cuando pasa, el Tano jura que la vio abrazando un Bronto y diciéndole "papá", y Sor Clementina reza un rosario cada vez que le compran. Pero lo que vende es de primera: los hongos sirven para tamear a los dinos que dan luz, las flores para el kibble y las semillas para defender la base.</p>
     <p class="small mut" style="margin:0"><i>"No estoy loca, che... estoy en otra frecuencia."</i> · Estelita</p></div>
+  <div class="card ruperta-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#ffb066;background:linear-gradient(90deg,rgba(255,176,102,.16),rgba(120,80,40,.10));cursor:pointer" onclick="rupertaAbrir('P')">
+    <img src="img/ruperta.webp" alt="Ruperta" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(255,176,102,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffc58a">Ruperta</h3><p class="small mut" style="margin:0">La costurera del pueblo. Vende <b>toda la ropa y armaduras de ARK</b>: tela, cuero, pelaje, quitina, metal, ghillie, desierto, antidisturbios, buceo, ártico, dracónica de Dragontopia y Galaxy Wars. <b>La Tek es por misión.</b> Tocá para ver todo.</p></div>
+    <button class="b2 p" style="flex:none;background:#ffb066;color:#3a2006">🧵 Comprarle a Ruperta</button>
+  </div>
+  <div id="rupertaBoxP" style="display:none;margin:-6px 0 14px"></div>
+  <div class="card" style="margin:0 0 14px;border-color:#ffb066"><h3 style="margin:0 0 6px;color:#ffc58a">🧵 La historia de Ruperta</h3>
+    <p class="small" style="margin:0 0 6px">Ruperta llegó al pueblo con una máquina de coser a pedal atada arriba de un Paracer y un gorro de lana que no se saca ni para dormir. Dice que aprendió a coser con su abuela en las islas del sur, cosiendo pieles de Mamut a la luz de una antorcha mientras afuera rugían los Rex.</p>
+    <p class="small" style="margin:0 0 6px">Hoy le hace la ropa a todo el pueblo: el delantal de Doña Rosa, la sotana de Sor Clementina, el uniforme del Sargento Ledesma y hasta el poncho de Estelita, aunque se queja de que siempre se lo devuelve con olor raro. Cose de todo: <b>tela, cuero, pelaje, quitina, metal, ghillie, trajes de buceo y de peligro</b>, y desde que llegaron los dragones, la <b>armadura dracónica de Dragontopia</b>.</p>
+    <p class="small" style="margin:0 0 6px">La <b>armadura Tek</b> no la vende: la hace por encargo. Para cada pieza te pide <b>10 corazones de Giganotosaurio, 10 tortas de vegetales y 20 cecinas de carne prime</b>, más 250 AC (la pechera 400 AC). "Con eso le doy de comer a la máquina", dice. Nadie le pregunta nada más.</p>
+    <p class="small mut" style="margin:0"><i>"Un sobreviviente mal vestido es un sobreviviente que no se respeta, ¿me entendés?"</i> · Ruperta</p></div>
   <div class="card juancito-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#5ce6c0;background:linear-gradient(90deg,rgba(92,230,192,.14),rgba(140,90,40,.10));cursor:pointer" onclick="juancitoAbrir()">
     <img src="img/juancito.webp" alt="Juancito, Ministro de Adopción" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;background:radial-gradient(circle,#e8fff8,#5ce6c0);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🍼</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(92,230,192,.45)">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#7ff0d0">Juancito <span class="small" style="color:#e8c99a">Ministro de Adopción</span></h3><p class="small mut" style="margin:0">Da <b>bebés dinos en adopción</b>. Lo adoptás, lo criás como a un hijo: te pide de comer en el chat, crece, te gana AC y puntos de papá o mamá. <b>Hasta 3 hijos</b> por personaje. Tocá para hablar con él.</p></div>
@@ -2127,6 +2145,25 @@ function celesteSel(n, sfx) {
   const c = celesteData().colores[(+n || 1) - 1]; if (!c) return;
   box.querySelector('.celColor').value = n; box.querySelector('.celMuestra').innerHTML = dyeIco(c[1], 58) + `<small class="celNom" style="font-weight:700">${esc(c[0])}</small>`; tintDyes(box.querySelector('.celMuestra'));
   box.querySelectorAll('.celGrid button').forEach((b, i) => { b.style.outline = i + 1 === +n ? '3px solid #fff' : ''; b.style.background = i + 1 === +n ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.04)'; });
+}
+function rupertaData() { return lastData?.ruperta || { sets: [] }; }
+function rupertaAbrir(sfx) {
+  const box = document.getElementById('rupertaBox' + sfx); if (!box) return;
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  const R = rupertaData();
+  if (!R.sets.length) { box.innerHTML = '<div class="card"><p class="small mut" style="margin:0">Ruperta está acomodando el puesto, probá en un ratito.</p></div>'; box.style.display = ''; return; }
+  box.innerHTML = '<div class="card" style="border-color:#ffb066"><p class="small" style="margin:0 0 10px">🧵 <i>"¿Qué te hago, corazón? Elegí la pieza y te la mando al inventario."</i></p><p class="small rupRes" style="margin:0 0 10px;font-weight:700"></p>' + R.sets.map(s => `<div style="margin:0 0 14px"><b style="color:#ffc58a">${esc(s.n)}</b> <span class="small mut">${s.nota === 'mision' ? '· MISIÓN: cada pieza pide ' + R.tekPide.map(t => t[1] + ' ' + t[0]).join(', ') + ' + 250 AC (pechera 400 AC)' : s.nota ? '· requiere el DLC ' + esc(s.nota) : '· ' + s.precio + ' AC cada pieza'}</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px">${s.piezas.map(p => `<button type="button" onclick="rupertaComprar('${sfx}','${s.id}','${p.id}','${esc(p.n)} de ${esc(s.n)}',${p.precio},${s.nota === 'mision'})" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:1px solid rgba(255,176,102,.35);background:rgba(255,255,255,.04);color:inherit;cursor:pointer"><img src="${p.img}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:contain"><span class="small" style="line-height:1.1">${esc(p.n)}</span><b class="small" style="color:#ffc58a">${p.precio} AC</b></button>`).join('')}</div></div>`).join('') + '<p class="mut small" style="margin:6px 0 0">Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario. Para la Tek, llevá las cosas de la misión en tu inventario.</p></div>';
+  box.style.display = '';
+}
+async function rupertaComprar(sfx, set, pieza, nombre, precio, mision) {
+  const box = document.getElementById('rupertaBox' + sfx); if (!box) return;
+  const out = box.querySelector('.rupRes'), show = t => out.textContent = t;
+  const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
+  if (!confirm(mision ? `Misión Tek: ${nombre}. Ruperta te saca del inventario 10 corazones de Giganotosaurio, 10 tortas de vegetales y 20 cecinas de carne prime, y te cobra ${precio} AC. ¿Dale?` : `¿Comprar ${nombre} por ${precio} AC?`)) return;
+  show('🧵 Ruperta está cosiendo...');
+  try { const r = await post('act', { token, cmd: 'ruperta ' + set + ' ' + pieza }); show('🧵 ' + (r.error || (r.replies || []).join(' '))); setTimeout(() => { loadMe(); }, 800); }
+  catch { show('No se pudo conectar con el server.'); }
 }
 function estelitaData() { return lastData?.estelita || { pack: 10, precio: 30, tipos: [] }; }
 function estelitaAbrir(sfx) {
@@ -3293,7 +3330,7 @@ const ropaIcon = x => { const n = x.n.toLowerCase(); if (x.cat === 'Disfraz de d
     : /shield/.test(n) ? '🛡️' : /shirt|chest|torso|jacket|coat|vest|top/.test(n) ? '👕' : x.cat === 'Armadura' ? '🛡️' : '✨'; };
 const ropaColor = x => ({ "Bob's Tall Tales": '255,170,60', 'Lost Colony': '90,200,255', 'Astraeos': '190,120,255', 'Pack premium': '255,90,140' })[x.dlc] || (x.cat === 'Armadura' ? '120,200,120' : x.cat === 'Disfraz de dino' ? '46,204,113' : '232,79,140');
 function renderRopa() {
-  const L0 = window.ROPA_ASA || [], q = $('ropaQ').value.trim().toLowerCase(), c = $('ropaCat').value, d = $('ropaDlc').value;
+  const L0 = (window.ROPA_ASA || []).filter(x => x.img && x.cat !== 'Armadura'), q = $('ropaQ').value.trim().toLowerCase(), c = $('ropaCat').value, d = $('ropaDlc').value;
   const L = L0.filter(x => (!q || x.n.toLowerCase().includes(q) || (x.dlc || '').toLowerCase().includes(q)) && (!c || x.cat === c) && (!d || (d === '-' ? !x.dlc : x.dlc === d)));
   $('ropaCount').textContent = `${L.length} de ${L0.length} prendas`;
   $('ropaList').innerHTML = L.slice(0, 300).map(x => `<div class="ropa-card" style="--rc:${ropaColor(x)}"><div class="ri">${x.img ? `<img src="img/ropa/${x.id}.png" alt="" loading="lazy">` : `<span class="rph">${ropaIcon(x)}</span>`}</div><b>${esc(x.n)}</b>
@@ -4485,7 +4522,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612141130';
+const WEB_VERSION = '202612141230';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
