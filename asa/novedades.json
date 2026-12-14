@@ -1,6 +1,22 @@
 [
  {
   "fecha": "2026-12-14",
+  "titulo": "💬 CONSULTAS con los admins, 🦜 el Loro Argento y la Navidad en marcha",
+  "nuevo": [
+   "💬 CONSULTAS: en Inicio (y arriba, al lado de Mi cuenta) hay un botón para escribirle a AdminMauri o AdminKaro. Se abre un chat privado: lo que escribís queda solo en la página, no se publica en Discord ni en el juego.",
+   "🔔 Campanita con el número de mensajes sin leer: les llega a los admins cuando escribís y a vos cuando te responden. Cuando el tema se resuelve, el admin lo marca como solucionado y queda en tu historial (acuse) abajo.",
+   "🏆 Nuevo ranking: \"Más consultaron\", en la sección de rankings de Jugadores.",
+   "🦜 EL LORO ARGENTO: un loro salvaje sale una vez por día, de 12 a 23 hs, en una islita de Ragnarok. Sale un cartel gigante con las coordenadas. Para tamearlo tenés que ir vestido todo de cuero (5 piezas), dormirlo y estar a 2 metros con 1 carne de cordero cocinada y 300 AC. Si te acercás sin el cuero, se escapa.",
+   "🗣️ Ya tameado, cuando estás a 2 metros te pregunta qué decir: escribís /lorodice y el loro lo grita en el chat de todos.",
+   "📜 Petero Mache (/petero, y su tarjeta en El Pueblo) te cuenta la historia y qué tenés que hacer. Aceptá la misión con el botón antes de ir.",
+   "🎄 NAVIDAD ARGENTA ACTIVA hasta el 6/1: regalos de Papá Noel todos los días, calendario, arbolito, el Grinch, renos, x15 en las fiestas, concurso y amigo invisible. Mirá la pestaña Navidad."
+  ],
+  "arreglado": [
+   "🔧 Seguimos ajustando el server todos los días: spawns, eventos y la página. Si ves algo raro, mandá una consulta con el botón nuevo."
+  ]
+ },
+ {
+  "fecha": "2026-12-14",
   "titulo": "🍄 Llegó ESTELITA al pueblo: flores raras, hongos y semillas",
   "nuevo": [
    "🌸 Estelita vende flores raras, hongos de todos los tipos (raro, común, acuático, acerbo y áurico) y semillas de Planta X, Y y Z. Todo en paquetes de 10 por 30 AC.",
