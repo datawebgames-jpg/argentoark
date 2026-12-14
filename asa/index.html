@@ -2135,14 +2135,20 @@ function estelitaAbrir(sfx) {
   const E = estelitaData();
   if (!E.tipos.length) { box.innerHTML = '<div class="card"><p class="small mut" style="margin:0">Estelita está acomodando el puesto, probá en un ratito.</p></div>'; box.style.display = ''; return; }
   box.innerHTML = `<div class="card" style="border-color:#9eff66"><p class="small" style="margin:0 0 10px">🍄 <i>"Hola corazón... ¿qué andás buscando hoy? Todo de a 10, a ${E.precio} AC."</i></p>
+    <div class="estGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0 0 10px">${E.tipos.map((t, i) => `<button type="button" class="estItem" data-n="${i + 1}" onclick="estelitaSel(this,'${sfx}')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid ${i ? 'transparent' : '#9eff66'};background:rgba(255,255,255,.05);color:inherit;cursor:pointer"><img src="img/estelita/${t[2]}.png" alt="" style="width:48px;height:48px;object-fit:contain" onerror="this.style.visibility='hidden'"><span class="small" style="line-height:1.1">${esc(t[0])}</span></button>`).join('')}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:0 0 8px">
-      <label class="small">Qué querés<br><select class="estTipo" style="min-width:200px">${E.tipos.map((t, i) => `<option value="${i + 1}">${t[1]} ${esc(t[0])}</option>`).join('')}</select></label>
+      <input type="hidden" class="estTipo" value="1">
       <label class="small">Cantidad<br><input class="estCant" type="number" min="10" step="10" value="10" style="width:90px" oninput="estelitaTotal('${sfx}')"></label>
       <b class="estTotal" style="padding:6px 0">${E.precio} AC</b>
       <button class="b2 p" style="background:#9eff66;color:#173a06" onclick="estelitaComprar('${sfx}')">🍄 Comprar</button>
     </div><p class="small estRes" style="margin:0"></p>
     <p class="mut small" style="margin:10px 0 0">De a 10 (paquete de 10 = ${E.precio} AC). Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario.</p></div>`;
   box.style.display = '';
+}
+function estelitaSel(el, sfx) {
+  const box = document.getElementById('estelitaBox' + sfx); if (!box) return;
+  box.querySelectorAll('.estItem').forEach(b => b.style.borderColor = 'transparent'); el.style.borderColor = '#9eff66';
+  box.querySelector('.estTipo').value = el.dataset.n;
 }
 function estelitaTotal(sfx) {
   const box = document.getElementById('estelitaBox' + sfx); if (!box) return;
@@ -4479,7 +4485,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612141100';
+const WEB_VERSION = '202612141130';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
