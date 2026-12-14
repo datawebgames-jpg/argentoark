@@ -1041,28 +1041,6 @@ nav.topbar .logo{margin-right:auto}
   <div id="bancoBoxT" style="display:none;margin:-6px 0 14px"></div>
   <p class="sub">Elegí qué querés ver. Todo se puede mirar; <b>para comprar o vender tenés que vincular tu cuenta</b>.</p>
 
-<div id="armadurasBox" class="card" style="border-color:#95a5a6;margin:12px 0">
-    <h3 style="margin:0 0 6px">🛡️ Armaduras</h3>
-    <p class="small mut" style="margin:0 0 12px">Casco, pechera, guantes, pantalón y botas. <b>Cada pieza sale con su propia calidad</b> (de aprendiz a ascendente: ninguna es igual) y el set viene <b>pintado con colores al azar</b>. Los planos nunca son comunes. Tenés que estar conectado: llega solo a tu inventario.</p>
-    <div class="arma-grid">
-      <div class="arma-card" style="background:linear-gradient(160deg,#5d6d7e,#2c3e50)">
-        <div class="arma-ico">⚙️</div><b class="arma-nom">Metal</b><span class="arma-desc">La más resistente al daño</span>
-        <button class="arma-btn" onclick="comprarArma('metal','set',this)"><b>Set completo</b><span>1.000 AC · colores al azar</span></button>
-        <button class="arma-btn plano" onclick="comprarArma('metal','plano',this)"><b>5 planos</b><span>1.000 ACT · calidad oficial o mejor</span></button>
-      </div>
-      <div class="arma-card" style="background:linear-gradient(160deg,#2471a3,#1b2631)">
-        <div class="arma-ico">🛡️</div><b class="arma-nom">Antidisturbios</b><span class="arma-desc">Ideal contra armas de fuego</span>
-        <button class="arma-btn" onclick="comprarArma('antidisturbio','set',this)"><b>Set completo</b><span>1.000 AC · colores al azar</span></button>
-        <button class="arma-btn plano" onclick="comprarArma('antidisturbio','plano',this)"><b>5 planos</b><span>1.000 ACT · calidad oficial o mejor</span></button>
-      </div>
-      <div class="arma-card" style="background:linear-gradient(160deg,#a04000,#4a235a)">
-        <div class="arma-ico">🐻</div><b class="arma-nom">Pelaje</b><span class="arma-desc">Para el frío y la nieve</span>
-        <button class="arma-btn" onclick="comprarArma('pelaje','set',this)"><b>Set completo</b><span>1.000 AC · colores al azar</span></button>
-        <button class="arma-btn plano" onclick="comprarArma('pelaje','plano',this)"><b>5 planos</b><span>1.000 ACT · calidad oficial o mejor</span></button>
-      </div>
-    </div>
-    <p id="armaMsg" class="small" style="margin:8px 0 0"></p>
-  </div>
   <div id="tiendaLogin" class="need-link">
     <div class="nl-ico">🔒</div>
     <div><b>Para comprar tenés que vincular tu cuenta</b><br><span class="small">Es una sola vez y tarda 1 minuto: en el juego escribí <code>/vincular</code>, te llega un código de 6 letras y lo ponés en Mi cuenta.</span></div>
@@ -1305,7 +1283,7 @@ nav.topbar .logo{margin-right:auto}
   <div class="card" style="margin:0 0 14px;border-color:#ffb066"><h3 style="margin:0 0 6px;color:#ffc58a">🧵 La historia de Ruperta</h3>
     <p class="small" style="margin:0 0 6px">Ruperta llegó al pueblo con una máquina de coser a pedal atada arriba de un Paracer y un gorro de lana que no se saca ni para dormir. Dice que aprendió a coser con su abuela en las islas del sur, cosiendo pieles de Mamut a la luz de una antorcha mientras afuera rugían los Rex.</p>
     <p class="small" style="margin:0 0 6px">Hoy le hace la ropa a todo el pueblo: el delantal de Doña Rosa, la sotana de Sor Clementina, el uniforme del Sargento Ledesma y hasta el poncho de Estelita, aunque se queja de que siempre se lo devuelve con olor raro. Cose de todo: <b>tela, cuero, pelaje, quitina, metal, ghillie, trajes de buceo y de peligro</b>, y desde que llegaron los dragones, la <b>armadura dracónica de Dragontopia</b>.</p>
-    <p class="small" style="margin:0 0 6px">La <b>armadura Tek</b> no la vende: la hace por encargo. Para cada pieza te pide <b>10 corazones de Giganotosaurio, 10 tortas de vegetales y 20 cecinas de carne prime</b>, más 250 AC (la pechera 400 AC). "Con eso le doy de comer a la máquina", dice. Nadie le pregunta nada más.</p>
+    <p class="small" style="margin:0 0 6px">La <b>armadura Tek</b> no la vende: la hace por encargo. Para cada pieza te pide <b>10 corazones de Giganotosaurio, 10 tortas de vegetales y 20 cecinas de carne prime</b>, más los AC de cada pieza: casco 300, pechera 700, guantes 250, pantalón 300 y botas 250. O si no, el <b>set Tek completo por 10.000 AC</b>. "Con eso le doy de comer a la máquina", dice. Nadie le pregunta nada más.</p>
     <p class="small mut" style="margin:0"><i>"Un sobreviviente mal vestido es un sobreviviente que no se respeta, ¿me entendés?"</i> · Ruperta</p></div>
   <div class="card juancito-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#5ce6c0;background:linear-gradient(90deg,rgba(92,230,192,.14),rgba(140,90,40,.10));cursor:pointer" onclick="juancitoAbrir()">
     <img src="img/juancito.webp" alt="Juancito, Ministro de Adopción" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;background:radial-gradient(circle,#e8fff8,#5ce6c0);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🍼</div>'" style="width:110px;height:110px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(92,230,192,.45)">
@@ -2152,7 +2130,7 @@ function rupertaAbrir(sfx) {
   if (box.style.display !== 'none') { box.style.display = 'none'; return; }
   const R = rupertaData();
   if (!R.sets.length) { box.innerHTML = '<div class="card"><p class="small mut" style="margin:0">Ruperta está acomodando el puesto, probá en un ratito.</p></div>'; box.style.display = ''; return; }
-  box.innerHTML = '<div class="card" style="border-color:#ffb066"><p class="small" style="margin:0 0 10px">🧵 <i>"¿Qué te hago, corazón? Elegí la pieza y te la mando al inventario."</i></p><p class="small rupRes" style="margin:0 0 10px;font-weight:700"></p>' + R.sets.map(s => `<div style="margin:0 0 14px"><b style="color:#ffc58a">${esc(s.n)}</b> <span class="small mut">${s.nota === 'mision' ? '· MISIÓN: cada pieza pide ' + R.tekPide.map(t => t[1] + ' ' + t[0]).join(', ') + ' + 250 AC (pechera 400 AC)' : s.nota ? '· requiere el DLC ' + esc(s.nota) : '· ' + s.precio + ' AC cada pieza'}</span>
+  box.innerHTML = '<div class="card" style="border-color:#ffb066"><p class="small" style="margin:0 0 10px">🧵 <i>"¿Qué te hago, corazón? Elegí la pieza y te la mando al inventario."</i></p><p class="small rupRes" style="margin:0 0 10px;font-weight:700"></p>' + ((R.completos || []).length ? '<div style="margin:0 0 16px"><b style="color:#ffc58a">⭐ Sets completos</b> <span class="small mut">· las 5 piezas, colores y calidad al azar</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:6px">' + R.completos.map(c => `<button type="button" onclick="rupertaComprar('${sfx}','set','${c.id}','set completo de ${esc(c.n)}',${c.precio},false)" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;border:2px solid rgba(255,176,102,.6);background:rgba(255,176,102,.10);color:inherit;cursor:pointer"><img src="${c.img}" alt="" style="width:60px;height:60px;object-fit:contain"><span class="small" style="line-height:1.1">Set ${esc(c.n)}</span><b class="small" style="color:#ffc58a">${c.precio.toLocaleString('es-AR')} AC</b></button>`).join('') + '</div></div>' : '') + R.sets.map(s => `<div style="margin:0 0 14px"><b style="color:#ffc58a">${esc(s.n)}</b> <span class="small mut">${s.nota === 'mision' ? '· MISIÓN: cada pieza pide ' + R.tekPide.map(t => t[1] + ' ' + t[0]).join(', ') + ' + los AC de la pieza' : s.nota ? '· requiere el DLC ' + esc(s.nota) : '· ' + s.precio + ' AC cada pieza'}</span>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px">${s.piezas.map(p => `<button type="button" onclick="rupertaComprar('${sfx}','${s.id}','${p.id}','${esc(p.n)} de ${esc(s.n)}',${p.precio},${s.nota === 'mision'})" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:1px solid rgba(255,176,102,.35);background:rgba(255,255,255,.04);color:inherit;cursor:pointer"><img src="${p.img}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:contain"><span class="small" style="line-height:1.1">${esc(p.n)}</span><b class="small" style="color:#ffc58a">${p.precio} AC</b></button>`).join('')}</div></div>`).join('') + '<p class="mut small" style="margin:6px 0 0">Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario. Para la Tek, llevá las cosas de la misión en tu inventario.</p></div>';
   box.style.display = '';
 }
@@ -4522,7 +4500,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612141230';
+const WEB_VERSION = '202612141300';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -4658,7 +4636,7 @@ body.juego #jg{display:grid;grid-template-columns:220px 1fr;grid-template-rows:a
   const cards = re => [...document.querySelectorAll('.card')].filter(c => re.test(head(c)) && !c.closest('#jg'));
   const SECS = [
     { id: 'inicio', i: '🏠', t: 'Inicio', d: 'Tu resumen y accesos rápidos' },
-    { id: 'armaduras', i: '🛡️', t: 'Armaduras', d: 'Sets completos por 1000 AC y planos por 1000 ACT', move: () => [$('armadurasBox')] },
+    { id: 'armaduras', i: '🧵', t: 'Ruperta: armaduras', d: 'Toda la ropa y armaduras, sets completos y la Tek por misión', move: () => [document.querySelector('#ropaBox .ruperta-c'), $('rupertaBoxT')], open: () => { const b = $('rupertaBoxT'); if (b && b.style.display === 'none') rupertaAbrir('T'); } },
     { id: 'tienda', i: '🛒', t: 'Tienda', d: 'Comprá con AC: llega solo a tu inventario', move: () => [$('mercado')] },
     { id: 'tribu', i: '👥', t: 'Mi tribu', d: 'Chat, teleport a tus compañeros, rangos, misiones, pactos y guerras', login: true, cols: true,
       move: () => [...cards(/Ir a un compa/), ...cards(/Chat de la tribu/), $('tribeSel'), $('peaceBan'), ...cards(/Mensajes de mi tribu|Rangos y pruebas|Misiones de mi tribu|Pactos de no agresi|Guerras de tribus|Protecci.n por ACT|Canal de Discord de la tribu|Permisos para invitar|Unirme a una tribu/)] },
