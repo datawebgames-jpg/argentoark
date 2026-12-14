@@ -1,5 +1,14 @@
 [
   {
+    "fecha": "2026-12-14",
+    "titulo": "ArgentoPro pasa a ser un server PvE",
+    "nuevo": [
+      "🕊️ Se terminó el PvP: el server es PvE todo el día. Nadie te puede matar ni romper tu base, y se terminaron los horarios de PvP y los asedios.",
+      "🏚️ Única excepción: la tribu o jugador que no entra a ningún mapa por más de 5 días queda inactivo y su base se puede raidear. Entrar a cualquier mapa reinicia el tiempo.",
+      "⚔️ Las guerras de tribus quedan pausadas mientras el server sea PvE."
+    ]
+  },
+  {
     "fecha": "2026-12-12",
     "titulo": "Tek más barato: Teletransportador y Transmisor con ACT de la tribu",
     "nuevo": [
