@@ -4621,7 +4621,7 @@ function consAviso(quien, txt, id, lado) {
 function consDetectar(r) {
   const lista = [...(r.bandeja || []).map(x => ({ ...x, lado: 'a', quien: x.jugador })), ...(r.mias || []).filter(x => x.estado === 'abierta').map(x => ({ ...x, lado: 'j', quien: x.nombreAdmin }))];
   let primera = !Object.keys(cVistos).length && !cons.estVisto; cons.estVisto = true;
-  for (const x of lista) { const k = x.lado + x.id, antes = cVistos[k] ?? 0; if (!primera && x.nuevos > antes && !(cons.abierto && cons.hilo && cons.hilo.id === x.id)) { consAviso(x.quien, x.ult?.txt, x.id, x.lado); } cVistos[k] = x.nuevos; }
+  for (const x of lista) { const k = x.lado + x.id, antes = cVistos[k] ?? 0; if (x.nuevos > antes && !(cons.abierto && cons.hilo && cons.hilo.id === x.id)) { consAviso(x.quien, x.ult?.txt, x.id, x.lado); } cVistos[k] = x.nuevos; }
 }
 function consBadge(n) { return n > 0 ? `<span style="background:#e74c3c;color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:1px 7px;margin-left:6px">${n}</span>` : ''; }
 async function consRefrescar(mudo) {
@@ -4715,7 +4715,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612151600';
+const WEB_VERSION = '202612151548';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
