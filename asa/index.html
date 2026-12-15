@@ -4597,14 +4597,21 @@ async function consPost(data) { const id = consIdent(); if (!id) return { error:
 let cAudio = null, cVozOk = false, cVistos = {};
 function consDesbloquear() { try { cAudio = cAudio || new (window.AudioContext || window.webkitAudioContext)(); cAudio.resume(); } catch { } try { if (!cVozOk && window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); cVozOk = true; } } catch { } }
 document.addEventListener('click', consDesbloquear); document.addEventListener('keydown', consDesbloquear);
+const CCFG = 'argentoasa_cons_cfg';
+const consCfg = () => { let c = {}; try { c = JSON.parse(lsGet(CCFG) || '{}'); } catch { } return { timbre: c.timbre !== false, aviso: c.aviso !== false, leer: !!c.leer, popup: c.popup !== false }; };
+function consCfgSet(k, v) { const c = consCfg(); c[k] = v; lsSet(CCFG, JSON.stringify(c)); }
+function consProbar() { consDesbloquear(); const c = consCfg(); if (c.timbre) consTimbre(); const y = cons.est?.apodo || 'Hola'; if (c.aviso || c.leer) consHablar(c.leer ? `${y}, tenés un mensaje de Pepe: hola, necesito ayuda con mi cuenta` : `${y}, tenés un mensaje de Pepe`); }
 function consTimbre() {
   try { const c = cAudio; if (!c) return; [[880, 0], [659, 0.45], [880, 0.9], [659, 1.35]].forEach(([f, t]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, c.currentTime + t); g.gain.exponentialRampToValueAtTime(0.5, c.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t + 0.6); o.connect(g); g.connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + 0.65); }); } catch { }
 }
 function consHablar(txt) { try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(txt); u.lang = 'es-AR'; u.rate = 0.95; const v = speechSynthesis.getVoices().find(x => /^es/i.test(x.lang)); if (v) u.voice = v; setTimeout(() => speechSynthesis.speak(u), 1700); } catch { } }
 function consAviso(quien, txt, id, lado) {
-  consTimbre();
+  const cfg = consCfg();
+  if (cfg.timbre) consTimbre();
   const e = cons.est; const yo = e?.apodo;
-  consHablar(lado === 'a' ? `${yo || 'Hola'}, tenés un mensaje de ${quien}` : `${quien} te respondió tu consulta`);
+  if (cfg.leer) consHablar(lado === 'a' ? `${yo || 'Hola'}, tenés un mensaje de ${quien}: ${txt || ''}` : `${quien} te respondió: ${txt || ''}`);
+  else if (cfg.aviso) consHablar(lado === 'a' ? `${yo || 'Hola'}, tenés un mensaje de ${quien}` : `${quien} te respondió tu consulta`);
+  if (!cfg.popup) return;
   let t = $('consToast'); if (!t) { t = document.createElement('div'); t.id = 'consToast'; t.style.cssText = 'position:fixed;top:64px;right:14px;z-index:9998;max-width:320px;background:#12263d;border:2px solid #3498db;border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 0 30px rgba(52,152,219,.6);cursor:pointer;animation:agFade .3s'; document.body.appendChild(t); }
   t.innerHTML = `<b>💬 Mensaje nuevo de ${esc(quien)}</b><div class="small" style="margin-top:4px;color:#cfe3ff">${esc((txt || '').slice(0, 90))}</div><div class="small" style="margin-top:4px;color:#8ccbff">Tocá para abrir</div>`;
   t.style.display = ''; t.onclick = () => { t.style.display = 'none'; cons.abierto = true; if (location.hash !== '#inicio') location.hash = '#inicio'; if (id) (lado === 'a' ? consVer(id) : consVer(id)); else consRender(); setTimeout(() => $('iniCons')?.scrollIntoView({ behavior: 'smooth' }), 150); };
@@ -4652,6 +4659,7 @@ function consRender() {
   if (cons.abierto) {
     if (!logged) h += '<p class="mut" style="margin:10px 0">Entrá a <a href="#cuenta">Mi cuenta</a> para escribirle a los admins.</p>';
     else {
+      { const c = consCfg(); h += `<details style="margin:8px 0"><summary class="small" style="cursor:pointer">⚙️ Avisos y lectura de mensajes</summary><div class="card" style="margin-top:6px;line-height:2"><label><input type="checkbox" ${c.timbre ? 'checked' : ''} onchange="consCfgSet('timbre',this.checked)"> 🔔 Sonar el timbre</label><br><label><input type="checkbox" ${c.aviso ? 'checked' : ''} onchange="consCfgSet('aviso',this.checked)"> 🗣️ Avisar con voz quién me escribió</label><br><label><input type="checkbox" ${c.leer ? 'checked' : ''} onchange="consCfgSet('leer',this.checked)"> 📖 Leerme el mensaje completo en voz alta</label><br><label><input type="checkbox" ${c.popup ? 'checked' : ''} onchange="consCfgSet('popup',this.checked)"> 💬 Mostrar el cartelito</label><br><button class="b2" onclick="consProbar()">▶️ Probar</button></div></details>`; }
       if (invitado) h += `<div class="card" style="margin:10px 0;border-color:#f1c40f"><b>Tu nombre</b> <span class="small mut">(obligatorio para escribir; con la cuenta vinculada se usa tu personaje)</span><br><input id="consNom" maxlength="24" placeholder="Ej: Juan" value="${esc(lsGet(CNOM))}" style="margin-top:6px;width:min(280px,100%)" oninput="lsSet(CNOM, this.value.trim())"></div>`;
       h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">' + e.admins.map(a => `<button class="${cons.admin === a.id && !cons.ver ? '' : 'b2'}" onclick="consElegir('${a.id}')" style="font-size:16px;padding:10px 18px">👤 ${esc(a.nombre)}${consBadge(a.nuevos)}</button>`).join('') + '</div>';
       if (cons.admin || cons.hilo) h += consChat();
@@ -4676,7 +4684,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612150109';
+const WEB_VERSION = '202612150111';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
