@@ -1228,6 +1228,7 @@ nav.topbar .logo{margin-right:auto}
 <section id="entrar" data-tab="info"><div class="wrap">
   <h2>Cómo entrar</h2>
   <p class="sub">Necesitás ARK: Survival Evolved en Steam. No hace falta ningún DLC pago.</p>
+  <div class="card" style="margin:0 0 14px;padding:8px;border-color:var(--acc2)"><a href="img/como-entrar-asa.webp" target="_blank" rel="noopener"><img src="img/como-entrar-asa.webp" alt="Cómo entrar a ArgentoPro ASA paso a paso en el buscador" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></a><p class="small mut" style="margin:6px 0 0;text-align:center">Tocá la imagen para verla grande.</p></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
     <div class="card" style="grid-column:1/-1;border-color:var(--acc2)"><h3 style="font-size:22px;margin-bottom:6px">🌐 Entrar con la IP</h3>
       <p class="small" style="margin:0 0 10px">¿No encontrás el server en la lista? A veces ARK no lo muestra aunque esté prendido. Tocá <b>▶ Entrar con un clic</b> (Steam abre ARK y entra solo) o, si no te anda, entrá directo: abrí ARK, en el menú principal tocá la tecla <b>Tab</b> (se abre la consola), escribí el comando del mapa y Enter.</p>
@@ -4614,7 +4615,7 @@ function consAviso(quien, txt, id, lado) {
   if (!cfg.popup) return;
   let t = $('consToast'); if (!t) { t = document.createElement('div'); t.id = 'consToast'; t.style.cssText = 'position:fixed;top:64px;right:14px;z-index:9998;max-width:320px;background:#12263d;border:2px solid #3498db;border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 0 30px rgba(52,152,219,.6);cursor:pointer;animation:agFade .3s'; document.body.appendChild(t); }
   t.innerHTML = `<b>💬 Mensaje nuevo de ${esc(quien)}</b><div class="small" style="margin-top:4px;color:#cfe3ff">${esc((txt || '').slice(0, 90))}</div><div class="small" style="margin-top:4px;color:#8ccbff">Tocá para abrir</div>`;
-  t.style.display = ''; t.onclick = () => { t.style.display = 'none'; cons.abierto = true; if (location.hash !== '#inicio') location.hash = '#inicio'; if (id) (lado === 'a' ? consVer(id) : consVer(id)); else consRender(); setTimeout(() => $('iniCons')?.scrollIntoView({ behavior: 'smooth' }), 150); };
+  t.style.display = ''; t.onclick = () => { t.style.display = 'none'; cons.abierto = true; consDesbloquear(); if (id) consVer(id); else consRender(); };
   clearTimeout(t._h); t._h = setTimeout(() => { t.style.display = 'none'; }, 15000);
 }
 function consDetectar(r) {
@@ -4632,14 +4633,15 @@ async function consRefrescar(mudo) {
   if (cons.hilo && cons.abierto) { const v = await consPost({ action: 'ver', id: cons.hilo.id }); if (v.ok) { const nuevo = v.hilo.msgs.length !== cons.hilo.msgs.length; cons.hilo = v.hilo; if (nuevo) { consRender(); return; } } }
   if (!mudo || r.total !== antes) consRender();
 }
-function consCampana() { cons.abierto = true; if (location.hash !== '#inicio') location.hash = '#inicio'; consRender(); setTimeout(() => $('iniCons')?.scrollIntoView({ behavior: 'smooth' }), 100); }
-function consToggle() { cons.abierto = !cons.abierto; if (!cons.abierto) { cons.hilo = null; cons.admin = null; } consRender(); }
+function consCampana() { cons.abierto = true; consDesbloquear(); consRender(); }
+function consToggle() { cons.abierto = true; consDesbloquear(); consRender(); }
 async function consElegir(k) { cons.admin = k; cons.ver = null; cons.hilo = null; cons.lado = 'j'; if (consIdent()) { const r = await consPost({ action: 'abrir', admin: k }); cons.hilo = r.hilo || null; await consRefrescar(true); } consRender(); }
 async function consVer(id) { const r = await consPost({ action: 'ver', id }); if (r.ok) { cons.hilo = r.hilo; cons.lado = r.lado; cons.admin = r.hilo.admin; await consRefrescar(true); } consRender(); }
 async function consEnviar() {
   const t = $('consTxt'); const txt = t.value.trim(); if (!txt) return;
   if (!getTok()) { const nom = ($('consNom')?.value || lsGet(CNOM) || '').trim(); if (nom.length < 2) { alert('Poné tu nombre antes de escribir (aunque no tengas la cuenta vinculada).'); $('consNom')?.focus(); return; } lsSet(CNOM, nom); consGid(true); consDesbloquear(); }
-  const r = await consPost(cons.hilo ? { action: 'enviar', id: cons.hilo.id, txt } : { action: 'enviar', admin: cons.admin, txt });
+  const dc = $('consDcOn'); const extra = dc ? { avisarDiscord: dc.checked, discord: lsGet('argentoasa_cons_dc_id') } : {};
+  const r = await consPost(cons.hilo ? { action: 'enviar', id: cons.hilo.id, txt, ...extra } : { action: 'enviar', admin: cons.admin, txt, ...extra });
   if (r.error) { alert(r.error); return; }
   cons.hilo = r.hilo; cons.lado = r.lado; await consRefrescar(true); consRender();
 }
@@ -4654,29 +4656,55 @@ function consChat() {
   if (!m) m = '<p class="mut small">Todavía no hay mensajes. Escribí tu consulta abajo.</p>';
   return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>💬 Chat con ${nombre}${cerrada ? ' <span class="mut small">(solucionada)</span>' : ''}</b>${soyA && h && !cerrada ? '<button class="b2" onclick="consCerrar()">✅ Marcar solucionado</button>' : ''}</div><div id="consMsgs" style="max-height:340px;overflow:auto;margin:8px 0">${m}</div>${cerrada ? '' : `<div style="display:flex;gap:6px"><input id="consTxt" maxlength="600" placeholder="Escribí tu mensaje..." style="flex:1" onkeydown="if(event.key==='Enter')consEnviar()"><button onclick="consEnviar()">Enviar</button></div><div class="small" style="margin-top:6px">🌐 Traducir lo que escribí: <button class="b2" style="padding:3px 9px" onclick="consTradTxt('pt')">🇧🇷 a portugués</button> <button class="b2" style="padding:3px 9px" onclick="consTradTxt('en')">🇬🇧 a inglés</button> <button class="b2" style="padding:3px 9px" onclick="consTradTxt('es')">a castellano</button></div>`}</div>`;
 }
+function consModal() {
+  let o = $('consOv'); if (o) return o;
+  const st = document.createElement('style');
+  st.textContent = '.cm-ov{position:fixed;inset:0;z-index:9997;background:rgba(3,6,14,.82);display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(3px)}.cm-ov.on{display:flex}.cm-box{width:min(780px,100%);height:min(680px,96vh);background:#0e1626;border:2px solid #3498db;border-radius:16px;box-shadow:0 0 50px rgba(52,152,219,.45);display:flex;flex-direction:column;overflow:hidden;color:#eaf3ff}.cm-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#12263d;border-bottom:1px solid #2a4a6d}.cm-h b{flex:1;font-size:18px}.cm-h button{background:#10182b;border:1px solid #3498db;color:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px}.cm-tabs{display:flex;gap:6px;padding:8px 10px;flex-wrap:wrap;border-bottom:1px solid #1d2f48}.cm-tabs button{background:#16233a;border:1px solid #2a4a6d;color:#cfe3ff;border-radius:20px;padding:5px 12px;cursor:pointer}.cm-tabs button.on{background:#2471a3;color:#fff;border-color:#8ccbff}.cm-body{flex:1;overflow:auto;padding:10px 12px}.cm-it{display:flex;gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid #1d2f48;cursor:pointer;border-radius:8px}.cm-it:hover{background:#16233a}.cm-it.nuevo{background:rgba(231,76,60,.12);border-left:3px solid #e74c3c}@media(max-width:560px){.cm-ov{padding:0}.cm-box{height:100vh;border-radius:0}}';
+  document.head.appendChild(st);
+  o = document.createElement('div'); o.id = 'consOv'; o.className = 'cm-ov'; o.onclick = e => { if (e.target === o) consCerrarModal(); };
+  o.innerHTML = '<div class="cm-box"><div class="cm-h"><b>💬 Consultas</b><button id="cmMute" onclick="consMute()" title="Sonido">🔊</button><button onclick="consCfgToggle()" title="Avisos y lectura">⚙️</button><button onclick="consCerrarModal()" aria-label="Cerrar">✕</button></div><div id="cmCfg" style="display:none;padding:8px 12px;border-bottom:1px solid #1d2f48"></div><div class="cm-tabs" id="cmTabs"></div><div class="cm-body" id="consBody"></div></div>';
+  document.body.appendChild(o); return o;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('consOv')?.classList.contains('on') && !$('agOv')?.classList.contains('on')) { if (cons.hilo || cons.admin) { cons.hilo = null; cons.admin = null; consRender(); } else consCerrarModal(); } });
+function consCerrarModal() { cons.abierto = false; cons.hilo = null; cons.admin = null; consRender(); }
+function consMute() { const c = consCfg(); const silencio = c.timbre || c.aviso || c.leer; consCfgSet('timbre', !silencio); consCfgSet('aviso', !silencio); if (silencio) consCfgSet('leer', false); consDesbloquear(); consRender(); }
+let cCfgAbierto = false; function consCfgToggle() { cCfgAbierto = !cCfgAbierto; consRender(); }
+function consTab(t) { cons.tab = t; cons.hilo = null; cons.admin = null; consRender(); }
+function consFila(x, tipo) {
+  const nuevo = x.nuevos > 0, quien = tipo === 'a' ? x.jugador : 'con ' + (x.nombreAdmin || '');
+  return `<div class="cm-it ${nuevo ? 'nuevo' : ''}" onclick="consVer(${x.id})"><span>${x.estado === 'solucionada' ? '✅' : nuevo ? '🔴' : '⚪'}</span><div style="flex:1;min-width:0"><b>${esc(quien)}</b> <span class="small mut">· ${x.n} mensaje${x.n === 1 ? '' : 's'} · ${cFecha(x.estado === 'solucionada' ? x.cerrada : (x.ult?.t || x.creada))}</span><div class="small" style="color:#a9c4e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((x.ult?.quien ? x.ult.quien + ': ' : '') + (x.ult?.txt || ''))}</div></div>${consBadge(x.nuevos)}</div>`;
+}
 function consRender() {
-  const el = $('iniCons'); if (!el) return;
-  const keep = $('consTxt')?.value || '', foco = document.activeElement?.id === 'consTxt';
-  const e = cons.est || { admins: [{ id: 'mauri', nombre: 'AdminMauri', nuevos: 0 }, { id: 'karo', nombre: 'AdminKaro', nuevos: 0 }], mias: [], total: 0 }, logged = true, invitado = !getTok();
-  let h = `<div style="margin:0 0 16px"><button onclick="consToggle()" style="font-size:18px;padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#0b1a2a,#123a5c);border:2px solid #3498db;color:#fff;border-radius:14px;cursor:pointer">💬 CONSULTAS${consBadge(cons.est?.total || 0)}</button>`;
-  if (cons.abierto) {
-    if (!logged) h += '<p class="mut" style="margin:10px 0">Entrá a <a href="#cuenta">Mi cuenta</a> para escribirle a los admins.</p>';
-    else {
-      { const c = consCfg(); h += `<details style="margin:8px 0"><summary class="small" style="cursor:pointer">⚙️ Avisos y lectura de mensajes</summary><div class="card" style="margin-top:6px;line-height:2"><label><input type="checkbox" ${c.timbre ? 'checked' : ''} onchange="consCfgSet('timbre',this.checked)"> 🔔 Sonar el timbre</label><br><label><input type="checkbox" ${c.aviso ? 'checked' : ''} onchange="consCfgSet('aviso',this.checked)"> 🗣️ Avisar con voz quién me escribió</label><br><label><input type="checkbox" ${c.leer ? 'checked' : ''} onchange="consCfgSet('leer',this.checked)"> 📖 Leerme el mensaje completo en voz alta</label><br><label><input type="checkbox" ${c.popup ? 'checked' : ''} onchange="consCfgSet('popup',this.checked)"> 💬 Mostrar el cartelito</label><br><button class="b2" onclick="consProbar()">▶️ Probar</button></div></details>`; }
-      if (invitado) h += `<div class="card" style="margin:10px 0;border-color:#f1c40f"><b>Tu nombre</b> <span class="small mut">(obligatorio para escribir; con la cuenta vinculada se usa tu personaje)</span><br><input id="consNom" maxlength="24" placeholder="Ej: Juan" value="${esc(lsGet(CNOM))}" style="margin-top:6px;width:min(280px,100%)" oninput="lsSet(CNOM, this.value.trim())"></div>`;
-      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">' + e.admins.map(a => `<button class="${cons.admin === a.id && !cons.ver ? '' : 'b2'}" onclick="consElegir('${a.id}')" style="font-size:16px;padding:10px 18px">👤 ${esc(a.nombre)}${consBadge(a.nuevos)}</button>`).join('') + '</div>';
-      if (cons.admin || cons.hilo) h += consChat();
-      const cerradas = e.mias.filter(x => x.estado === 'solucionada');
-      if (e.esAdmin) {
-        h += `<div class="card" style="margin-top:12px;border-color:#f1c40f"><h3 style="margin:0 0 6px">📥 Bandeja de ${esc(e.nombreAdmin)} ${consBadge(e.noLeidosA)}</h3>` + (e.bandeja.length ? e.bandeja.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">${x.nuevos ? '🔴' : '⚪'} <b>${esc(x.jugador)}</b> <span class="mut small">· ${esc((x.ult?.txt || '').slice(0, 60))} · ${cFecha(x.ult?.t || x.creada)}</span>${consBadge(x.nuevos)}</div>`).join('') : '<p class="mut small">No hay consultas abiertas.</p>') + '</div>';
-        h += `<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">🗂️ Acuse: consultas solucionadas</h3>` + (e.acuse.length ? e.acuse.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">✅ <b>${esc(x.jugador)}</b> <span class="mut small">· ${x.n} mensajes · cerrada ${cFecha(x.cerrada)}</span></div>`).join('') : '<p class="mut small">Todavía no cerraste ninguna.</p>') + '</div>';
-      }
-      h += `<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">🗂️ Mis consultas solucionadas</h3>` + (cerradas.length ? cerradas.map(x => `<div class="rk-row" style="cursor:pointer" onclick="consVer(${x.id})">✅ <b>${esc(x.nombreAdmin)}</b> <span class="mut small">· ${x.n} mensajes · cerrada ${cFecha(x.cerrada)}</span></div>`).join('') : '<p class="mut small">Acá quedan tus consultas ya solucionadas.</p>') + '</div>';
-    }
+  const el = $('iniCons'), e = cons.est || { admins: [{ id: 'mauri', nombre: 'AdminMauri', nuevos: 0 }, { id: 'karo', nombre: 'AdminKaro', nuevos: 0 }], mias: [], total: 0 }, invitado = !getTok();
+  if (el) el.innerHTML = `<div style="margin:0 0 16px"><button onclick="consToggle()" style="font-size:18px;padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#0b1a2a,#123a5c);border:2px solid #3498db;color:#fff;border-radius:14px;cursor:pointer">💬 CONSULTAS${consBadge(e.total || 0)}</button></div>`;
+  const ov = consModal(); ov.classList.toggle('on', !!cons.abierto); document.body.style.overflow = cons.abierto ? 'hidden' : (($('agOv')?.classList.contains('on')) ? 'hidden' : '');
+  if (!cons.abierto) return;
+  const c = consCfg(), suena = c.timbre || c.aviso || c.leer;
+  $('cmMute').textContent = suena ? '🔊' : '🔇'; $('cmMute').title = suena ? 'Silenciar' : 'Activar sonido';
+  const cfg = $('cmCfg'); cfg.style.display = cCfgAbierto ? '' : 'none';
+  if (cCfgAbierto) cfg.innerHTML = `<label><input type="checkbox" ${c.timbre ? 'checked' : ''} onchange="consCfgSet('timbre',this.checked)"> 🔔 Timbre</label> &nbsp; <label><input type="checkbox" ${c.aviso ? 'checked' : ''} onchange="consCfgSet('aviso',this.checked)"> 🗣️ Voz: quién escribió</label> &nbsp; <label><input type="checkbox" ${c.leer ? 'checked' : ''} onchange="consCfgSet('leer',this.checked)"> 📖 Leer el mensaje</label> &nbsp; <label><input type="checkbox" ${c.popup ? 'checked' : ''} onchange="consCfgSet('popup',this.checked)"> 💬 Cartelito</label> &nbsp; <button class="b2" onclick="consProbar()">▶️ Probar</button>`;
+  const admin = e.esAdmin, bandeja = e.bandeja || [], acuse = e.acuse || [], mias = e.mias || [];
+  const abiertos = [...bandeja.map(x => ({ x, t: 'a' })), ...mias.filter(x => x.estado === 'abierta').map(x => ({ x, t: 'j' }))];
+  const nuevos = abiertos.filter(o => o.x.nuevos > 0), resueltos = [...acuse.map(x => ({ x, t: 'a' })), ...mias.filter(x => x.estado === 'solucionada').map(x => ({ x, t: 'j' }))];
+  cons.tab = cons.tab || (nuevos.length ? 'nuevos' : 'abiertos');
+  $('cmTabs').innerHTML = [['nuevos', '🆕 Nuevos', nuevos.length], ['abiertos', '📂 Abiertos', abiertos.length], ['resueltos', '✅ Resueltos', resueltos.length]].map(([k, l, n]) => `<button class="${cons.tab === k && !cons.hilo && !cons.admin ? 'on' : ''}" onclick="consTab('${k}')">${l} (${n})</button>`).join('') + (cons.hilo || cons.admin ? '<button onclick="consTab(cons.tab)">← Volver a la lista</button>' : '');
+  const body = $('consBody'), keep = $('consTxt')?.value || '', foco = document.activeElement?.id === 'consTxt';
+  let h = '';
+  if (cons.hilo || cons.admin) h = consChat() + consDiscordBox();
+  else {
+    h += '<div style="margin:0 0 8px"><span class="small mut">Escribirle a:</span> ' + e.admins.map(a => `<button class="b2" onclick="consElegir('${a.id}')" style="margin:2px 4px;padding:8px 14px">👤 ${esc(a.nombre)}${consBadge(a.nuevos)}</button>`).join('') + '</div>';
+    if (invitado) h += `<div class="card" style="margin:8px 0;border-color:#f1c40f"><b>Tu nombre</b> <span class="small mut">(obligatorio para escribir; con la cuenta vinculada se usa tu personaje)</span><br><input id="consNom" maxlength="24" placeholder="Ej: Juan" value="${esc(lsGet(CNOM))}" style="margin-top:6px;width:min(280px,100%)" oninput="lsSet(CNOM, this.value.trim())"></div>`;
+    const L = cons.tab === 'nuevos' ? nuevos : cons.tab === 'abiertos' ? abiertos : resueltos;
+    h += L.length ? L.map(o => consFila(o.x, o.t)).join('') : `<p class="mut" style="margin:16px 4px">${cons.tab === 'nuevos' ? 'No tenés mensajes nuevos. 🎉' : cons.tab === 'abiertos' ? 'No hay consultas abiertas. Elegí un admin arriba para escribir.' : 'Todavía no hay consultas resueltas. Acá queda el acuse de las que se solucionan.'}</p>`;
   }
-  el.innerHTML = h + '</div>';
-  const ms = $('consMsgs'); if (ms) ms.scrollTop = ms.scrollHeight;
+  body.innerHTML = h; const ms = $('consMsgs'); if (ms) ms.scrollTop = ms.scrollHeight;
   const tx = $('consTxt'); if (tx && keep) { tx.value = keep; if (foco) tx.focus(); }
+}
+function consDiscordBox() {
+  if (cons.hilo && cons.hilo.estado === 'solucionada') return '';
+  const j = cons.lado !== 'a'; if (!j) return '';
+  const on = cons.hilo?.avisaDiscord ?? (lsGet('argentoasa_cons_dc_on') === '1'), id = lsGet('argentoasa_cons_dc_id');
+  return `<div class="card" style="margin-top:8px"><label><input type="checkbox" id="consDcOn" ${on ? 'checked' : ''} onchange="lsSet('argentoasa_cons_dc_on',this.checked?'1':'0');$('consDcBox').style.display=this.checked?'':'none'"> 📩 Avisarme también por Discord (mensaje privado)</label><div id="consDcBox" style="display:${on ? '' : 'none'};margin-top:6px"><input id="consDcId" inputmode="numeric" maxlength="20" placeholder="Tu ID de Discord (solo números)" value="${esc(id)}" style="width:min(300px,100%)" oninput="lsSet('argentoasa_cons_dc_id',this.value.replace(/\\D/g,''))"><div class="small mut" style="margin-top:4px">Solo te llega un mensaje directo cuando un admin te responde. Nunca se muestra a nadie. Tu ID: en Discord, Ajustes → Avanzado → Modo desarrollador, y con clic derecho en tu perfil → Copiar ID.</div></div></div>`;
 }
 consRender(); consRefrescar(false);
 setInterval(() => { if (!document.hidden && consIdent()) consRefrescar(true); }, 10000);
@@ -4687,7 +4715,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612150114';
+const WEB_VERSION = '202612151600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
