@@ -4644,12 +4644,15 @@ async function consEnviar() {
   cons.hilo = r.hilo; cons.lado = r.lado; await consRefrescar(true); consRender();
 }
 async function consCerrar() { if (!cons.hilo || !confirm('¿Marcar esta consulta como solucionada? Pasa al historial.')) return; const r = await consPost({ action: 'cerrar', id: cons.hilo.id }); if (r.error) alert(r.error); cons.hilo = null; await consRefrescar(true); consRender(); }
+async function consTraducir(texto, a) { const id = consIdent() || {}; try { const r = await post('traducir', { ...id, texto, a }); return r.ok ? r.texto : ('(' + (r.error || 'no se pudo traducir') + ')'); } catch { return '(no se pudo conectar)'; } }
+async function consTrad(ix, a) { const m = cons.hilo?.msgs?.[ix], el = $('ctr' + ix); if (!m || !el) return false; el.textContent = '⏳ traduciendo...'; el.textContent = '🌐 ' + await consTraducir(m.txt, a); return false; }
+async function consTradTxt(a) { const t = $('consTxt'); if (!t || !t.value.trim()) return; const orig = t.value; t.disabled = true; t.value = '⏳ traduciendo...'; const r = await consTraducir(orig, a); t.disabled = false; t.value = r.startsWith('(') ? orig : r; if (r.startsWith('(')) alert(r); t.focus(); }
 function consChat() {
   const h = cons.hilo, cerrada = h && h.estado === 'solucionada', soyA = cons.lado === 'a';
   const nombre = soyA ? esc(h.jugador) : esc(h?.nombreAdmin || cons.est?.admins.find(a => a.id === cons.admin)?.nombre || '');
-  let m = (h ? h.msgs : []).map(x => { const mio = (x.de === 'a') === soyA; return `<div style="display:flex;justify-content:${mio ? 'flex-end' : 'flex-start'};margin:5px 0"><div style="max-width:80%;padding:7px 11px;border-radius:12px;background:${mio ? '#1f5f3a' : '#2a2f3a'}"><div class="small mut" style="font-size:11px">${esc(x.quien)} · ${cFecha(x.t)}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(x.txt)}</div></div></div>`; }).join('');
+  let m = (h ? h.msgs : []).map((x, ix) => { const mio = (x.de === 'a') === soyA; return `<div style="display:flex;justify-content:${mio ? 'flex-end' : 'flex-start'};margin:5px 0"><div style="max-width:80%;padding:7px 11px;border-radius:12px;background:${mio ? '#1f5f3a' : '#2a2f3a'}"><div class="small mut" style="font-size:11px">${esc(x.quien)} · ${cFecha(x.t)}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(x.txt)}</div><div class="small" style="margin-top:3px;opacity:.85">🌐 <a href="#" onclick="return consTrad(${ix},'es')">ES</a> · <a href="#" onclick="return consTrad(${ix},'pt')">🇧🇷 PT</a> · <a href="#" onclick="return consTrad(${ix},'en')">🇬🇧 EN</a></div><div class="small" id="ctr${ix}" style="color:#9fe3ff;white-space:pre-wrap"></div></div></div>`; }).join('');
   if (!m) m = '<p class="mut small">Todavía no hay mensajes. Escribí tu consulta abajo.</p>';
-  return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>💬 Chat con ${nombre}${cerrada ? ' <span class="mut small">(solucionada)</span>' : ''}</b>${soyA && h && !cerrada ? '<button class="b2" onclick="consCerrar()">✅ Marcar solucionado</button>' : ''}</div><div id="consMsgs" style="max-height:340px;overflow:auto;margin:8px 0">${m}</div>${cerrada ? '' : `<div style="display:flex;gap:6px"><input id="consTxt" maxlength="600" placeholder="Escribí tu mensaje..." style="flex:1" onkeydown="if(event.key==='Enter')consEnviar()"><button onclick="consEnviar()">Enviar</button></div>`}</div>`;
+  return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>💬 Chat con ${nombre}${cerrada ? ' <span class="mut small">(solucionada)</span>' : ''}</b>${soyA && h && !cerrada ? '<button class="b2" onclick="consCerrar()">✅ Marcar solucionado</button>' : ''}</div><div id="consMsgs" style="max-height:340px;overflow:auto;margin:8px 0">${m}</div>${cerrada ? '' : `<div style="display:flex;gap:6px"><input id="consTxt" maxlength="600" placeholder="Escribí tu mensaje..." style="flex:1" onkeydown="if(event.key==='Enter')consEnviar()"><button onclick="consEnviar()">Enviar</button></div><div class="small" style="margin-top:6px">🌐 Traducir lo que escribí: <button class="b2" style="padding:3px 9px" onclick="consTradTxt('pt')">🇧🇷 a portugués</button> <button class="b2" style="padding:3px 9px" onclick="consTradTxt('en')">🇬🇧 a inglés</button> <button class="b2" style="padding:3px 9px" onclick="consTradTxt('es')">a castellano</button></div>`}</div>`;
 }
 function consRender() {
   const el = $('iniCons'); if (!el) return;
@@ -4684,7 +4687,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612150111';
+const WEB_VERSION = '202612150114';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
