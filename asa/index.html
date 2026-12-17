@@ -1918,6 +1918,33 @@ function renderWallet() {
 // ---------- estadisticas de visitas (solo admin) ----------
 const flag = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(x => 0x1F1E6 + x.charCodeAt(0) - 65)) : '🌐';
 const countryName = c => { if (!/^[A-Z]{2}$/.test(c)) return 'Desconocido'; try { return new Intl.DisplayNames(['es'], { type: 'region' }).of(c); } catch { return c; } };
+const CC_LL = {AR:[-38,-64],UY:[-33,-56],CL:[-33,-71],PY:[-23,-58],BR:[-10,-52],BO:[-17,-65],PE:[-10,-75],CO:[4,-73],VE:[7,-66],EC:[-1.5,-78],MX:[23,-102],US:[39,-98],CA:[56,-106],ES:[40,-4],FR:[46,2],DE:[51,10],IT:[42,12],GB:[54,-2],PT:[39,-8],NL:[52,5],BE:[50.5,4.5],CH:[47,8],AT:[47.5,14],SE:[62,15],NO:[62,10],DK:[56,10],FI:[64,26],PL:[52,19],CZ:[49.8,15.5],RO:[46,25],RU:[60,90],UA:[49,32],TR:[39,35],IL:[31,35],SA:[24,45],AE:[24,54],EG:[26,30],MA:[32,-6],ZA:[-29,24],NG:[9,8],KE:[0,38],IN:[22,79],CN:[35,103],JP:[36,138],KR:[36,128],TH:[15,101],VN:[16,107],ID:[-2,118],PH:[13,122],MY:[4,102],SG:[1.3,103.8],AU:[-25,134],NZ:[-41,174],CR:[10,-84],PA:[9,-80],GT:[15.5,-90.3],CU:[22,-79],DO:[19,-70.5],PR:[18.2,-66.5],HN:[15,-86.5],SV:[13.8,-88.9],NI:[13,-85],IE:[53,-8],GR:[39,22],HU:[47,19],BG:[42.7,25.5],RS:[44,21],HR:[45,15.5],SK:[48.7,19.5],LT:[55.3,23.9],LV:[56.9,24.6],EE:[58.6,25],IS:[65,-18],LU:[49.8,6.1],PK:[30,70],BD:[24,90],IR:[32,53],IQ:[33,44],LB:[33.9,35.9],JO:[31,36],QA:[25.3,51.2],KW:[29.3,47.5],DZ:[28,2],TN:[34,9],GH:[8,-1],ET:[9,39],TW:[23.7,121],HK:[22.3,114.2],JM:[18.1,-77.3],TT:[10.5,-61.3],HT:[19,-72.4]};
+let _landD = null;
+async function landPath() {
+  if (_landD !== null) return _landD;
+  try {
+    const t = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json')).json();
+    const sc = t.transform.scale, tl = t.transform.translate;
+    const arcs = t.arcs.map(a => { let x = 0, y = 0; return a.map(q => { x += q[0]; y += q[1]; return [x * sc[0] + tl[0], y * sc[1] + tl[1]]; }); });
+    const ring = idx => { let pts = []; for (const i of idx) { const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i]; pts = pts.concat(pts.length ? a.slice(1) : a); } return pts; };
+    let d = '';
+    const polys = g => g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [];
+    const geoms = t.objects.land.geometries || [t.objects.land];
+    for (const g of geoms) for (const poly of polys(g)) for (const r of poly) { const pts = ring(r); d += 'M' + pts.map(q => (q[0] + 180).toFixed(1) + ' ' + (90 - q[1]).toFixed(1)).join('L') + 'Z'; }
+    _landD = d;
+  } catch { _landD = ''; }
+  return _landD;
+}
+async function dibujarMapa(countries) {
+  const box = $('visMapa'); if (!box) return;
+  const land = await landPath();
+  const max = Math.max(1, ...countries.map(x => x[1]));
+  let grid = ''; for (let lon = -150; lon <= 150; lon += 30) grid += `<line x1="${lon + 180}" y1="0" x2="${lon + 180}" y2="180" stroke="#16303f" stroke-width=".3"/>`;
+  for (let lat = -60; lat <= 60; lat += 30) grid += `<line x1="0" y1="${90 - lat}" x2="360" y2="${90 - lat}" stroke="#16303f" stroke-width=".3"/>`;
+  const dots = countries.filter(([c]) => CC_LL[c]).map(([c, v]) => { const [la, lo] = CC_LL[c], r = 2.2 + Math.sqrt(v / max) * 7;
+    return `<g><circle cx="${lo + 180}" cy="${90 - la}" r="${r.toFixed(1)}" fill="#ff5a4d" fill-opacity=".55" stroke="#ffb3ab" stroke-width=".4"><title>${flag(c)} ${countryName(c)}: ${v} visitas</title></circle></g>`; }).join('');
+  box.innerHTML = `<svg viewBox="0 20 360 135" style="width:100%;height:auto;display:block">${grid}<path d="${land}" fill="#1d3a4c" stroke="#2f5a73" stroke-width=".3"/>${dots}</svg>`;
+}
 async function loadStats() {
   let r; try { r = await post('stats', { token: getTok(), days: 30 }); } catch { return; }
   if (!r || !r.ok) { $('statsCard').style.display = 'none'; return; }
@@ -1928,6 +1955,7 @@ async function loadStats() {
   const totalC = r.countries.reduce((s, x) => s + x[1], 0) || 1, totalS = r.sources.reduce((s, x) => s + x[1], 0) || 1;
   const rows = (list, total, label) => list.slice(0, 12).map(([k, v]) => `<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:150px">${label(k)}</span><div style="flex:1;background:rgba(255,255,255,.06);border-radius:4px;height:10px"><div style="width:${Math.round(v / total * 100)}%;height:10px;border-radius:4px;background:#9b59b6"></div></div><span style="width:70px;text-align:right">${v} (${Math.round(v / total * 100)}%)</span></div>`).join('') || '<p class="mut">Todavía no hay datos.</p>';
   $('statsBox').innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${box(r.online, 'mirando ahora', '#2ecc71')}${box(r.today.visits, 'visitas hoy')}${box(r.today.uniques, 'personas hoy')}${box(r.total.visits, 'visitas en 30 días')}${box(r.total.uniques, 'personas en 30 días')}</div>
+    <p class="mut" style="margin:0 0 4px">🗺️ De dónde entran (últimos 30 días)</p><div id="visMapa" style="margin-bottom:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1620"></div>
     <p class="mut" style="margin:0 0 4px">Visitas por día (últimos 30 días)</p>
     <div style="display:flex;gap:2px;height:90px;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:4px">${bars}</div>
     <div class="mut" style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:12px"><span>${r.days[0].day.slice(5).split('-').reverse().join('/')}</span><span>hoy</span></div>
@@ -1935,6 +1963,7 @@ async function loadStats() {
       <div><b>🌎 Países</b>${rows(r.countries, totalC, c => flag(c) + ' ' + esc(countryName(c)))}</div>
       <div><b>🔗 De dónde llegan</b>${rows(r.sources, totalS, x => esc(x))}</div></div>
     <p class="mut" style="margin:10px 0 0">Una visita = alguien que abre la página (si vuelve después de 30 minutos cuenta otra). "Personas" = visitantes distintos. No se guardan las IP.</p>`;
+  dibujarMapa(r.countries);
 }
 // aviso de visita: una vez por pestania
 (async () => { try { if (sessionStorage.getItem('argVisit')) return; sessionStorage.setItem('argVisit', '1'); } catch { }
@@ -4715,7 +4744,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612151548';
+const WEB_VERSION = '202612171235';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5280,5 +5309,31 @@ async function impTodos() {
   <div class="ag-in" id="agIn"></div>
   <div class="ag-det" id="agDet" onclick="if(event.target===this)agujoVolver()"></div>
 </div></div>
+<script>
+// (17/12) video de bienvenida: la primera vez que alguien entra a la pagina, lo manda a Navidad
+(function () {
+  let visto = false; try { visto = !!localStorage.getItem('asa_video_navidad'); } catch { }
+  if (visto) return;
+  const marcar = () => { try { localStorage.setItem('asa_video_navidad', '1'); } catch { } };
+  setTimeout(() => {
+    const m = document.createElement('div');
+    m.id = 'videoNavidad';
+    m.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px';
+    m.innerHTML = `<div style="background:#101a14;border:2px solid #2ecc71;border-radius:14px;max-width:760px;width:100%;max-height:96vh;overflow:auto;padding:12px;text-align:center">
+      <h3 style="margin:0 0 8px;color:#ffd27f">🎄 ¡Bienvenido a ArgentoPro! Mirá esto</h3>
+      <video id="vidNav" src="navidad.mp4" controls autoplay muted playsinline preload="auto" style="width:100%;max-height:60vh;border-radius:10px;background:#000"></video>
+      <p class="small" style="margin:6px 0">🔊 Tocá el video para activar el sonido.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" id="vidIr" style="background:#2ecc71;color:#06200f">🎁 Ir a Navidad Argenta</button>
+        <button class="btn sec" id="vidCerrar">Cerrar</button></div></div>`;
+    document.body.appendChild(m);
+    const cerrar = () => { marcar(); const v = document.getElementById('vidNav'); try { v.pause(); } catch { } m.remove(); };
+    document.getElementById('vidCerrar').onclick = cerrar;
+    document.getElementById('vidIr').onclick = () => { cerrar(); location.hash = '#navidad'; };
+    m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+    document.getElementById('vidNav').addEventListener('click', e => { e.target.muted = false; });
+  }, 1200);
+})();
+</script>
 </body>
 </html>
