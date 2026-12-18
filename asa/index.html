@@ -711,7 +711,7 @@ nav.topbar .logo{margin-right:auto}
     <a class="camp-btn" style="--c:155,89,182" href="#cuenta" onclick="return campIr('cuenta', /Buscador de la tribu/, () => typeof findLoad === 'function' && findLoad())"><span>🔎</span>Buscar y trasladar materiales</a>
     <a class="camp-btn" style="--c:46,204,113" href="#cuenta" onclick="return campIr('cuenta', /Fabricar con la tribu/, () => typeof fabLoad === 'function' && fabLoad())"><span>🔨</span>Fabricar con la tribu</a>
     <a class="camp-btn" style="--c:231,76,60" href="#cuenta" onclick="return campIr('cuenta', /Dar de comer/, () => typeof comLoad === 'function' && comLoad())"><span>🍖</span>Dar de comer</a>
-    <a class="camp-btn" style="--c:255,126,182" href="#cuenta" onclick="return campIr('cuenta', /^.{0,3}Impronta/, () => typeof impLoad === 'function' && impLoad())"><span>🍼</span>Impronta de bebés</a>
+    <a class="camp-btn" style="--c:255,126,182" href="#cuenta" onclick="impAbrir();return false"><span>🍼</span>Impronta de bebés</a>
   </div>
 </div></section>
 
@@ -901,7 +901,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#e67e22"><h3 style="font-size:19px;margin-bottom:8px">🔎 Buscador de la tribu</h3><div id="myFind" class="small"><p class="mut" style="margin:0 0 8px">Buscá materiales, monturas, planos y armas en los cajones, forjas, herrerías, fabricadores y dinos de tu tribu. Trasladalos a donde quieras y mirá quién sacó qué.</p><button onclick="findLoad()">Abrir el buscador</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2ecc71"><h3 style="font-size:19px;margin-bottom:8px">🔨 Fabricar con la tribu</h3><div id="myFab" class="small"><p class="mut" style="margin:0 0 8px">Fabricá narcóticos, pólvora, lingotes, carbón, medicina y más con lo que la tribu tiene guardado, sin ir al juego. Necesitás tener construida la estación (mesa de química, forja, fabricador u olla). Elegís de dónde salen los materiales, dónde va lo fabricado y cuánto hacer.</p><button onclick="fabLoad()">Abrir Fabricar</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e74c3c"><h3 style="font-size:19px;margin-bottom:8px">🍖 Dar de comer</h3><div id="myComer" class="small"><p class="mut" style="margin:0 0 8px">Elegí una heladera de la tribu y la comida, y llevala a los comederos o directo al inventario de los bebés que elijas, sin ir al juego.</p><button onclick="comLoad()">Abrir Dar de comer</button></div></div>
-    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="img/impronta.webp" alt="Impronta" style="width:84px;height:84px;object-fit:contain;flex:none"><h3 style="font-size:19px;margin:0">Impronta</h3></div><div class="small"><p class="mut" style="margin:0 0 8px">Mirá qué bebés y juveniles de la tribu piden impronta y dásela desde acá por <b>100 AC</b> cada una: el abrazo o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impAbrir()">🥚 Abrir Impronta</button></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="img/impronta.webp" alt="Impronta" style="width:84px;height:84px;object-fit:contain;flex:none"><h3 style="font-size:19px;margin:0">Impronta <span class="small mut">con Trup3r</span></h3></div><div class="small"><p class="mut" style="margin:0 0 8px">Mirá qué bebés y juveniles de la tribu piden impronta y dásela desde acá por <b>100 AC</b> cada una: el abrazo o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impAbrir()">🥚 Abrir Impronta</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2980b9"><h3 style="font-size:19px;margin-bottom:8px">📍 Ir a un compañero de tribu</h3><div id="myTp" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e84f8c"><img src="img/casamientos.jpg" alt="Casamientos" style="width:100%;border-radius:10px;margin-bottom:8px"><h3 style="font-size:19px;margin-bottom:8px">💍 Casamientos</h3><div id="myCasa" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🦖 Dinos caídos: revivir</h3><div id="myRevivir" class="small"><p class="mut">Cargando...</p></div></div>
@@ -1029,6 +1029,11 @@ nav.topbar .logo{margin-right:auto}
     <img src="img/agujo.webp" alt="Tienda de Agujo" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>💎</div>'" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 16px rgba(140,203,255,.55)">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#a8dcff">Agujo el Destilador</h3><p class="small mut" style="margin:0">Se mete en las cuevas más oscuras de todos los mapas y trae los <b>artefactos</b>. <b>Cada uno 8.000 AC o 3.000 ACT</b>. Tocá para abrir la puerta.</p></div>
     <button class="b2 p" style="flex:none;background:#8ccbff;color:#06243d">💎 Entrar a la tienda de Agujo</button>
+  </div>
+  <div class="card trup3r-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#ff7eb6;background:linear-gradient(90deg,rgba(255,126,182,.14),rgba(90,169,230,.12));cursor:pointer" onclick="impAbrir()">
+    <img src="img/trup3r.webp" alt="Trup3r, el mamador de bebé" style="width:110px;height:146px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(255,126,182,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffb3d9">Trup3r <span class="small" style="color:#e8b0c8">el mamador de bebé</span></h3><p class="small mut" style="margin:0">Cuidador de dinos pequeños. Él te ayuda con tus bebés y juveniles: tocá y te muestra cuáles piden <b>impronta</b>. <b>100 AC</b> cada una.</p></div>
+    <button class="b2 p" style="flex:none;background:#ff7eb6;color:#2a0016">🥚 Hablar con Trup3r</button>
   </div>
   <div class="card estelita-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#9eff66;background:linear-gradient(90deg,rgba(158,255,102,.14),rgba(180,90,255,.10));cursor:pointer" onclick="estelitaAbrir('T')">
     <img src="img/estelita.webp" alt="Tienda de Estelita" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🍄</div>'" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(158,255,102,.45)">
@@ -1259,6 +1264,12 @@ nav.topbar .logo{margin-right:auto}
   <div class="acts" id="mdStats" style="margin:8px 0"></div>
   <div id="mdCont"><p class="mut small">Cargando...</p></div>
   <h2 style="margin-top:28px">🥚 Mis dinos incubando y bebés</h2>
+  <div class="card trup3r-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#ff7eb6;background:linear-gradient(90deg,rgba(255,126,182,.14),rgba(90,169,230,.12));cursor:pointer" onclick="impAbrir()">
+    <img src="img/trup3r.webp" alt="Trup3r, el mamador de bebé" style="width:110px;height:146px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(255,126,182,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffb3d9">Trup3r <span class="small" style="color:#e8b0c8">el mamador de bebé</span></h3><p class="small mut" style="margin:0">Cuidador de dinos pequeños. Él te ayuda con tus bebés y juveniles: tocá y te muestra cuáles piden <b>impronta</b>. <b>100 AC</b> cada una.</p></div>
+    <button class="b2 p" style="flex:none;background:#ff7eb6;color:#2a0016">🥚 Hablar con Trup3r</button>
+  </div>
+
   <p class="sub">Los huevos fecundados de tu tribu (en el piso, en la incubadora o guardados) y los bebés, separados por mapa. Te dice si tienen <b>mutación</b>, en qué estadística y si <b>sirven</b> para criar. La cría está <b>x10</b>.</p>
   <div id="mdCria"><p class="mut small">Cargando...</p></div>
 </div></section>
@@ -1299,6 +1310,12 @@ nav.topbar .logo{margin-right:auto}
     <img src="img/agujo.webp" alt="Tienda de Agujo" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>💎</div>'" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 16px rgba(140,203,255,.55)">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#a8dcff">Agujo el Destilador</h3><p class="small mut" style="margin:0">Se mete en las cuevas más oscuras de todos los mapas y trae los <b>artefactos</b>. <b>Cada uno 8.000 AC o 3.000 ACT</b>. Tocá para abrir la puerta.</p></div>
     <button class="b2 p" style="flex:none;background:#8ccbff;color:#06243d">💎 Entrar a la tienda de Agujo</button>
+  </div>
+  <div class="card trup3r-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#ff7eb6;background:linear-gradient(90deg,rgba(255,126,182,.14),rgba(90,169,230,.12));cursor:pointer" onclick="impAbrir()">
+    <img src="img/trup3r.webp" alt="Trup3r, el mamador de bebé" style="width:110px;height:146px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(255,126,182,.45)">
+    <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ffb3d9">Trup3r <span class="small" style="color:#e8b0c8">el mamador de bebé</span></h3><p class="small mut" style="margin:0">Cuidador de dinos pequeños. Él te ayuda con tus bebés y juveniles: tocá y te muestra cuáles piden <b>impronta</b>. <b>100 AC</b> cada una.</p>
+      <div style="background:#1a1226;border:1px solid #6b2f5a;border-radius:8px;padding:10px;margin:10px 0 0" class="small" onclick="event.stopPropagation()"><b style="color:#ffb3d9">📜 La historia de Trup3r</b><br>"Trup3r es el nuevo vecino del pueblo. Un tiro al aire, soñador, que va por la vida perdiendo el tiempo y esperando colectivos dino que nunca llegan a tiempo para ir a trabajar. Pero no hay animal que él vea por el mapa al que no cuide: se pone a mimar a cualquier bebé que ande suelto. Por eso lo llaman <b>el mamador de bebé</b>. Si tenés bebés o juveniles en la tribu, hacele click: él sabe cómo ayudar a tus dinos y les da la impronta que piden, por 100 AC cada una. Eso sí, no le preguntes qué le pasa con los huevitos peludos..."</div></div>
+    <button class="b2 p" style="flex:none;background:#ff7eb6;color:#2a0016">🥚 Hablar con Trup3r</button>
   </div>
   <div class="card estelita-c" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;border-color:#9eff66;background:linear-gradient(90deg,rgba(158,255,102,.14),rgba(180,90,255,.10));cursor:pointer" onclick="estelitaAbrir('P')">
     <img src="img/estelita.webp" alt="Tienda de Estelita" onerror="this.outerHTML='<div style=&quot;font-size:64px;line-height:1;width:92px;height:92px;display:flex;align-items:center;justify-content:center;flex:none&quot;>🍄</div>'" style="width:110px;height:110px;object-fit:cover;object-position:top;border-radius:16px;flex:none;box-shadow:0 0 14px rgba(158,255,102,.45)">
@@ -4780,7 +4797,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION='202612181710';
+const WEB_VERSION='202612181800';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
