@@ -901,7 +901,7 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#e67e22"><h3 style="font-size:19px;margin-bottom:8px">🔎 Buscador de la tribu</h3><div id="myFind" class="small"><p class="mut" style="margin:0 0 8px">Buscá materiales, monturas, planos y armas en los cajones, forjas, herrerías, fabricadores y dinos de tu tribu. Trasladalos a donde quieras y mirá quién sacó qué.</p><button onclick="findLoad()">Abrir el buscador</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2ecc71"><h3 style="font-size:19px;margin-bottom:8px">🔨 Fabricar con la tribu</h3><div id="myFab" class="small"><p class="mut" style="margin:0 0 8px">Fabricá narcóticos, pólvora, lingotes, carbón, medicina y más con lo que la tribu tiene guardado, sin ir al juego. Necesitás tener construida la estación (mesa de química, forja, fabricador u olla). Elegís de dónde salen los materiales, dónde va lo fabricado y cuánto hacer.</p><button onclick="fabLoad()">Abrir Fabricar</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e74c3c"><h3 style="font-size:19px;margin-bottom:8px">🍖 Dar de comer</h3><div id="myComer" class="small"><p class="mut" style="margin:0 0 8px">Elegí una heladera de la tribu y la comida, y llevala a los comederos o directo al inventario de los bebés que elijas, sin ir al juego.</p><button onclick="comLoad()">Abrir Dar de comer</button></div></div>
-    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><h3 style="font-size:19px;margin-bottom:8px">🍼 Impronta</h3><div id="myImp" class="small"><p class="mut" style="margin:0 0 8px">Mirá qué pide cada bebé de la tribu y dale la impronta desde acá (cualquiera de la tribu puede): el abrazo, o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impLoad()">Abrir Impronta</button></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#ff7eb6"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="img/impronta.webp" alt="Impronta" style="width:84px;height:84px;object-fit:contain;flex:none"><h3 style="font-size:19px;margin:0">Impronta</h3></div><div class="small"><p class="mut" style="margin:0 0 8px">Mirá qué bebés y juveniles de la tribu piden impronta y dásela desde acá por <b>100 AC</b> cada una: el abrazo o la comida que pida (sale de las cajas, o se cocina si hay olla e ingredientes). Si pide pasear, tenés que estar conectado.</p><button onclick="impAbrir()">🥚 Abrir Impronta</button></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#2980b9"><h3 style="font-size:19px;margin-bottom:8px">📍 Ir a un compañero de tribu</h3><div id="myTp" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#e84f8c"><img src="img/casamientos.jpg" alt="Casamientos" style="width:100%;border-radius:10px;margin-bottom:8px"><h3 style="font-size:19px;margin-bottom:8px">💍 Casamientos</h3><div id="myCasa" class="small"><p class="mut">Cargando...</p></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#8e44ad"><h3 style="font-size:19px;margin-bottom:8px">🦖 Dinos caídos: revivir</h3><div id="myRevivir" class="small"><p class="mut">Cargando...</p></div></div>
@@ -1452,7 +1452,7 @@ nav.topbar .logo{margin-right:auto}
 </div></section>
 <section id="party" data-tab="party"><div class="wrap">
   <h2>🤝 Party</h2>
-  <p class="sub">Armá party con los de tu tribu desde acá: ves la vida de cada uno en pantalla y dónde está. Tenés que estar conectado y en el mismo mapa.</p>
+  <p class="sub">Armá party con quien quieras, de tu tribu o de otra: ves la vida de cada uno en pantalla y dónde está, y sumás las ganancias de la party. Es solo para verse: no da acceso a la base del otro. Tenés que estar conectado y en el mismo mapa.</p>
   <div id="partyCont"><p class="mut small">Cargando...</p></div>
 </div></section>
 <section id="buscadino" data-tab="buscadino"><div class="wrap">
@@ -2619,10 +2619,11 @@ async function partyAcc(action, name) {
     ? d.party.map(p => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0"><b style="min-width:140px">${p.lider ? '👑 ' : ''}${esc(p.name)}</b>${p.off ? '<span class="small mut" style="flex:1">desconectado</span>' : `<div style="flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.max(0, p.hp)}%;background:${p.hp < 30 ? '#e74c3c' : '#2ecc71'}"></div></div><span class="small">${p.hp < 0 ? 'muerto' : p.hp + '%'}</span>`}${!p.off && p.hp >= 0 && (d.yo || '').toLowerCase() !== p.name.toLowerCase() ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partyIr(this.dataset.n)">🚀 Ir con la party (${d.costoIr || 200} AC)</button>` : ''}${d.lider && !p.lider ? `<button class="btn" style="padding:2px 10px" data-n="${esc(p.name)}" onclick="partySacar(this.dataset.n)">Sacar</button>` : ''}</div>`).join('')
       + `<p class="small mut" style="margin:8px 0 0">💪 En party (con otro conectado): +25% de vida, stamina y fortaleza.${d.lider ? ' Sos el 👑 líder: podés sacar a alguien.' : ''} En el juego: /salirparty para salir.</p>`
       + `<p style="margin:10px 0 0"><button class="btn" onclick="partyAcc('salir')">Salir de la party</button></p>`
-    : '<p class="mut small" style="margin:0">No estás en ninguna party. Invitá a alguien de tu tribu.</p>') + '</div>';
+    : '<p class="mut small" style="margin:0">No estás en ninguna party. Invitá a alguien de tu tribu o a cualquier jugador conectado en tu mapa.</p>') + '</div>';
   h += '<div class="card"><h3 style="margin:0 0 8px">Tu tribu</h3>' + ((d.mates || []).length ? d.mates.map(m => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line)">
     <span>${m.online ? '🟢' : '⚫'}</span><b style="flex:1;min-width:140px">${esc(m.name)}</b><span class="small mut">${m.online ? esc(m.map) : 'desconectado'}</span>
     ${enParty.has(m.name.toLowerCase()) ? '<span class="small">✅ en tu party</span>' : m.sameMap ? `<button class="btn" data-n="${esc(m.name)}" onclick="partyInv(this.dataset.n)">Invitar a party</button>` : ''}</div>`).join('') : '<p class="mut small" style="margin:0">No tenés compañeros de tribu.</p>') + '</div>';
+  h += '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">Otros jugadores conectados en tu mapa</h3>' + ((d.otros || []).length ? d.otros.map(m => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line)"><span>🟢</span><b style="flex:1;min-width:140px">${esc(m.name)}</b>${enParty.has(m.name.toLowerCase()) ? '<span class="small">✅ en tu party</span>' : `<button class="btn" data-n="${esc(m.name)}" onclick="partyInv(this.dataset.n)">Invitar a party</button>`}</div>`).join('') : '<p class="mut small" style="margin:0">No hay otros jugadores conectados en tu mapa ahora.</p>') + '</div>';
   box.innerHTML = h;
 }
 function loadParty() { partyAcc('ver'); }
@@ -4779,7 +4780,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION='202612181630';
+const WEB_VERSION='202612181710';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5246,6 +5247,12 @@ async function comDar() {
 <script>
 // (12/12) Impronta desde la pagina
 let impData = null, impMsg = '';
+function impAbrir() {
+  let o = $('impEggOv');
+  if (!o) { o = document.createElement('div'); o.id = 'impEggOv'; o.className = 'egg-ov'; o.onclick = e => { if (e.target === o) o.classList.remove('on'); };
+    o.innerHTML = '<div class="egg"><button class="egg-x" onclick="$(\'impEggOv\').classList.remove(\'on\')">✕</button><div class="egg-in"><div style="text-align:center"><img src="img/impronta.webp" alt="Impronta" style="width:84px;height:84px;object-fit:contain"></div><div id="myImp" class="small"></div></div></div>'; document.body.appendChild(o); }
+  o.classList.add('on'); impLoad();
+}
 async function impLoad() {
   if (!getTok()) { $('myImp').innerHTML = '<p class="mut">Primero entrá a tu cuenta.</p>'; return; }
   $('myImp').innerHTML = '<p class="mut">Mirando los bebés de la tribu...</p>';
@@ -5258,7 +5265,9 @@ function impRender() {
   for (const m of R.maps) {
     h += '<div style="margin:8px 0 4px;font-weight:800">' + esc(m.name) + ' · ' + esc(m.tribu) + '</div>';
     if (!m.bebes.length) { h += '<p class="mut" style="margin:0">No hay bebés de la tribu en este mapa.</p>'; continue; }
-    h += '<div style="display:grid;gap:6px">' + m.bebes.map(b => {
+    const pidenM = m.bebes.filter(b => b.ahora), noM = m.bebes.length - pidenM.length;
+    if (!pidenM.length) { h += '<p class="mut" style="margin:0">Ningún bebé o juvenil pide impronta ahora' + (noM ? ' (' + noM + ' esperando su próximo pedido)' : '') + '.</p>'; continue; }
+    h += '<div style="display:grid;gap:6px">' + pidenM.map(b => {
       const otro = false; // (12/12) cualquiera de la tribu puede darle impronta, como en el server
       const pide = b.pide === 'abrazo' ? '🤗 un abrazo' : b.pide === 'comida' ? '🍖 ' + esc(b.comida || 'comida') : b.pide === 'paseo' ? '🚶 salir a pasear' : '-';
       if (b.ahora && b.pide !== 'paseo' && !otro) piden++;
@@ -5266,13 +5275,13 @@ function impRender() {
         + '<b>' + esc(b.n) + '</b> <span class="mut">' + esc(b.especie) + ' · creció ' + b.crece + '% · impronta <b style="color:#ff7eb6">' + b.impronta + '%</b>' + (b.quien ? ' · la hace ' + esc(b.quien) : '') + '</span><br>'
         + (b.ahora ? '<b>Pide ahora: ' + pide + '</b>' : '<span class="mut">Próximo pedido en ' + b.falta + ' min (' + pide + ')</span>')
         + (b.ahora ? (otro ? '<br><span class="mut">Solo la puede hacer ' + esc(b.quien) + '.</span>' : b.pide === 'paseo' ? '<br><span class="mut">Para pasearlo tenés que estar conectado y hacerlo en el juego.</span>'
-          : ' <button onclick="impDar(\'' + m.id + '\',\'' + b.key + '\')" style="margin-left:6px;background:#ff7eb6;color:#2a0016;font-weight:800">🍼 Dar impronta</button>') : '')
+          : ' <button onclick="impDar(\'' + m.id + '\',\'' + b.key + '\')" style="margin-left:6px;background:#ff7eb6;color:#2a0016;font-weight:800">🍼 Impronta · 100 AC</button>') : '')
         + '</div>';
     }).join('') + '</div>';
   }
   $('myImp').innerHTML = (impMsg ? '<p style="margin:0 0 8px;font-weight:700">' + impMsg + '</p>' : '')
     + (piden > 1 ? '<button onclick="impTodos()" style="background:#ff7eb6;color:#2a0016;font-weight:800;margin-bottom:6px">🍼 Dar impronta a los ' + piden + ' que piden</button>' : '')
-    + h + '<p class="mut" style="margin:10px 0 0">Cualquiera de la tribu puede darle impronta, como en el juego; el bebé queda a nombre de quien le dio la primera. <a href="javascript:void 0" onclick="impMsg=\'\';impLoad()">Actualizar</a></p>';
+    + h + '<p class="mut" style="margin:10px 0 0">Cada impronta cuesta 100 AC. Cualquiera de la tribu puede darla, como en el juego; el bebé queda a nombre de quien le dio la primera. <a href="javascript:void 0" onclick="impMsg=\'\';impLoad()">Actualizar</a></p>';
 }
 async function impDar(map, dino, sinRecargar) {
   let r; try { r = await post('buscador', { token: getTok(), action: 'impronta', map, dino }); } catch { r = { error: 'No se pudo conectar.' }; }
@@ -5288,6 +5297,11 @@ async function impTodos() {
 }
 </script>
 <style>
+.egg-ov{position:fixed;inset:0;z-index:9998;background:rgba(3,5,12,.8);display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(3px)}
+.egg-ov.on{display:flex}
+.egg{position:relative;width:min(560px,96vw);height:min(760px,92vh);border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:radial-gradient(ellipse at 38% 28%,#4a3a5e 0%,#2a2038 55%,#1a1226 100%);border:4px solid #ffb3d9;box-shadow:0 0 50px rgba(255,126,182,.45),inset 0 0 60px rgba(255,255,255,.08);overflow:hidden}
+.egg-in{position:absolute;left:11%;right:11%;top:17%;bottom:10%;overflow:auto;padding:4px 6px}
+.egg-x{position:absolute;top:6%;left:50%;transform:translateX(-50%);z-index:5;background:#10182b;border:1px solid #ffb3d9;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer}
 .ag-ov{position:fixed;inset:0;z-index:9999;background:rgba(3,5,12,.88);display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(3px)}
 .ag-ov.on{display:flex}
 .ag-stage{position:relative;width:min(980px,100%);height:min(640px,94vh);border-radius:18px;overflow:hidden;border:2px solid #5aa9e6;box-shadow:0 0 60px rgba(90,169,230,.45);background:radial-gradient(ellipse at 50% 30%,#1b2a44 0%,#0a0f1d 70%);perspective:1400px}
