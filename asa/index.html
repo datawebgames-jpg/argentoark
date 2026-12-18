@@ -683,6 +683,7 @@ nav.topbar .logo{margin-right:auto}
   <div id="iniCons"></div>
   <div id="iniRey"></div>
   <div id="iniCuida"></div>
+  <div id="iniPiratas"></div>
   <div class="tiles-t">Lo mejor del server</div>
   <div class="grid" id="iniTop" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px"></div>
   <div class="tiles-t">Conectados ahora</div>
@@ -1042,7 +1043,7 @@ nav.topbar .logo{margin-right:auto}
   </div>
   <div id="noelBox" style="display:none;margin:-6px 0 14px"></div>
   <div class="card pirCard" style="margin:0 0 14px;border-color:#b3261e;background:linear-gradient(90deg,rgba(179,38,30,.16),rgba(40,20,70,.2))">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/piratas.svg" alt="Invasión Dragontopia" style="width:84px;height:84px;border-radius:14px;flex:none">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/piratas-icono.webp" alt="Invasión Dragontopia" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ff6b5e">Invasión Dragontopia <span class="small" style="color:#e8b0a8">Los Piratas de Dragontopia atacan</span></h3>
     <p class="small mut" style="margin:0">Todas las noches del juego (20 a 9 hs) aparece en Ragnarok el dirigible de piedra de los piratas. Destruilo y el pueblo te paga <b style="color:#ffd700">2500 AC</b>. <span class="pirHoy"></span></p></div></div>
     <div style="background:#1a0f24;border:1px solid #6b2f3a;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
@@ -1328,7 +1329,7 @@ nav.topbar .logo{margin-right:auto}
   </div>
   <div id="juancitoBox" style="display:none;margin:-6px 0 14px"></div>
   <div class="card pirCard" style="margin:0 0 14px;border-color:#b3261e;background:linear-gradient(90deg,rgba(179,38,30,.16),rgba(40,20,70,.2))">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/piratas.svg" alt="Invasión Dragontopia" style="width:84px;height:84px;border-radius:14px;flex:none">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/piratas-icono.webp" alt="Invasión Dragontopia" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#ff6b5e">Invasión Dragontopia <span class="small" style="color:#e8b0a8">Los Piratas de Dragontopia atacan</span></h3>
     <p class="small mut" style="margin:0">Todas las noches del juego (20 a 9 hs) aparece en Ragnarok el dirigible de piedra de los piratas. Destruilo y el pueblo te paga <b style="color:#ffd700">2500 AC</b>. <span class="pirHoy"></span></p></div></div>
     <div style="background:#1a0f24;border:1px solid #6b2f3a;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
@@ -1594,6 +1595,10 @@ function renderPiratas() {
   try {
     const P = lastData?.piratas; if (!P) return;
     document.querySelectorAll('.pirHoy').forEach(e => { e.innerHTML = P.activo ? '<b style="color:#ff6b5e">¡AHORA ESTÁN ATACANDO! ' + esc(P.lugar) + '</b>' : ''; });
+    const U = P.ultimo, box = document.getElementById('iniPiratas');
+    if (box) box.innerHTML = U ? `<div style="position:relative;max-width:460px;margin:0 auto 16px;border-radius:18px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.5);aspect-ratio:1/1;background:#111 url(img/piratas-${U.sexo === 'F' ? 'mujer' : 'varon'}.webp) center/cover no-repeat">
+      <div style="position:absolute;top:0;left:0;right:0;padding:14px 10px 30px;text-align:center;background:linear-gradient(#000c,#0000)"><small style="color:#ffd27f;letter-spacing:2px">DESTRUYÓ EL DIRIGIBLE PIRATA</small><div style="font-size:clamp(20px,6vw,34px);font-weight:800;color:#ffd700;text-shadow:0 2px 6px #000">${esc(U.quien)}</div></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:30px 10px 14px;text-align:center;background:linear-gradient(#0000,#000d)"><div style="font-size:clamp(20px,6vw,32px);font-weight:800;color:#fff;text-shadow:0 2px 6px #000">¡FELICITACIONES!</div><div style="color:#ffd700;font-weight:700;text-shadow:0 2px 6px #000">Ganó ${U.ac} AC</div></div></div>` : '';
     const h = (P.ranking || []).length ? P.ranking.map((p, i) => `<div>${['🥇', '🥈', '🥉'][i] || '🏅'} <b>${esc(p.name)}</b> · ${p.value} dirigible${p.value === 1 ? '' : 's'} destruido${p.value === 1 ? '' : 's'}</div>`).join('') : 'Todavía nadie. ¡Puede ser tu lugar!';
     document.querySelectorAll('.pirRank').forEach(e => { e.innerHTML = h; });
   } catch (e) { }
@@ -4774,7 +4779,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION='202612181530';
+const WEB_VERSION='202612181600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
