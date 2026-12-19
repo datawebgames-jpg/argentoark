@@ -534,11 +534,12 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 </nav>
 
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
+  <div id="encBox" class="card" style="margin:0 0 14px;border:2px solid #e84393;background:linear-gradient(160deg,rgba(232,67,147,.16),rgba(0,0,0,.2))"><p class="mut">Cargando la encuesta...</p></div>
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
   <div style="margin:10px 0"><a class="btn" href="javascript:void 0" onclick="abrirRend()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-size:20px;padding:14px 26px;font-weight:800">⚡ Rendimiento</a></div>
-  <div id="diarioBox" class="card" style="margin:10px 0"></div>
-  <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center">
+  <div id="diarioBox" class="card" style="margin:10px 0;display:none"></div>
+  <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center;display:none">
     <b>🚨 Necesitamos 10 personajes nuevos por día para que el server siga vivo.</b>
     <div class="small mut" style="margin:4px 0 10px">Si no se logra en 1 semana, el server cae. ¡Traé a tus amigos!</div>
     <button class="btn" id="btnInvitar" onclick="invitarAmigos()">👥 Invitar amigos</button>
@@ -4023,6 +4024,46 @@ async function rendEngramas() {
 <script>
 // 14/12: server PvE, se apagan las partes de PvP
 window.renderWars = function () { }; window.renderWanted = function () { }; window.renderWarsPublic = function () { };
+</script>
+<script>
+// 19/12: encuesta para decidir si vuelve el server (wipe o seguir) - se tiene que votar y invitar gente
+function encBar(v, max, col) { return `<div style="height:14px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden"><div style="height:100%;width:${Math.min(100, v / max * 100)}%;background:${col}"></div></div>`; }
+let encSel = { wipe: '', jugaria: '' };
+function encRender() {
+  const box = document.getElementById('encBox'); if (!box || box.dataset.busy) return;
+  const E = lastData && lastData.encuesta; if (!E) return;
+  const cur = document.getElementById('encName'); if (cur && document.activeElement === cur) return;
+  const typed = cur ? cur.value : '';
+  const ya = localStorage.getItem('encVoto');
+  const op = (g, v, t) => `<label style="display:block;padding:12px;margin:6px 0;border-radius:10px;border:2px solid ${encSel[g] === v ? '#e84393' : 'rgba(255,255,255,.15)'};background:${encSel[g] === v ? 'rgba(232,67,147,.2)' : 'rgba(255,255,255,.05)'};cursor:pointer;font-size:17px"><input type="radio" name="enc_${g}" ${encSel[g] === v ? 'checked' : ''} onchange="encSel['${g}']='${v}';encRender()" style="margin-right:8px">${t}</label>`;
+  const nm = typed || (typeof me !== 'undefined' && me && me.char) || localStorage.getItem('encNombre') || '';
+  box.innerHTML = `<h2 style="margin:0 0 6px;font-size:26px">🗳️ ¡VOTÁ! ¿Vuelve el server de ARK?</h2>
+    <p style="margin:0 0 6px"><b>Bajamos el server de ASE.</b> Si lo querés de vuelta, <b>tenés que votar e invitar gente</b>. La encuesta vale si votan <b>${E.meta} personas o más</b>, y el server vuelve si <b>${E.metaSi} o más dicen que jugarían</b>.</p>
+    <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:10px 0">
+      <div><div class="small">Votos: <b>${E.total}</b> de ${E.meta}</div>${encBar(E.total, E.meta, '#e84393')}</div>
+      <div><div class="small">Dicen que jugarían: <b>${E.si}</b> de ${E.metaSi}</div>${encBar(E.si, E.metaSi, '#2ecc71')}</div></div>
+    <div class="small mut" style="margin-bottom:8px">Empezar de 0: <b>${E.wipe}</b> · Seguir como estaba: <b>${E.seguir}</b></div>
+    ${E.abierta ? `<div style="display:${ya ? 'none' : 'block'}"><b>1. Si vuelve, ¿cómo lo querés?</b>${op('wipe', 'wipe', '🔄 Empezar de 0 (wipe)')}${op('wipe', 'seguir', '▶️ Seguir como estaba')}
+      <b style="display:block;margin-top:10px">2. ¿Jugarías si el server vuelve?</b>${op('jugaria', 'si', '✅ Sí, jugaría')}${op('jugaria', 'no', '❌ No')}
+      <input class="inp" id="encName" placeholder="Tu nombre de jugador o de Discord" value="${esc(nm)}" style="width:100%;margin:10px 0;padding:12px;font-size:16px">
+      <button class="btn" onclick="encVotar()" style="width:100%;font-size:20px;padding:14px;background:linear-gradient(90deg,#e84393,#b03a78);color:#fff">🗳️ Enviar mi voto</button></div>
+      <p id="encMsg" class="small" style="margin:8px 0 0;color:#ffb86b">${ya ? '✅ Ya votaste, gracias. ¡Ahora invitá gente!' : ''}</p>
+      <button class="btn" onclick="encInvitar()" style="width:100%;margin-top:8px;font-size:16px">📣 Invitar amigos (copiar el link)</button>` : '<p><b>La encuesta está cerrada.</b></p>'}`;
+}
+async function encVotar() {
+  const nom = (document.getElementById('encName') || {}).value || '', m = document.getElementById('encMsg');
+  if (!encSel.wipe || !encSel.jugaria) { m.textContent = 'Contestá las dos preguntas.'; return; }
+  m.textContent = 'Enviando...';
+  let r; try { r = await post('encuestavoto', { token: getTok(), name: nom, wipe: encSel.wipe, jugaria: encSel.jugaria }); } catch { r = { error: 'No se pudo conectar, probá de nuevo.' }; }
+  if (r.error) { m.textContent = r.error; return; }
+  localStorage.setItem('encVoto', '1'); localStorage.setItem('encNombre', nom);
+  if (lastData) lastData.encuesta = r; encRender();
+}
+function encInvitar() {
+  const t = 'Se bajó el server de ARK ArgentoPro. Votá para que vuelva: https://tinyurl.com/argentoark';
+  if (navigator.share) navigator.share({ text: t }).catch(() => { }); else { navigator.clipboard && navigator.clipboard.writeText(t); alert('Link copiado. Pasáselo a tus amigos.'); }
+}
+setInterval(encRender, 4000); setTimeout(encRender, 1500);
 </script>
 </body>
 </html>

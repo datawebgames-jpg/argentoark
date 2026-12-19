@@ -1,5 +1,14 @@
 [
   {
+    "fecha": "2026-12-19",
+    "titulo": "Bajamos el server de ASE: encuesta para decidir si vuelve",
+    "nuevo": [
+      "🗳️ Bajamos el server. Para decidir si vuelve y cómo, hay una encuesta en el Inicio de la página: empezar de 0 (wipe) o seguir como estaba, y si jugarías.",
+      "📊 La encuesta vale si votan 200 personas o más, y el server vuelve si 100 o más dicen que jugarían.",
+      "📣 Si querés el server, votá e invitá gente. Pasales el link: tinyurl.com/argentoark"
+    ]
+  },
+  {
     "fecha": "2026-12-14",
     "titulo": "ArgentoPro pasa a ser un server PvE",
     "nuevo": [
