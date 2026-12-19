@@ -802,7 +802,7 @@ nav.topbar .logo{margin-right:auto}
   <div class="card rescCard" style="margin:0 0 14px;border-color:#3b8f3b;background:linear-gradient(90deg,rgba(59,143,59,.16),rgba(40,60,30,.2))">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/rescate-icono.webp" alt="El rescate de los soldados" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#7fd67f">El Rescate de los Soldados <span class="small" style="color:#bfe8bf">Los Rex que comen soldados</span></h3>
-    <p class="small mut" style="margin:0">Una vez por día, a cualquier hora, un vecino pide ayuda por el chat del pueblo: un Rex lo acorrala en algún rincón de Ragnarok. Matá al Rex y ganás un <b style="color:#7fd67f">esclavo</b>: un soldado de Dragontopia que jura servirte.</p></div></div>
+    <p class="small mut" style="margin:0">Una vez por día del juego, a una hora al azar, un vecino pide ayuda por el chat del pueblo: un Rex lo acorrala en algún rincón de Ragnarok. Matá al Rex y ganás un <b style="color:#7fd67f">esclavo</b>: un soldado de Dragontopia que jura servirte.</p></div></div>
     <div style="background:#13210f;border:1px solid #3b8f3b;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
       <b style="color:#7fd67f">📜 La historia de los soldados y los Rex</b><br>
       "Cuando el cielo de Dragontopia se partió, muchos de sus soldados cayeron a Argento con armadura, escudo y mucho miedo. Eran guerreros de dragones, pero acá abajo el que manda es el Rex, y al Rex los soldados le parecen una buena merienda. Cada tanto uno queda arrinconado entre las rocas y grita por el chat del pueblo con las últimas fuerzas: <i>'Ayuda, me ataca un Rex, estoy en tal lado'</i>. Los vecinos no se animan a ir (Martita dice que se le quema el ñoqui). Por eso hacen falta <b>personajes valientes</b>: los únicos que se meten con un Rex para salvar a un soldado. Al que lo logra, el soldado le dice <i>'gracias, desde ahora seré de usted, su esclavo'</i> y se queda a su servicio. Pero ojo: el Dios de Argento no permite más de <b>10 esclavos por tribu</b>, y si ya tenés demasiados, el soldado agradece y se va."
@@ -1379,7 +1379,7 @@ nav.topbar .logo{margin-right:auto}
   <div class="card rescCard" style="margin:0 0 14px;border-color:#3b8f3b;background:linear-gradient(90deg,rgba(59,143,59,.16),rgba(40,60,30,.2))">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img src="img/rescate-icono.webp" alt="El rescate de los soldados" style="width:96px;height:96px;object-fit:cover;border-radius:14px;flex:none">
     <div style="flex:1;min-width:180px"><h3 style="font-size:22px;margin:0 0 4px;color:#7fd67f">El Rescate de los Soldados <span class="small" style="color:#bfe8bf">Los Rex que comen soldados</span></h3>
-    <p class="small mut" style="margin:0">Una vez por día, a cualquier hora, un vecino pide ayuda por el chat del pueblo: un Rex lo acorrala en algún rincón de Ragnarok. Matá al Rex y ganás un <b style="color:#7fd67f">esclavo</b>: un soldado de Dragontopia que jura servirte.</p></div></div>
+    <p class="small mut" style="margin:0">Una vez por día del juego, a una hora al azar, un vecino pide ayuda por el chat del pueblo: un Rex lo acorrala en algún rincón de Ragnarok. Matá al Rex y ganás un <b style="color:#7fd67f">esclavo</b>: un soldado de Dragontopia que jura servirte.</p></div></div>
     <div style="background:#13210f;border:1px solid #3b8f3b;border-radius:8px;padding:10px;margin:10px 0 8px" class="small">
       <b style="color:#7fd67f">📜 La historia de los soldados y los Rex</b><br>
       "Cuando el cielo de Dragontopia se partió, muchos de sus soldados cayeron a Argento con armadura, escudo y mucho miedo. Eran guerreros de dragones, pero acá abajo el que manda es el Rex, y al Rex los soldados le parecen una buena merienda. Cada tanto uno queda arrinconado entre las rocas y grita por el chat del pueblo con las últimas fuerzas: <i>'Ayuda, me ataca un Rex, estoy en tal lado'</i>. Los vecinos no se animan a ir (Martita dice que se le quema el ñoqui). Por eso hacen falta <b>personajes valientes</b>: los únicos que se meten con un Rex para salvar a un soldado. Al que lo logra, el soldado le dice <i>'gracias, desde ahora seré de usted, su esclavo'</i> y se queda a su servicio. Pero ojo: el Dios de Argento no permite más de <b>10 esclavos por tribu</b>, y si ya tenés demasiados, el soldado agradece y se va."
@@ -4927,7 +4927,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612190500';
+const WEB_VERSION = '202612191215';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
