@@ -685,6 +685,7 @@ nav.topbar .logo{margin-right:auto}
   <div id="iniCons"></div>
   <div id="iniRey"></div>
   <div id="iniCuida"></div>
+  <div class="card" id="iniVotar" style="margin:0 0 14px;padding:0;overflow:hidden;cursor:pointer;border-color:#35c9ff" onclick="votarMapaAbrir()"><img src="img/votar-mapas.webp" alt="Votar el próximo mapa" style="width:100%;display:block"><div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small mut">Cada semana se vota el mapa que sigue. Empieza el lunes a las 7 de la mañana.</span><button>🗳️ Votar el próximo mapa</button></div></div>
   <div id="iniPiratas"></div>
   <div class="tiles-t">Lo mejor del server</div>
   <div class="grid" id="iniTop" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px"></div>
@@ -2788,6 +2789,34 @@ function tribuPop(i) {
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(armarTribu, 0));
 if (document.readyState !== 'loading') setTimeout(armarTribu, 0);
+
+// ---------- Votar el proximo mapa rotativo (19/12) ----------
+function votarMapaAbrir() {
+  document.querySelectorAll('.votOv').forEach(e => e.remove());
+  const ov = document.createElement('div'); ov.className = 'votOv';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9998;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto';
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  ov.innerHTML = '<div style="background:#0f1620;border:2px solid #35c9ff;border-radius:14px;max-width:640px;width:100%;padding:16px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;font-size:22px;color:#35c9ff">🗳️ Votar el próximo mapa</h3><button class="b2" onclick="this.closest(\'.votOv\').remove()">✕ Cerrar</button></div><div class="votBody" style="margin-top:10px"></div></div>';
+  document.body.appendChild(ov); votarMapaPintar('');
+}
+function votarMapaPintar(msg) {
+  const box = document.querySelector('.votOv .votBody'); if (!box) return;
+  const R = lastData && lastData.rotation, W = (lastData && lastData.rotationWeeks) || { current: 1, max: 2 };
+  if (!R || !R.enabled) { box.innerHTML = '<p class="mut">La votación de mapas está cerrada por ahora.</p>'; return; }
+  const tot = Math.max(1, (R.votes || []).reduce((a, v) => a + v.votes, 0));
+  box.innerHTML = `<p class="small" style="margin:0 0 6px">Mapa de esta semana: <b style="color:#ffd700">${esc(R.active || '-')}</b> · semana ${W.current} de ${W.max}.</p>
+    <p class="small mut" style="margin:0 0 10px">Se vota <b>una vez por semana</b> (podés cambiar tu voto). El elegido empieza el <b>${esc(R.day || 'lunes')} a las ${esc(R.time || '07:00')}</b>, con el reinicio. Ningún mapa puede estar más de <b>${W.max} semanas seguidas</b>.</p>
+    ${!me ? '<p style="background:#2a2410;border:1px solid #f1c40f;border-radius:8px;padding:8px" class="small">Para votar primero entrá a tu cuenta (<a href="#cuenta">Mi cuenta</a>). Podés ver cómo viene la votación.</p>' : ''}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px">${(R.votes || []).map(v => `<button ${me ? '' : 'disabled'} onclick="votarMapa('${esc(v.cmd.replace('/', ''))}')" style="text-align:left;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;cursor:pointer"><b>${esc(v.name)}</b>${R.next === v.name ? ' <span style="color:#7fd67f" class="small">· va ganando</span>' : ''}${v.id === (R.votes.find(x => x.name === R.active) || {}).id ? '' : ''}<br><span class="small mut">${v.votes} voto${v.votes === 1 ? '' : 's'}</span><div style="height:6px;border-radius:3px;background:#1d2a3a;margin-top:6px"><div style="height:6px;border-radius:3px;background:#35c9ff;width:${Math.round(100 * v.votes / tot)}%"></div></div></button>`).join('')}</div>
+    <p class="small" id="votMsg" style="margin:10px 0 0;color:#ffd27f">${esc(msg || '')}</p>`;
+}
+async function votarMapa(cmd) {
+  const token = getTok(); if (!token) { votarMapaPintar('Primero entrá a tu cuenta.'); return; }
+  let r; try { r = await post('act', { token, cmd }); } catch { votarMapaPintar('No se pudo conectar con el server.'); return; }
+  const txt = r.error || (r.replies || []).join(' ');
+  try { await live(); } catch { }
+  votarMapaPintar(txt);
+}
 // ---------- Esclavos de la tribu (popup, 19/12) ----------
 async function esclavosAbrir() {
   const token = getTok(); if (!token) { alert('Primero vinculá tu cuenta (Mi cuenta).'); return; }
@@ -4927,7 +4956,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612191215';
+const WEB_VERSION = '202612191300';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
