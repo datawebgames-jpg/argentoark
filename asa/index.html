@@ -4970,7 +4970,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612191400';
+const WEB_VERSION = '202612191600';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5573,6 +5573,40 @@ async function impTodos() {
     document.getElementById('vidNav').addEventListener('click', e => { e.target.muted = false; });
   }, 1200);
 })();
+</script>
+<style>
+#donFlot{position:fixed;right:14px;bottom:18px;z-index:2147482000;width:78px;height:78px;border-radius:50%;border:3px solid #f5c518;background:#0b1512 url(img/donaciones.webp) center/cover;box-shadow:0 0 0 3px #17b26a,0 6px 18px rgba(0,0,0,.6);cursor:pointer;padding:0;animation:donLat 2.2s ease-in-out infinite}
+#donFlot span{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#17b26a;color:#fff;font:700 10px sans-serif;padding:2px 7px;border-radius:9px;white-space:nowrap}
+#donTop{position:fixed;top:8px;right:10px;z-index:2147482000;background:#f5c518;color:#111;font:700 13px sans-serif;border:0;border-radius:20px;padding:7px 13px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.5);display:flex;align-items:center;gap:6px}
+#donTop img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+@keyframes donLat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:600px){#donFlot{width:64px;height:64px;bottom:76px}#donTop{top:6px;right:6px;font-size:12px;padding:5px 10px}}
+#donBg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2147483000;display:none;align-items:center;justify-content:center;padding:14px}
+#donBox{background:#10201a;border:2px solid #f5c518;border-radius:16px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:16px;color:#eee;font-family:sans-serif;font-size:14px;line-height:1.45}
+#donBox h2{margin:8px 0;color:#f5c518;font-size:19px;text-align:center}
+#donBox .al{background:#000;border:1px dashed #17b26a;border-radius:10px;padding:10px;text-align:center;font-size:22px;font-weight:700;color:#7dffb5;letter-spacing:1px;margin:8px 0}
+#donBox button.b{display:block;width:100%;margin:6px 0;padding:11px;border:0;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;background:#17b26a;color:#fff}
+#donBox button.x{background:#333}
+#donBox .nota{background:#1b2d26;border-radius:10px;padding:9px;margin:8px 0;font-size:13px}
+</style>
+<button id="donFlot" onclick="donAbrir()" aria-label="Donaciones"><span>DONAR</span></button>
+<button id="donTop" onclick="donAbrir()"><img src="img/donaciones.webp" alt="">Donaciones</button>
+<div id="donBg" onclick="if(event.target===this)donCerrar()"><div id="donBox">
+<img src="img/donaciones.webp" alt="Donaciones" style="width:150px;display:block;margin:0 auto;border-radius:14px">
+<h2>Ayudá a ArgentoPro</h2>
+<div class="small">Tu aporte paga el servidor, la luz y la PC que lo mantiene prendido. ¡Gracias por bancar la comunidad! 💛</div>
+<div class="nota"><b>Desde Argentina</b> (Mercado Pago, o cualquier banco o billetera):<br>transferí al alias:</div>
+<div class="al" id="donAlias">danielmfaggi</div>
+<button class="b" onclick="donCopiar()">📋 Copiar alias</button>
+
+<div class="nota"><b>Desde otro país (Uruguay, etc.):</b> el alias solo funciona entre cuentas argentinas. Escribile a Mauri por Discord o en el juego y te pasamos otra forma de pagar en tu moneda.</div>
+<div class="small mut" style="text-align:center">Después de donar avisá en el juego o por Discord con tu nombre, así te lo agradecemos y te damos tu premio.</div>
+<button class="b x" onclick="donCerrar()">Cerrar</button>
+</div></div>
+<script>
+function donAbrir(){document.getElementById('donBg').style.display='flex'}
+function donCerrar(){document.getElementById('donBg').style.display='none'}
+function donCopiar(){var a='danielmfaggi';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias');e.textContent='✅ Copiado: '+a;setTimeout(function(){e.textContent=a},2000)}
 </script>
 </body>
 </html>
