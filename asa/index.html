@@ -919,7 +919,6 @@ nav.topbar .logo{margin-right:auto}
     <div class="card" style="margin-bottom:14px;border-color:#1abc9c;background:radial-gradient(circle at 0% 0%,rgba(26,188,156,.15),rgba(0,0,0,0) 60%)"><h3 style="font-size:20px;margin-bottom:8px">🏠 Teleport a casa · 🛡️ Zona segura</h3><div id="myHogar" class="small"></div></div>
     <div id="tribeSel"></div>
     <div id="peaceBan"></div>
-    <div class="card" style="margin-bottom:14px;border-color:#3b8f3b;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="img/rescate-icono.webp" alt="Esclavos" style="width:56px;height:56px;border-radius:10px;object-fit:cover"><div style="flex:1;min-width:160px"><h3 style="font-size:19px;margin:0">🛡️ Esclavos</h3><span class="small mut">Los soldados de tu tribu y lo que te cuenta cada uno</span></div><button onclick="esclavosAbrir()">Ver esclavos</button></div>
     <div class="card" style="margin-bottom:14px;border-color:#3498db"><h3 style="font-size:19px;margin-bottom:8px">📢 Mensajes de mi tribu</h3><div id="myTribeMsgs" class="small"></div></div>
     <div class="card" style="margin-bottom:14px;border-color:#1abc9c"><h3 style="font-size:19px;margin-bottom:8px">💬 Chat de la tribu</h3><div id="tChatBox" class="small" style="max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:rgba(0,0,0,.15)"><p class="mut">Cargando...</p></div><div style="display:flex;gap:6px"><input class="inp" id="tChatText" maxlength="300" placeholder="Escribile a tu tribu..." style="flex:1" onkeydown="if(event.key==='Enter')tChatSend()"><button onclick="tChatSend()">Enviar</button></div><p class="mut small" style="margin:6px 0 0">Lo ven solo los de tu tribu, acá en la página. ✓✓ = cuántos lo leyeron. Cada uno puede borrar sus mensajes y el líder puede borrar cualquiera.</p></div>
     <div class="card" style="margin-bottom:14px;border-color:#f1c40f"><h3 style="font-size:19px;margin-bottom:8px">🎖️ Rangos y pruebas de la tribu</h3><div id="myRangos" class="small"></div></div>
@@ -2740,6 +2739,53 @@ async function sdBuscar(esp) {
 }
 
 const COFRE_OL = { azul: { n: 3, el: '10 a 40', cont: 'ballesta, pica, espada, arco, armaduras Ghillie y de quitina' }, amarilla: { n: 4, el: '30 a 100', cont: 'fusil de asalto, arco compuesto, francotirador, escopeta, pistola y armaduras Metal y Riot' }, roja: { n: 5, el: '80 a 220', cont: 'armas, armaduras Riot, piezas de armadura Tek y espada Tek' }, morada: { n: 6, el: '150 a 400', cont: 'sobre todo Tek: armadura, rifle y espada, con calidad alta' } };
+
+// ---------- Mi tribu: solo botones, cada uno abre un popup que explica que hace (19/12) ----------
+// Lo de PvP (guerras, pactos, proteccion, paz) se saco de la pagina: esta guardado en web-pvp-tribu.md
+const TRIBU_BTNS = [
+  ['myTribeMsgs', '📢', 'Mensajes de la tribu', 'Lo que manda tu comandante', 'Acá ves los mensajes que mandan los comandantes a toda la tribu. Si tu rango alcanza, también podés escribir uno.'],
+  ['tChatBox', '💬', 'Chat de la tribu', 'Hablá con tu tribu', 'Un chat solo para tu tribu: lo que escribís acá lo ven tus compañeros, estén o no conectados al juego.'],
+  ['myRangos', '🎖️', 'Rangos', 'Qué hacer para ascender', 'Tu rango, el próximo y la prueba que tenés que cumplir para subir. Cada prueba da AC y sube un rango. El comandante las manda y las confirma.'],
+  ['myTAdmin', '🔑', 'Permisos', 'Quién puede invitar y pedidos para entrar', 'El líder decide quién de la tribu puede invitar gente. Abajo están también las solicitudes de los que quieren entrar.'],
+  ['myDiscord', '🎮', 'Canal de Discord', 'El canal de tu tribu', 'Tu tribu puede tener su propio canal de Discord. Acá se crea, se invita a los miembros y se maneja quién entra.'],
+  ['myMisiones', '🎯', 'Misiones de la tribu', 'Objetivos de todos juntos', 'Misiones que hace toda la tribu en equipo. Cada una muestra qué hay que lograr y cuánto falta.'],
+  ['__esclavos', '🛡️', 'Esclavos', 'Los soldados de tu tribu', 'Los soldados que rescataste con tu tribu: cómo están y qué te cuenta cada uno de lo que hizo (comedero, huerta, huevero).']
+];
+function armarTribu() {
+  const box = document.getElementById('accBox'); if (!box || document.getElementById('tribuBtns')) return;
+  const top = el => { while (el && el.parentElement && el.parentElement !== box) el = el.parentElement; return el && el.parentElement === box ? el : null; };
+  const holder = document.createElement('div'); holder.id = 'tribuHolder'; holder.style.display = 'none';
+  const grid = document.createElement('div'); grid.id = 'tribuBtns'; grid.className = 'grid'; grid.style.cssText = 'grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px';
+  grid.innerHTML = TRIBU_BTNS.map((b, i) => `<button class="tribu-b" onclick="tribuPop(${i})" style="text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;cursor:pointer"><span style="font-size:28px;display:block">${b[1]}</span><b style="font-size:17px;display:block;margin-top:4px">${b[2]}</b><span class="small mut">${b[3]}</span></button>`).join('');
+  const ref = top(document.getElementById('myTribeMsgs')) || top(document.getElementById('tChatBox'));
+  // todas las tarjetas del bloque "tribu" que no son botones se guardan ocultas (PvP, hexagonos, ir a un companero...)
+  const ids = ['peaceBan', 'myTribeMsgs', 'tChatBox', 'myRangos', 'myDiscord', 'myTAdmin', 'mySolic', 'myTp', 'myHex', 'myWars', 'myGuard', 'myMisiones', 'myPactos'];
+  const carts = new Set();
+  for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const c = el.closest('.card') || el; carts.add(c); }
+  if (ref) { ref.parentElement.insertBefore(grid, ref); grid.dataset.sub = 'tribu'; }
+  for (const c of carts) { const t = top(c); if (t && t !== c && t.id !== 'tribuHolder' && ![...t.querySelectorAll('.card')].some(k => !carts.has(k))) { t.dataset.sub = 'tribu'; holder.appendChild(t); } else holder.appendChild(c); }
+  holder.dataset.sub = 'tribu'; box.appendChild(holder);
+  const esc0 = document.getElementById('tribuEsc'); if (esc0) holder.appendChild(esc0);
+}
+function tribuPop(i) {
+  const b = TRIBU_BTNS[i], holder = document.getElementById('tribuHolder');
+  document.querySelectorAll('.tribuOv').forEach(e => e.remove());
+  const ov = document.createElement('div'); ov.className = 'tribuOv';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9998;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto';
+  const cerrar = () => { const c = ov.querySelector('.tribuCard'); if (c && holder) holder.appendChild(c); ov.remove(); };
+  ov.onclick = e => { if (e.target === ov) cerrar(); };
+  ov.innerHTML = `<div style="background:#12161f;border:2px solid var(--acc);border-radius:14px;max-width:640px;width:100%;padding:16px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;font-size:21px">${b[1]} ${b[2]}</h3><button class="b2" id="tribuX">✕ Cerrar</button></div><p class="small" style="margin:8px 0 12px;color:#ffd27f"><b>Qué hace:</b> ${b[4]}</p><div class="tribuBody"></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#tribuX').onclick = cerrar;
+  const body = ov.querySelector('.tribuBody');
+  if (b[0] === '__esclavos') { ov.remove(); esclavosAbrir(); return; }
+  const el = document.getElementById(b[0]), card = el && (el.closest('.card') || el);
+  if (!card) { body.textContent = 'No se pudo abrir.'; return; }
+  card.classList.add('tribuCard'); card.style.margin = '0'; body.appendChild(card);
+  if (b[0] === 'myTAdmin') { const s2 = document.getElementById('mySolic'), c2 = s2 && (s2.closest('.card') || s2); if (c2) { c2.classList.add('tribuCard2'); c2.style.margin = '12px 0 0'; body.appendChild(c2); const old = cerrar; ov.querySelector('#tribuX').onclick = () => { if (c2 && holder) holder.appendChild(c2); old(); }; ov.onclick = e => { if (e.target === ov) ov.querySelector('#tribuX').onclick(); }; } }
+}
+document.addEventListener('DOMContentLoaded', () => setTimeout(armarTribu, 0));
+if (document.readyState !== 'loading') setTimeout(armarTribu, 0);
 // ---------- Esclavos de la tribu (popup, 19/12) ----------
 async function esclavosAbrir() {
   const token = getTok(); if (!token) { alert('Primero vinculá tu cuenta (Mi cuenta).'); return; }
@@ -3708,17 +3754,22 @@ function renderRangos(R) {
   if (!R) { $('myRangos').innerHTML = '<p class="mut">No estás en ninguna tribu.</p>'; return; }
   const badge = (name, color) => `<span class="rk-b" style="color:${color}">${esc(name)}</span>`;
   const st = { activa: '⏳ en curso', cumplida: '✅ cumplida', vencida: '⌛ vencida', cancelada: '✖ cancelada' };
-  let h = `<p style="margin:0 0 6px">Tu rango en <b>${esc(R.tribe)}</b>: ${badge(R.me.name, R.me.color)}</p>
-    <div class="rk-ladder">${R.ranks.map(x => badge(x.name, x.color)).join('')}${badge(R.leader.name + ' (líder)', R.leader.color)}</div>
-    <p class="mut" style="margin:0 0 10px">El comandante manda pruebas a sus miembros. Cada prueba cumplida da <b>${R.reward} AC</b> y sube un rango. Desde <b>${esc(R.msgRank)}</b> se pueden mandar mensajes a la tribu.</p>`;
-  // lista de miembros con su rango
-  h += R.members.map(m => `<div class="rk-row">${badge(m.rank, m.color)} <b>${esc(m.char)}</b></div>`).join('');
-  const tests = R.tests.map(x => `<div class="tmsg"><b>${esc(x.target)}</b>: ${esc(x.text)} · ${st[x.status]}${x.status === 'activa' && !x.manual ? ` <span class="mut">(${x.value}/${x.goal})</span>` : ''}${x.status === 'activa' ? ` <span class="mut">· vence ${new Date(x.ends).toLocaleDateString('es-AR')}</span>` : ''}
+  const yo = String(($('accName') || {}).textContent || '').trim().toLowerCase();
+  const idx = R.ranks.findIndex(x => x.name === R.me.name), sig = idx >= 0 && idx < R.ranks.length - 1 ? R.ranks[idx + 1] : null;
+  const mias = R.tests.filter(x => String(x.target).toLowerCase() === yo && x.status === 'activa');
+  let h = `<div style="font-size:15px;margin-bottom:8px">Tu rango en <b>${esc(R.tribe)}</b>: ${badge(R.me.name, R.me.color)}${sig ? ` &nbsp;→ próximo: ${badge(sig.name, sig.color)}` : ''}</div>
+    <div class="rk-ladder" style="margin-bottom:10px">${R.ranks.map(x => badge(x.name, x.color)).join('')}${badge(R.leader.name + ' (líder)', R.leader.color)}</div>
+    <div style="background:#2a2410;border:1px solid #f1c40f;border-radius:8px;padding:10px;margin-bottom:10px"><b>🎯 Para ascender</b><br>${mias.length
+      ? mias.map(x => `${esc(x.text)} <span class="mut">${x.manual ? '(te la confirma tu comandante)' : `(${x.value}/${x.goal})`} · vence ${new Date(x.ends).toLocaleDateString('es-AR')}</span>`).join('<br>')
+      : `Cumplí una prueba que te mande tu comandante: cada una da <b>${R.reward} AC</b> y sube <b>1 rango</b>. Ahora no tenés ninguna: pedísela.`}</div>
+    <p class="mut" style="margin:0 0 8px">Desde <b>${esc(R.msgRank)}</b> podés mandar mensajes a la tribu.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 12px">${R.members.map(m => `<span>${badge(m.rank, m.color)} ${esc(m.char)}</span>`).join('')}</div>`;
+  const otros = R.tests.filter(x => !(String(x.target).toLowerCase() === yo && x.status === 'activa')).slice(0, 8);
+  if (otros.length) h += `<h4 style="margin:12px 0 6px">Pruebas de la tribu</h4>` + otros.map(x => `<div class="tmsg"><b>${esc(x.target)}</b>: ${esc(x.text)} · ${st[x.status]}${x.status === 'activa' && !x.manual ? ` <span class="mut">(${x.value}/${x.goal})</span>` : ''}
     ${R.isLeader && x.status === 'activa' ? `<div class="acts" style="margin-top:4px">${x.manual ? `<button onclick="rangoAct('confirm',${x.id})">✅ La cumplió</button>` : ''}<button class="b2" onclick="rangoAct('cancel',${x.id})">Cancelar</button></div>` : ''}</div>`).join('');
-  h += `<h4 style="margin:12px 0 6px">Pruebas</h4>${tests || '<p class="mut">No hay pruebas en curso.</p>'}`;
   if (R.isLeader) h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><select class="inp" id="rgTarget">${R.members.filter(m => !m.leader).map(m => `<option value="${esc(m.char)}">${esc(m.char)} (${esc(m.rank)})</option>`).join('')}</select>
     <select class="inp" id="rgTest" style="flex:1;min-width:200px">${R.catalog.map(c => `<option value="${c.id}">${esc(c.text)}</option>`).join('')}</select><button onclick="rangoSend()">Mandar prueba</button></div>
-    <p class="mut" style="margin-top:6px">Las pruebas de tamear, niveles, notas, engramas, PvP y horas se controlan solas. Las de traer materiales o construir las confirmás vos con el botón (1 por día por persona). Duran ${R.days} días.</p>`;
+    <p class="mut" style="margin-top:6px">Se controlan solas: tamear, niveles, notas, engramas y horas. Traer materiales o construir las confirmás vos con el botón (1 por día por persona). Duran ${R.days} días.</p>`;
   $('myRangos').innerHTML = h;
 }
 async function rangoSend() {
@@ -4874,7 +4925,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612190345';
+const WEB_VERSION = '202612190415';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
