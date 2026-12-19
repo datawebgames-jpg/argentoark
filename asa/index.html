@@ -576,6 +576,8 @@ nav.topbar .logo{margin-right:auto}
 .ol-i{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c)}
 .ol-i b{font-size:17px;color:var(--c)}.ol-i small{display:block;color:var(--mut);font-size:12.5px;margin:4px 0}
 .ol-i button{width:100%;margin-top:8px}
+/* (19/12) Invasion Dragontopia apagada por ahora: los que no tienen Dragontopia no ven el dirigible. Para volver: sacar esta regla y poner ACTIVO=true en piratas.js */
+.pirCard,#iniPiratas{display:none!important}
 </style>
 <style>
 .cuida{position:relative;margin-bottom:16px;border-radius:18px;overflow:hidden;aspect-ratio:1408/768;background:#111 url(img/cuidador.webp) center/cover no-repeat;box-shadow:0 6px 30px rgba(0,0,0,.45)}
@@ -4925,7 +4927,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612190415';
+const WEB_VERSION = '202612190500';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
