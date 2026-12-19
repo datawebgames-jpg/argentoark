@@ -4970,7 +4970,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612191800';
+const WEB_VERSION = '202612191900';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5598,7 +5598,7 @@ async function impTodos() {
 <div class="nota"><b>Desde Argentina</b> (Mercado Pago, o cualquier banco o billetera):<br>transferí al alias:</div>
 <div class="al" id="donAlias">danielmfaggi</div>
 <button class="b" onclick="donCopiar()">📋 Copiar alias</button>
-<div class="nota" style="text-align:center">O si usás <b>Lemon</b>, alias:<div class="al" style="font-size:18px" id="donAlias2">danilmfaggiil</div><button class="b" onclick="donCopiar2()">📋 Copiar alias de Lemon</button></div>
+<div class="nota" style="text-align:center">O si usás <b>Lemon</b>, alias:<div class="al" style="font-size:18px" id="donAlias2">danielmfaggil</div><button class="b" onclick="donCopiar2()">📋 Copiar alias de Lemon</button></div>
 
 <button class="b" style="background:#009ee3" onclick="window.open('https://link.mercadopago.com.ar/dataweb','_blank')">💳 Pagar con tarjeta (Mercado Pago)</button>
 <div class="nota"><b>Desde otro país (Uruguay, etc.):</b> el alias solo funciona entre cuentas argentinas. Probá con el botón de tarjeta de arriba (depende de tu banco). Si no te deja, escribile a Mauri por Discord o en el juego y te pasamos otra forma de pagar en tu moneda.</div>
@@ -5609,7 +5609,7 @@ async function impTodos() {
 function donAbrir(){document.getElementById('donBg').style.display='flex'}
 function donCerrar(){document.getElementById('donBg').style.display='none'}
 function donCopiar(){var a='danielmfaggi';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias');e.textContent='✅ Copiado: '+a;setTimeout(function(){e.textContent=a},2000)}
-function donCopiar2(){var a='danilmfaggiil';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias2');e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
+function donCopiar2(){var a='danielmfaggil';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias2');e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
 </script>
 </body>
 </html>
