@@ -4970,7 +4970,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612201400';
+const WEB_VERSION = '202612201500';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5597,32 +5597,42 @@ async function impTodos() {
 <div class="small" style="text-align:center">Tu aporte paga el servidor, la luz y la PC que lo mantiene prendido. ¡Gracias por bancar la comunidad! 💛</div>
 
 <div class="don-sec" style="border-color:#009ee3">
-<div class="don-tit" style="color:#5cc8ff">🇦🇷 Desde Argentina · Mercado Pago</div>
-<div class="small mut">Transferí al alias (sirve desde cualquier banco o billetera argentina):</div>
+<div class="don-tit" style="color:#5cc8ff">🇦🇷 Pagar en PESOS (desde Argentina)</div>
+<div class="small mut">Elegí una cuenta. Sirve desde cualquier banco o billetera argentina.</div>
+<div class="don-sub">Mercado Pago · alias</div>
 <div class="al" id="donAlias">danielmfaggi</div>
-<button class="b" onclick="donCp('donAlias','danielmfaggi')">📋 Copiar alias de Mercado Pago</button>
+<button class="b" onclick="donCp('donAlias','danielmfaggi')">📋 Copiar alias</button>
+<div class="don-sub">Mercado Pago · CVU</div>
+<div class="al don-num" id="donMpCvu">0000003100052708866428</div>
+<button class="b" onclick="donCp('donMpCvu','0000003100052708866428')">📋 Copiar CVU</button>
 <button class="b" style="background:#009ee3" onclick="window.open('https://link.mercadopago.com.ar/dataweb','_blank')">💳 Pagar con tarjeta (Mercado Pago)</button>
-<div class="small mut" style="margin-top:6px">¿Usás Lemon? Alias:</div>
+<div class="don-sub">Lemon · alias</div>
 <div class="al" style="font-size:17px" id="donAlias2">danielmfaggil</div>
 <button class="b" style="background:#2c8a5a" onclick="donCp('donAlias2','danielmfaggil')">📋 Copiar alias de Lemon</button>
+<div class="don-sub">Brubank · CBU en pesos</div>
+<div class="al don-num" id="donBruArs">1430001713025343260012</div>
+<button class="b" style="background:#1f6feb" onclick="donCp('donBruArs','1430001713025343260012')">📋 Copiar CBU en pesos</button>
 </div>
 
 <div class="don-sec" style="border-color:#c084fc">
-<div class="don-tit" style="color:#d8a8ff">🌎 Desde el exterior · Prex Argentina</div>
-<div class="small mut">Para pagar desde otro país, enviá a la cuenta Prex:</div>
-<div class="small mut" style="margin-top:4px">Alias:</div>
+<div class="don-tit" style="color:#d8a8ff">🌎 Pagar desde el EXTERIOR</div>
+<div class="small mut">Si pagás desde otro país, usá una de estas dos opciones:</div>
+<div class="don-sub">Prex Argentina · alias</div>
 <div class="al" style="font-size:19px;color:#e2b8ff" id="donPrex1">datawen.PREX</div>
 <button class="b" style="background:#7c3aed" onclick="donCp('donPrex1','datawen.PREX')">📋 Copiar alias de Prex</button>
-<div class="small mut" style="margin-top:6px">o CVU:</div>
-<div class="al" style="font-size:16px;color:#e2b8ff;word-break:break-all" id="donPrex2">0000013000324298957</div>
+<div class="don-sub">Prex Argentina · CVU</div>
+<div class="al don-num" style="color:#e2b8ff" id="donPrex2">0000013000324298957</div>
 <button class="b" style="background:#7c3aed" onclick="donCp('donPrex2','0000013000324298957')">📋 Copiar CVU de Prex</button>
-<div class="small mut" style="margin-top:6px">Si tu banco o billetera no te deja, escribile a Mauri por Discord o en el juego y vemos otra forma de pagar en tu moneda.</div>
+<div class="don-sub">Brubank · CBU en DÓLARES (USD)</div>
+<div class="al don-num" style="color:#9cf5b8" id="donBruUsd">1430001714025343260020</div>
+<button class="b" style="background:#15803d" onclick="donCp('donBruUsd','1430001714025343260020')">📋 Copiar CBU en dólares</button>
+<div class="small mut" style="margin-top:6px"><b>¿Cuál uso?</b> Si querés mandar en dólares, usá el CBU en dólares de Brubank. Si querés mandar en pesos, usá Prex. Si tu banco o billetera no te deja, escribile a Mauri por Discord o en el juego y vemos otra forma.</div>
 </div>
 
 <div class="small mut" style="text-align:center">Después de donar avisá en el juego o por Discord con tu nombre, así te lo agradecemos y te damos tu premio. 🎁</div>
 <button class="b x" onclick="donCerrar()">Cerrar</button>
 </div></div>
-<style>.don-sec{border:2px solid;border-radius:12px;padding:10px;margin:10px 0;background:#0c1914}.don-tit{font-weight:700;font-size:15px;margin-bottom:4px}</style>
+<style>.don-sec{border:2px solid;border-radius:12px;padding:10px;margin:10px 0;background:#0c1914}.don-tit{font-weight:700;font-size:15px;margin-bottom:4px}.don-sub{font-size:12px;font-weight:700;color:#cfd;margin:8px 0 2px}.al.don-num,#donBox .don-num{font-size:15px;word-break:break-all;letter-spacing:.5px}</style>
 <script>
 function donAbrir(){document.getElementById('donBg').style.display='flex'}
 function donCerrar(){document.getElementById('donBg').style.display='none'}
