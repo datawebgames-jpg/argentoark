@@ -1,5 +1,23 @@
 [
  {
+  "fecha": "2026-12-20",
+  "titulo": "🐢 Bancos de peces, esclavos que recorren la base y donaciones",
+  "nuevo": [
+   "🐢 BANCOS DE PECES JUNTO A LOS MEGACHELON: así se doma la tortuga gigante. Hay siempre 2 bancos cerca de cada una; si se los comen, el reemplazo aparece a la media hora.",
+   "🚶 /nombre recorrer: tu esclavo camina por toda la base, de comedero en comedero y de heladera en heladera. Saluda a los de tu tribu por el nombre (al líder y a los sargentos distinto), les dice cosas a los extraños que pasan por tu base y si ve un salvaje carnívoro lo ataca y avisa con una ALERTA ROJA.",
+   "🌱 /nombre huerta y /nombre comedero ahora también caminan: va hasta las parcelas (o los comederos), las mira y vuelve a la heladera.",
+   "🍖 El comedero del esclavo carga SOLO carne cruda y bayas. Los piensos que hubiera en los comederos se devuelven a las heladeras.",
+   "🥚 Los huevos que da el server al matar un magmasaurio, un rock drake o un deinonychus (y los de los nidos) ahora salen macho o hembra al azar, no solo hembra.",
+   "🎉 Cuando matás al Rex del rescate y te llevás tu esclavo, sale un cartel gigante de agradecimiento para todo el server.",
+   "💝 Botón flotante de DONACIONES en la página (PC y celular): alias de Mercado Pago, alias de Lemon y link de pago con tarjeta. Es la forma de bancar el server. ¡Gracias!",
+   "🏅 Los 32 logros de Steam de ARK son misiones con AC (de 25 a 300 según lo difíciles que son). Están en Eventos.",
+   "🗣️ El pueblo habla menos en el chat: charla solo cada 3 o 4 horas y solo de eventos y novedades."
+  ],
+  "arreglado": [
+   "🛡️ Rescate del Rex: si el Rex lo mataba un dino o una torreta tuya, el esclavo no se entregaba. Ahora se busca a un jugador conectado de la misma tribu y se le da a él."
+  ]
+ },
+ {
   "fecha": "2026-12-19",
   "titulo": "🛡️ Esclavos, rescate del Rex y cofre del tesoro en las oleadas",
   "nuevo": [
