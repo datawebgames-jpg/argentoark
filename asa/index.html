@@ -4970,7 +4970,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612200200';
+const WEB_VERSION = '202612201400';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5592,24 +5592,41 @@ async function impTodos() {
 <button id="donFlot" onclick="donAbrir()" aria-label="Donaciones"><span>DONAR</span></button>
 <button id="donTop" onclick="donAbrir()"><img src="img/donaciones.webp" alt="">Donaciones</button>
 <div id="donBg" onclick="if(event.target===this)donCerrar()"><div id="donBox">
-<img src="img/donaciones.webp" alt="Donaciones" style="width:150px;display:block;margin:0 auto;border-radius:14px">
+<img src="img/donaciones.webp" alt="Donaciones" style="width:140px;display:block;margin:0 auto;border-radius:14px">
 <h2>Ayudá a ArgentoPro</h2>
-<div class="small">Tu aporte paga el servidor, la luz y la PC que lo mantiene prendido. ¡Gracias por bancar la comunidad! 💛</div>
-<div class="nota"><b>Desde Argentina</b> (Mercado Pago, o cualquier banco o billetera):<br>transferí al alias:</div>
-<div class="al" id="donAlias">danielmfaggi</div>
-<button class="b" onclick="donCopiar()">📋 Copiar alias</button>
-<div class="nota" style="text-align:center">O si usás <b>Lemon</b>, alias:<div class="al" style="font-size:18px" id="donAlias2">danielmfaggil</div><button class="b" onclick="donCopiar2()">📋 Copiar alias de Lemon</button></div>
+<div class="small" style="text-align:center">Tu aporte paga el servidor, la luz y la PC que lo mantiene prendido. ¡Gracias por bancar la comunidad! 💛</div>
 
+<div class="don-sec" style="border-color:#009ee3">
+<div class="don-tit" style="color:#5cc8ff">🇦🇷 Desde Argentina · Mercado Pago</div>
+<div class="small mut">Transferí al alias (sirve desde cualquier banco o billetera argentina):</div>
+<div class="al" id="donAlias">danielmfaggi</div>
+<button class="b" onclick="donCp('donAlias','danielmfaggi')">📋 Copiar alias de Mercado Pago</button>
 <button class="b" style="background:#009ee3" onclick="window.open('https://link.mercadopago.com.ar/dataweb','_blank')">💳 Pagar con tarjeta (Mercado Pago)</button>
-<div class="nota"><b>Desde otro país (Uruguay, etc.):</b> el alias solo funciona entre cuentas argentinas. Probá con el botón de tarjeta de arriba (depende de tu banco). Si no te deja, escribile a Mauri por Discord o en el juego y te pasamos otra forma de pagar en tu moneda.</div>
-<div class="small mut" style="text-align:center">Después de donar avisá en el juego o por Discord con tu nombre, así te lo agradecemos y te damos tu premio.</div>
+<div class="small mut" style="margin-top:6px">¿Usás Lemon? Alias:</div>
+<div class="al" style="font-size:17px" id="donAlias2">danielmfaggil</div>
+<button class="b" style="background:#2c8a5a" onclick="donCp('donAlias2','danielmfaggil')">📋 Copiar alias de Lemon</button>
+</div>
+
+<div class="don-sec" style="border-color:#c084fc">
+<div class="don-tit" style="color:#d8a8ff">🌎 Desde el exterior · Prex Argentina</div>
+<div class="small mut">Para pagar desde otro país, enviá a la cuenta Prex:</div>
+<div class="small mut" style="margin-top:4px">Alias:</div>
+<div class="al" style="font-size:19px;color:#e2b8ff" id="donPrex1">datawen.PREX</div>
+<button class="b" style="background:#7c3aed" onclick="donCp('donPrex1','datawen.PREX')">📋 Copiar alias de Prex</button>
+<div class="small mut" style="margin-top:6px">o CVU:</div>
+<div class="al" style="font-size:16px;color:#e2b8ff;word-break:break-all" id="donPrex2">0000013000324298957</div>
+<button class="b" style="background:#7c3aed" onclick="donCp('donPrex2','0000013000324298957')">📋 Copiar CVU de Prex</button>
+<div class="small mut" style="margin-top:6px">Si tu banco o billetera no te deja, escribile a Mauri por Discord o en el juego y vemos otra forma de pagar en tu moneda.</div>
+</div>
+
+<div class="small mut" style="text-align:center">Después de donar avisá en el juego o por Discord con tu nombre, así te lo agradecemos y te damos tu premio. 🎁</div>
 <button class="b x" onclick="donCerrar()">Cerrar</button>
 </div></div>
+<style>.don-sec{border:2px solid;border-radius:12px;padding:10px;margin:10px 0;background:#0c1914}.don-tit{font-weight:700;font-size:15px;margin-bottom:4px}</style>
 <script>
 function donAbrir(){document.getElementById('donBg').style.display='flex'}
 function donCerrar(){document.getElementById('donBg').style.display='none'}
-function donCopiar(){var a='danielmfaggi';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias');e.textContent='✅ Copiado: '+a;setTimeout(function(){e.textContent=a},2000)}
-function donCopiar2(){var a='danielmfaggil';try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById('donAlias2');e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
+function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById(id);e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
 </script>
 </body>
 </html>
