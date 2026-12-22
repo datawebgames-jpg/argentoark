@@ -60,7 +60,7 @@ h1{font-size:1.9em;text-align:center}
 .tapa.fuera{display:none}
 </style></head><body>
 <div class="tapa" id="tapa" onclick="abrirLibro()"><div class="cubierta"><img src="img/cuento.webp" alt=""><h1>Cuento de nuestro amado ArgentoPro</h1><small>Tocá para abrir el libro</small></div></div>
-<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="irA('descarga')">⬇️ Descargar</button><button onclick="reiniciar()">📖 Empezar</button></div>
+<div class="top"><a class="fuera" href="asa/">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="irA('descarga')">⬇️ Descargar</button><button onclick="reiniciar()">📖 Empezar</button></div>
 <div class="mesa" id="mesa"><div class="libro3d" id="libro3d"><div class="pag izq" id="izq"></div><div class="pag der" id="der"></div></div></div>
 <button class="flecha izq" id="fizq" onclick="pasar(-1)">‹</button><button class="flecha der" id="fder" onclick="pasar(1)">›</button>
 <script>
@@ -185,7 +185,7 @@ function girar(t) {
   setTimeout(() => { pintar(t); leaf.remove(); ocupado = false; }, 1010);
 }
 const pasar = d => girar(cur + d);
-function irA(id) { if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'ase.html'; return; } if (primera[id] === undefined) return; girar(doble ? Math.floor(primera[id] / 2) : primera[id]); }
+function irA(id) { if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'asa/'; return; } if (primera[id] === undefined) return; girar(doble ? Math.floor(primera[id] / 2) : primera[id]); }
 function reiniciar() { girar(0); }
 function abrirLibro() { const t = document.getElementById('tapa'); if (t.classList.contains('abre')) return; t.classList.add('abre'); setTimeout(() => t.classList.add('fuera'), 1400); }
 
