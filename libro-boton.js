@@ -22,12 +22,11 @@
   };
   window.cerrarLibroPopup = function () { m.classList.remove('on'); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.cerrarLibroPopup(); });
-  // enlace en el menu de arriba (despues de "Inicio")
-  var nav = document.querySelector('nav'); if (nav) {
-    var a = document.createElement('a'); a.href = 'javascript:void 0'; a.textContent = '📖 Cuento'; a.onclick = function () { window.abrirLibroPopup(); };
-    a.style.cssText = 'background:linear-gradient(135deg,#c8923a,#8c2f1b);color:#fff;border-radius:8px;font-weight:700';
-    var ini = nav.querySelector('a[href="#inicio"]'); if (ini && ini.nextSibling) nav.insertBefore(a, ini.nextSibling); else nav.appendChild(a);
-  }
+  // donde dice "Historia" (menu, mosaico del Inicio, menu de ASA) se abre el libro como popup
+  document.querySelectorAll('a[href="historia.html"]').forEach(function (a) {
+    a.setAttribute('href', 'javascript:void 0'); a.addEventListener('click', function (e) { e.preventDefault(); window.abrirLibroPopup(); });
+    a.innerHTML = a.innerHTML.replace('📚', '📖');
+  });
   // tarjeta con la tapa: se pone donde haya un contenedor .lbSlot (ase.html) o al principio de la pagina
   window.lbTarjeta = function () { return '<a class="lbCard" onclick="abrirLibroPopup()"><img src="' + base + 'img/cuento.webp" alt=""><div><b>📖 Cuento de nuestro amado ArgentoPro</b><span>Un libro de aventuras que se abre y pasa las hojas: «Había una vez…». Elegí a qué personaje seguir.</span><br><em>Abrir el libro</em></div></a>'; };
   var slot = document.querySelector('.lbSlot'); if (slot) slot.innerHTML = window.lbTarjeta();

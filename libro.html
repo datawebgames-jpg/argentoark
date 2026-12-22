@@ -60,7 +60,7 @@ h1{font-size:1.9em;text-align:center}
 .tapa.fuera{display:none}
 </style></head><body>
 <div class="tapa" id="tapa" onclick="abrirLibro()"><div class="cubierta"><img src="img/cuento.webp" alt=""><h1>Cuento de nuestro amado ArgentoPro</h1><small>Tocá para abrir el libro</small></div></div>
-<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="reiniciar()">📖 Empezar</button></div>
+<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="irA('descarga')">⬇️ Descargar</button><button onclick="reiniciar()">📖 Empezar</button></div>
 <div class="mesa" id="mesa"><div class="libro3d" id="libro3d"><div class="pag izq" id="izq"></div><div class="pag der" id="der"></div></div></div>
 <button class="flecha izq" id="fizq" onclick="pasar(-1)">‹</button><button class="flecha der" id="fder" onclick="pasar(1)">›</button>
 <script>
@@ -805,7 +805,22 @@ PAGS.asa_tru.op = [['🏰 Subir al castillo del Patrón', 'asa_tru_f1'], ['🌊 
 PAGS.asa_kar.op = [['❄️ Quedarse en las nieves', 'asa_kar_f1'], ['🐦 Volver a la cueva de los pajaritos', 'asa_kar_f2']];
 PAGS.asa_mau.op = [['🏦 Trabajar en el Banco', 'asa_mau_f1'], ['🍖 Armar el asado eterno', 'asa_mau_f2']];
 
-const ORDEN = ["exlibris","habia","prologo","pueblo_nace","hub","ivy1","ivy2a","ivy2b","ivy3","ivy_fin1","ivy_fin2","kem1","kem2a","kem2b","kem3","kem_fin1","kem_fin2","kar1","kar2a","kar2b","kar3","kar_fin1","kar_fin2","unr1","unr2","unr3","unr_fin1","unr_fin2","arq1","arq2a","arq2b","arq3","arq_fin1","arq_fin2","tru1","tru2","tru_fin1","tru_fin2","ale1","ale2","ale_fin1","ale_fin2","ase_mas","mil1","kra1","ag7","pot1","ces1","xmo1","parte_caza","caza_dodorex","caza_tio","caza_alfas","caza_wyvern","caza_fjordur","parte_peleas","pelea_asedio","pelea_trampas","pelea_abandonada","pelea_juicio","pelea_paz","parte_pueblo","pue1","pue2","pue3","pue4","pue5","pleito_deuda","pleito_truco","pleito_lucia","pleito_asado","pleito_colores","pleito_cachito","parte_anec","anec_rex","anec_mensaje","anec_museo","anec_cumple","anec_internet","mapas1","mapa_isla","mapa_fjordur","mapa_gen","jefes1","jefe_reina","jefe_gorila","jefe_dragon","jefes_rank","even1","even2","even3","lid1","asa1","asa2","asa3","asa4","asa5","asa6","parte_asa","asa_nanuqo","asa_rex48","asa_castillo","asa_barco","asa_grinch","asa_hub","asa_tru","asa_tru_f1","asa_tru_f2","asa_kar","asa_kar_f1","asa_kar_f2","asa_mau","asa_mau_f1","asa_mau_f2","asa_meg","asa_agu","asa_rol","asa_min","asa_otr","silencio","voto","gracias","final"];
+P('descarga', { cap: 'Epílogo', t: 'Llevate el libro', img: 'img/cuento.webp', pie: 'Cuento de nuestro amado ArgentoPro',
+  txt: ['Este cuento es de todos los que jugaron. Podés <b>descargarlo gratis</b> en un solo archivo y leerlo cuando quieras, sin internet, en el celular o en la computadora: se abre con cualquier navegador y mantiene las hojas, las imágenes y todas las aventuras.',
+    '<div class="centro" id="dlBox"><button class="op" style="text-align:center" onclick="descargarLibro()">⬇️ Descargar el libro (gratis)</button></div>',
+    'Si te gustó y querés ayudar a que sigamos haciendo cosas como ésta, podés dejar una <b>donación voluntaria</b> por Mercado Pago, al alias:',
+    '<div class="centro"><button class="op" style="text-align:center;font-size:1.05em" onclick="copiarAlias(this)">💝 danielmfaggi <span class="pg">tocá para copiar</span></button></div>',
+    '<i>Nada es obligatorio: el libro es gratis para todos. Y gracias, de corazón, por haber sido parte de ArgentoPro.</i>'],
+  op: [['🧭 Volver al índice', 'hub']] });
+PAGS.final.op = [['⬇️ Descargar el libro (gratis o con donación)', 'descarga'], ['🏰 Ir a la página de ASA', 'irasa'], ['🏠 Volver a la página principal', 'irhome'], ['📖 Leer otra vez desde el principio', 'exlibris']];
+
+const ORDEN = ["exlibris","habia","prologo","pueblo_nace","hub","ivy1","ivy2a","ivy2b","ivy3","ivy_fin1","ivy_fin2","kem1","kem2a","kem2b","kem3","kem_fin1","kem_fin2","kar1","kar2a","kar2b","kar3","kar_fin1","kar_fin2","unr1","unr2","unr3","unr_fin1","unr_fin2","arq1","arq2a","arq2b","arq3","arq_fin1","arq_fin2","tru1","tru2","tru_fin1","tru_fin2","ale1","ale2","ale_fin1","ale_fin2","ase_mas","mil1","kra1","ag7","pot1","ces1","xmo1","parte_caza","caza_dodorex","caza_tio","caza_alfas","caza_wyvern","caza_fjordur","parte_peleas","pelea_asedio","pelea_trampas","pelea_abandonada","pelea_juicio","pelea_paz","parte_pueblo","pue1","pue2","pue3","pue4","pue5","pleito_deuda","pleito_truco","pleito_lucia","pleito_asado","pleito_colores","pleito_cachito","parte_anec","anec_rex","anec_mensaje","anec_museo","anec_cumple","anec_internet","mapas1","mapa_isla","mapa_fjordur","mapa_gen","jefes1","jefe_reina","jefe_gorila","jefe_dragon","jefes_rank","even1","even2","even3","lid1","asa1","asa2","asa3","asa4","asa5","asa6","parte_asa","asa_nanuqo","asa_rex48","asa_castillo","asa_barco","asa_grinch","asa_hub","asa_tru","asa_tru_f1","asa_tru_f2","asa_kar","asa_kar_f1","asa_kar_f2","asa_mau","asa_mau_f1","asa_mau_f2","asa_meg","asa_agu","asa_rol","asa_min","asa_otr","silencio","voto","gracias","final","descarga"];
+const OFFLINE = false;
+function descargarLibro() {
+  if (OFFLINE) { alert('Ya tenés el libro descargado: es este mismo archivo. ¡Que lo disfrutes!'); return; }
+  const a = document.createElement('a'); a.href = 'descargas/Cuento-ArgentoPro.html'; a.download = 'Cuento-ArgentoPro.html'; document.body.appendChild(a); a.click(); a.remove();
+}
+function copiarAlias(b) { const t = 'danielmfaggi'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { }); const o = b.innerHTML; b.innerHTML = '✅ Alias copiado: danielmfaggi'; setTimeout(() => { b.innerHTML = o; }, 2500); }
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 let doble = true, paginas = [], primera = {}, cur = 0, ocupado = false;
 

@@ -60,7 +60,7 @@ h1{font-size:1.9em;text-align:center}
 .tapa.fuera{display:none}
 </style></head><body>
 <div class="tapa" id="tapa" onclick="abrirLibro()"><div class="cubierta"><img src="img/cuento.webp" alt=""><h1>Cuento de nuestro amado ArgentoPro</h1><small>Tocá para abrir el libro</small></div></div>
-<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="reiniciar()">📖 Empezar</button></div>
+<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="irA('descarga')">⬇️ Descargar</button><button onclick="reiniciar()">📖 Empezar</button></div>
 <div class="mesa" id="mesa"><div class="libro3d" id="libro3d"><div class="pag izq" id="izq"></div><div class="pag der" id="der"></div></div></div>
 <button class="flecha izq" id="fizq" onclick="pasar(-1)">‹</button><button class="flecha der" id="fder" onclick="pasar(1)">›</button>
 <script>
@@ -70,6 +70,12 @@ const PAGS = {};
 function P(id, o) { PAGS[id] = o; }
 /*PAGINAS*/
 /*ORDEN*/
+const OFFLINE = false;
+function descargarLibro() {
+  if (OFFLINE) { alert('Ya tenés el libro descargado: es este mismo archivo. ¡Que lo disfrutes!'); return; }
+  const a = document.createElement('a'); a.href = 'descargas/Cuento-ArgentoPro.html'; a.download = 'Cuento-ArgentoPro.html'; document.body.appendChild(a); a.click(); a.remove();
+}
+function copiarAlias(b) { const t = 'danielmfaggi'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { }); const o = b.innerHTML; b.innerHTML = '✅ Alias copiado: danielmfaggi'; setTimeout(() => { b.innerHTML = o; }, 2500); }
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 let doble = true, paginas = [], primera = {}, cur = 0, ocupado = false;
 
