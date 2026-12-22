@@ -814,7 +814,110 @@ P('descarga', { cap: 'Epílogo', t: 'Llevate el libro', img: 'img/cuento.webp', 
   op: [['🧭 Volver al índice', 'hub']] });
 PAGS.final.op = [['⬇️ Descargar el libro (gratis o con donación)', 'descarga'], ['🏰 Ir a la página de ASA', 'irasa'], ['🏠 Volver a la página principal', 'irhome'], ['📖 Leer otra vez desde el principio', 'exlibris']];
 
-const ORDEN = ["exlibris","habia","prologo","pueblo_nace","hub","ivy1","ivy2a","ivy2b","ivy3","ivy_fin1","ivy_fin2","kem1","kem2a","kem2b","kem3","kem_fin1","kem_fin2","kar1","kar2a","kar2b","kar3","kar_fin1","kar_fin2","unr1","unr2","unr3","unr_fin1","unr_fin2","arq1","arq2a","arq2b","arq3","arq_fin1","arq_fin2","tru1","tru2","tru_fin1","tru_fin2","ale1","ale2","ale_fin1","ale_fin2","ase_mas","mil1","kra1","ag7","pot1","ces1","xmo1","parte_caza","caza_dodorex","caza_tio","caza_alfas","caza_wyvern","caza_fjordur","parte_peleas","pelea_asedio","pelea_trampas","pelea_abandonada","pelea_juicio","pelea_paz","parte_pueblo","pue1","pue2","pue3","pue4","pue5","pleito_deuda","pleito_truco","pleito_lucia","pleito_asado","pleito_colores","pleito_cachito","parte_anec","anec_rex","anec_mensaje","anec_museo","anec_cumple","anec_internet","mapas1","mapa_isla","mapa_fjordur","mapa_gen","jefes1","jefe_reina","jefe_gorila","jefe_dragon","jefes_rank","even1","even2","even3","lid1","asa1","asa2","asa3","asa4","asa5","asa6","parte_asa","asa_nanuqo","asa_rex48","asa_castillo","asa_barco","asa_grinch","asa_hub","asa_tru","asa_tru_f1","asa_tru_f2","asa_kar","asa_kar_f1","asa_kar_f2","asa_mau","asa_mau_f1","asa_mau_f2","asa_meg","asa_agu","asa_rol","asa_min","asa_otr","silencio","voto","gracias","final","descarga"];
+/* ===== QUINTA TANDA: bodas, sangre en la arena, buenos y malos (con datos reales del server) ===== */
+P('parte_bodas', { cap: 'Libro séptimo', t: 'Las bodas de la Isla', img: 'img/wiki/Megaloceros.png', pie: 'Los ciervos llevaron las flores',
+  txt: ['En la Isla se peleaba, se cazaba y se domaba, pero también se amaba. Y como todo en ArgentoPro, hasta el amor tenía su ceremonia: un anillo (de plata o de oro, según el bolsillo), un padrino, un registro y, al fondo, la voz grave del <b>Padre Argento</b>, que casaba a quien se animara.',
+    'Cinco parejas pasaron por el altar mientras duró el cluster. Estas son sus historias.'] });
+
+P('boda_ivy_karito', { cap: 'Bodas', t: 'IvyLuna y Karito: el anillo de oro', img: 'img/wiki/Fenrir.png', pie: 'Un Fenrir de blanco, de padrino',
+  txt: ['Fue el 20 de noviembre, un sábado de cielo limpio, y fue la única boda de la Isla con <b>anillo de oro</b>. IvyLuna, la que se había muerto doscientas ochenta y una veces, y Karito, la que le hablaba despacito a los dinos, se encontraron frente al Obelisco con los ojos brillantes y las manos temblando.',
+    'El pueblo entero se vistió de fiesta. Doña Rosa trajo las empanadas. Marcela forjó los anillos. Estelita llevó un ramo de flores raras que cantaban bajito. Don Ramón, de pie, con el sombrero en las manos, hizo de testigo.',
+    [['El Padre Argento', 'IvyLuna, ¿aceptás a Karito como esposa, en lo bueno y en lo malo, en el PvE y en el PvP, en la riqueza y en la pobreza de AC, hasta que el server las separe?'], ['IvyLuna', 'Sí, acepto. Aunque me muera otra vez.'], ['El Padre Argento', 'Karito, ¿y vos?'], ['Karito', 'Acepto. Pero que no me hagan domar al Rex del cura.']],
+    'Cuando se besaron, el cielo se llenó de pájaros. La Isla no lo olvidó nunca: después de tantas caídas y tantas domas, las dos habían encontrado un lugar en el que quedarse.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('boda_alee_such', { cap: 'Bodas', t: 'AleeXis25 y SuchSpeed: los EQQD brindan', img: 'img/wiki/Thylacoleo.png', pie: 'El Tilacoleo cuidó la puerta',
+  txt: ['El mismo 20 de noviembre, a pocas horas de la otra, se casaron <b>AleeXis25</b> y <b>SuchSpeed</b>, los dos pilares de los EQQD. Anillo de plata, traje de batalla y flechas cruzadas a modo de arco.',
+    'Los EQQD llegaron en formación. La ceremonia fue cortita, porque AleeXis25 tenía un asedio a la noche y SuchSpeed, un Giganoto que cuidar. Pero hubo un detalle que el pueblo recordó siempre: <b>IvyLuna, que andaba por ahí con el vestido de novia puesto, les regaló doscientas monedas</b> como presente, en dos aportes de cien.',
+    [['SuchSpeed', 'Che, Alee, ¿te das cuenta? Cincuenta alfas y todavía no te animabas a decirme nada.'], ['AleeXis25', 'Es que no me salía la puntería.'], ['SuchSpeed', 'Para el amor sos pésimo. Para el arco, no.']],
+    'Brindaron con chicha y con mate, sentados al borde de un acantilado. Y mientras la luna subía, los dos se quedaron en silencio, mirando juntos el mar. Habían peleado juntos, y ahora sabían que lo harían para siempre.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('boda_kempy_kratos', { cap: 'Bodas', t: 'Kempysito y KratosMache: los Trolistas lloran de risa', img: 'img/wiki/Giganotosaurus_Saddle.png', pie: 'Las sillas de Giganoto, adornadas con flores',
+  txt: ['Dos días después de las otras, el 22 de noviembre, hubo otra boda: la de <b>Kempysito</b> y <b>KratosMache</b>, los dos grandes cazadores de Los Trolistas. Anillo de plata, y una fiesta que, según el pueblo, fue la más ruidosa de toda la historia.',
+    'Los Trolistas decoraron la base con globos de cuero de Dilofosaurio. Pusieron música. Armaron un asado de veinte metros. Y en el momento más solemne, cuando el Padre Argento pidió silencio, un Parasaur se asustó y salió corriendo con la torta.',
+    [['El Padre Argento', 'Hermanos, estamos aquí reunidos…'], ['El Pibe Matías', '¡Se escapa la torta!'], ['KratosMache', '¡Atrápenla, es de chocolate!'], ['Kempysito', 'Yo ya dije que sí. Que alguien agarre la torta.']],
+    'La torta no se salvó. Pero la pareja sí. Esa noche, mientras los demás perseguían al Parasaur, Kempysito y KratosMache se sentaron en un banco, con el mate en la mano, y se rieron hasta que les dolió la panza. <i>«Así es nuestra vida»</i>, dijo uno. <i>«Perfecta»</i>, respondió el otro.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('boda_kenshi_roma', { cap: 'Bodas', t: 'Kenshi y Roma: la corona y el anillo', img: 'img/wiki/Rock_Drake.png', pie: 'El drake de piedra, de guardia',
+  txt: ['El 5 de diciembre, cuando los UnrealKillers ya llevaban la corona de las cuatro cabezas, <b>Kenshi</b> y <b>Roma</b>, el matador de alfas y el domador de los setenta y un dinos, se casaron. Anillo de plata, trono de testigo.',
+    'Fue una ceremonia de reyes: los vecinos se formaron en dos filas, los Drakes de piedra levantaron las alas como arco, y el Padre Argento, un poco nervioso por tanta corona, leyó la fórmula de siempre. Kenshi, que no soltaba nunca el cuchillo, esta vez lo dejó sobre una piedra.',
+    [['Roma', 'Kenshi, tengo que decirte algo.'], ['Kenshi', 'Decime.'], ['Roma', 'Cuando te vi matar al Wyvern de agua por tercera vez, me enamoré.'], ['Kenshi', 'Era el mismo wyvern, Roma.'], ['Roma', 'Por eso. Por tu constancia.']],
+    'Esa noche, el nuevo matrimonio real brindó con todo el pueblo. Y cuando alguien, en broma, preguntó si el trono tenía lugar para dos, Roma levantó la copa: <i>«Para dos y para todos los que lleguen»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('boda_manolo', { cap: 'Bodas', t: 'La última boda del año', img: 'img/wiki/Mosasaurus.png', pie: 'Las olas trajeron los regalos',
+  txt: ['La quinta boda fue la más tranquila. El 9 de diciembre, a orillas del mar, <b>Manolo</b> y su pareja intercambiaron anillos de plata, sin música, sin gritos, sin tortas escapadas. Sólo el viento, el agua, y el Padre Argento, que casi se queda dormido de la calma.',
+    'Los vecinos miraron desde lejos, con respeto. Doña Pocha aseguró que había sido la boda más linda de todas, porque nadie había discutido por nada. Don Ramón asintió con la pipa en la boca. Y el Tano, que esperaba comida, se fue desilusionado.',
+    'Hubo, igual, un invitado inesperado: un <b>Mosasaurio</b> sacó la cabeza del agua y se quedó mirando la ceremonia con ojos tiernos. Cuando terminó, los novios le arrojaron un pescado. El bicho aplaudió con la cola.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('boda_padre', { cap: 'Bodas', t: 'El Padre Argento y su iglesia sin techo', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis, único campanero',
+  txt: ['Nadie sabía bien de dónde había salido el <b>Padre Argento</b>. Algunos decían que había sido monje en una isla vieja. Otros, que era un Dodo disfrazado. Lo cierto es que casaba con una voz tan seria que los novios se emocionaban aunque no quisieran.',
+    'Su iglesia no tenía techo, ni paredes, ni campana: era un claro al borde del acantilado con un altar de piedra. Cuando llovía, casaba con paraguas. Cuando salía el sol, con sombrero. Y siempre repetía la misma fórmula, que ya todos se sabían de memoria.',
+    [['El Padre Argento', '¿Aceptás a… como esposo o esposa, en lo bueno y en lo malo, en el PvE y en el PvP, en la riqueza y en la pobreza de AC, hasta que el server los separe?'], ['Un invitado', 'Padre, el server los va a separar seguro.'], ['El Padre Argento', 'Por eso mismo hay que quererse mientras dure.']],
+    'Años después, cuando la Isla se apagó, el Padre Argento se quedó en el altar, solo, con las manos juntas. <i>«No los separó el server»</i>, murmuró. <i>«Los separó el mar. Pero se quisieron igual»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('parte_sangre', { cap: 'Libro octavo', t: 'Sangre en la arena', img: 'img/wiki/Giganotosaurus.png', pie: 'Donde cayó uno, se levantaron diez',
+  txt: ['No todo fueron bodas y asados. La Isla tuvo sus épocas de PvP: sus asedios, sus recompensas, sus duelos. Quedaron registros: quién mató a quién, quién cobró una cabeza, quién se ganó una multa. Aquí van, con la solemnidad de un tribunal y el humor de un fogón.'] });
+
+P('sangre_buscado', { cap: 'Sangre en la arena', t: 'La cabeza de AleeXis25: mil cuatrocientas monedas', img: 'img/wiki/Titanoboa.png', pie: 'Se escurrió como serpiente en la jungla',
+  txt: ['El cartel apareció un 15 de noviembre en todas las paredes del pueblo: <b>«SE BUSCA: AleeXis25. Recompensa: 1.400 AC»</b>. Era la lista del Más Buscado, el sistema que marcaba al jugador con más asesinatos de la semana. Cada muerte suya subía el precio. Esa vez, la suma había llegado a las nubes.',
+    'La cacería empezó esa misma noche. Mucho cazador se tiró al agua, muchos volvieron cabizbajos. AleeXis25, con su puntería, era escurridizo. Hasta que una madrugada de lluvia, entre los árboles, se le apareció <b>Trup3r</b>, nivel ciento catorce, con la ballesta cargada.',
+    [['Trup3r', 'Es nada personal, Alee.'], ['AleeXis25', 'Es mil cuatrocientas monedas, Trup3r.'], ['Trup3r', 'También.']],
+    'Trup3r cobró la recompensa: las 1.400 AC de un plumazo. Y cuenta la leyenda que, apenas las tuvo en el bolsillo, fue a buscar a AleeXis25 para invitarlo a un asado. <i>«No te enojes»</i>, dijo. <i>«Con esa plata comemos los dos»</i>. AleeXis25, resignado, aceptó.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('sangre_alee', { cap: 'Sangre en la arena', t: 'La semana del arco', img: 'img/wiki/Compound_Bow.png', pie: 'Un arco compuesto, la herramienta del cazador',
+  txt: ['La semana en que AleeXis25 fue el más buscado, el registro de la Isla anotó dos nombres en su lista: <b>Mono</b> y <b>joao</b>. Los dos cayeron un 22 de noviembre, con segundos de diferencia, bajo una lluvia de flechas que nadie vio venir.',
+    'Con el tiempo, el arquero llegó a sumar ocho muertes de jugadores en sus registros, y once en total contando los duelos legales. El pueblo lo miraba pasar con una mezcla de miedo y de simpatía. Porque, al final del día, AleeXis25 era también el esposo de SuchSpeed, el amigo de IvyLuna y el que más chistes contaba en el chat.',
+    [['Doña Pocha', 'Qué mala fama que tiene ese muchacho.'], ['Don Ramón', 'Pero qué buen mozo.'], ['Doña Pocha', 'Eso también.']],
+    'La Isla es así: nadie es tan malo como parece ni tan bueno como se cree. AleeXis25 tuvo sus noches oscuras. Pero también fue el que, en los asedios, levantaba el escudo y se quedaba el último.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('sangre_ley', { cap: 'Sangre en la arena', t: 'La ley del nivel 80', img: 'img/wiki/Ankylosaurus.png', pie: 'Hasta el Ankylo sabía las reglas',
+  txt: ['La Isla tuvo una ley que, de tanto repetirla, los vecinos se sabían de memoria: <b>«PvP legal desde nivel 80»</b>. Matar a alguien de menos nivel, o matar sin que el otro pudiera pelear, era un <b>asesinato ilegal</b>. Multa de cien monedas para la víctima, y las ganancias del culpable a la mitad por un día.',
+    'El cartel de «ASESINATO ILEGAL» salía en pantalla con nombre y apellido. Y hubo nombres que aparecieron más de una vez: <b>FIRSTEGO</b>, que sumó cinco denuncias en pocos días; <b>AleeXis25</b>, <b>Bob</b>, <b>Ares24H</b> y <b>MADS</b>, entre otros. A los diez asesinatos ilegales, el nombre se pintaba de rojo y se leía: <b>«Criminal»</b>.',
+    [['Sargento Ledesma', '¿Cuántas llevás?'], ['Un jugador', 'Tres.'], ['Sargento Ledesma', 'Falta poco para el cartel rojo.'], ['Un jugador', 'No me asuste.'], ['Sargento Ledesma', 'Mi trabajo es asustar.']],
+    'Con el tiempo, la ley se hizo más estricta, hasta que un día llegó el Decreto de la Paz y se terminaron los asesinatos. Pero en los libros quedó una lista, larga, de los que hicieron temblar los pasillos de la Isla en sus años de duelo.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('sangre_ranking', { cap: 'Sangre en la arena', t: 'Los más temidos y los que más cayeron', img: 'img/wiki/Rex.png', pie: 'El Rex llevó la cuenta',
+  txt: ['Los números de la Isla, ya archivados, dicen esto:',
+    '🗡️ <b>Los que más derribaron a otros jugadores:</b> Trup3r (39), AleeXis25 (11), Bob (7), Milider (7), CesuS (6) y raul jujeyo (5).',
+    '💀 <b>Los que más veces cayeron:</b> IvyLuna (281), Humano (173, el nombre más repetido de la Isla), SuchSpeed (121), Facu (111) y Uvita (103).',
+    'Lo curioso es que el que más cayó era también el que más alfas había matado. Dicen los viejos que la Isla premia a los que se levantan.',
+    'Y en una pelea del 21 de noviembre, <b>Facu</b> derribó a <b>chubaka</b> a orillas del puente. Los dos, después, se dieron la mano y se fueron a tomar mate. Porque en la Isla nadie se enojaba mucho.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('parte_buenos', { cap: 'Libro noveno', t: 'Los buenos, los malos y los de en medio', img: 'img/wiki/Griffin.png', pie: 'El Grifo, que veía todo desde arriba',
+  txt: ['Cuando se cierra un cuento, siempre alguien pregunta: «¿y quiénes eran los buenos?». En la Isla, nadie era del todo bueno ni del todo malo. Pero la gente tenía sus favoritos y sus temidos. Y el pueblo, que no se calla nada, llevó la cuenta.'] });
+
+P('buenos', { cap: 'Buenos y malos', t: 'Los más queridos de la Isla', img: 'img/wiki/Quetzal.png', pie: 'El Quetzal, mensajero de los corazones',
+  txt: ['En la Isla existía el <b>«me gusta»</b>: un jugador podía darle un corazón a otro por haberlo ayudado, por haberlo hecho reír o por haberle salvado la vida. Y el registro de esos corazones es una especie de lista de los buenos.',
+    '💖 <b>IvyLuna</b>, con nueve votos de otros jugadores. La más querida del cluster, aunque se haya muerto 281 veces.<br>💖 <b>KratosMache, TOldG, xMONOx, Perinola, CesuS y Ghost</b>, con dos corazones cada uno.<br>💖 <b>Trup3r</b>, <b>Visholi</b> y muchos otros, con uno.',
+    'Los vecinos del pueblo decían que los corazones valían más que cualquier trofeo. Porque los trofeos se los lleva el viento, pero los corazones se guardan.',
+    [['Doña Rosa', '¿Y vos cuántos tenés, Tano?'], ['El Tano', 'Uno. Pero es de Marcela.'], ['Marcela', 'Fue por lástima.']]],
+  op: [['↩️ Índice', 'hub']] });
+
+P('malos', { cap: 'Buenos y malos', t: 'Los temidos (con cariño)', img: 'img/wiki/Spino.png', pie: 'El Spino, que no perdonaba a nadie',
+  txt: ['Y hubo otros que, sin quererlo o queriéndolo, se ganaron el respeto de la Isla por los motivos contrarios. Los <b>temidos</b>: los que cuando aparecían en el horizonte hacían que los novatos se escondieran detrás de un árbol.',
+    '⚔️ <b>Trup3r</b>, el de las treinta y nueve caídas ajenas, pero que siempre ayudaba a un novato.<br>⚔️ <b>AleeXis25</b>, el de la puntería sospechosa.<br>⚔️ <b>FIRSTEGO</b> y <b>Milider</b>, con sus cinco duelos cada uno.<br>⚔️ <b>Kenshi</b>, matador de alfas.<br>⚔️ <b>Los Trolistas</b> como tribu, por sus trampas y sus bromas.',
+    'Nadie en la Isla llegó a ser un villano de verdad. Los más malos terminaban invitando un asado. Los más buenos, a veces, rompían una puerta a patadas. Y el pueblo, que los miraba pasar, levantaba los hombros: <i>«Así es la vida»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('balance', { cap: 'Buenos y malos', t: 'Lo que dijo Don Ramón', img: 'img/wiki/Dire_Bear.png', pie: 'El oso escuchó la historia en silencio',
+  txt: ['Una noche de invierno, alrededor del fogón, un chico del pueblo le preguntó a Don Ramón: <i>«¿Quiénes eran los buenos y quiénes los malos?»</i>. El viejo dejó la pipa, miró las brasas, y habló despacio.',
+    [['Don Ramón', 'Mirá, pibe. Hubo uno que mató cincuenta y nueve jefes y después enseñó en la playa. Hubo una que se murió doscientas ochenta y una veces y nunca se rindió. Hubo un arquero que cobró fama de asesino y le mandaba mate a su esposo.'], ['El chico', '¿Y los malos?'], ['Don Ramón', 'Los malos eran los que se olvidaban de volver a saludar.'], ['El chico', '¿Y los buenos?'], ['Don Ramón', 'Los que volvían.']],
+    'El chico se quedó pensando. Afuera, la luna se había levantado sobre el mar. Una brisa tibia movió los hilos del fogón. <i>«Entonces todos fuimos buenos»</i>, dijo al fin. Y Don Ramón, sonriendo, apagó las brasas: <i>«Casi todos, pibe. Casi todos»</i>.'],
+  op: [['🧭 Volver al índice', 'hub'], ['🌑 Ir al último capítulo', 'silencio']] });
+
+/* ----- parches al índice ----- */
+PAGS.hub.op = [...PAGS.hub.op.slice(0, 16), ['💍 Las bodas de la Isla', 'parte_bodas'], ['🩸 Sangre en la arena', 'parte_sangre'], ['😇 Buenos, malos y de en medio', 'parte_buenos'], ...PAGS.hub.op.slice(16)];
+
+const ORDEN = ["exlibris","habia","prologo","pueblo_nace","hub","ivy1","ivy2a","ivy2b","ivy3","ivy_fin1","ivy_fin2","kem1","kem2a","kem2b","kem3","kem_fin1","kem_fin2","kar1","kar2a","kar2b","kar3","kar_fin1","kar_fin2","unr1","unr2","unr3","unr_fin1","unr_fin2","arq1","arq2a","arq2b","arq3","arq_fin1","arq_fin2","tru1","tru2","tru_fin1","tru_fin2","ale1","ale2","ale_fin1","ale_fin2","ase_mas","mil1","kra1","ag7","pot1","ces1","xmo1","parte_caza","caza_dodorex","caza_tio","caza_alfas","caza_wyvern","caza_fjordur","parte_peleas","pelea_asedio","pelea_trampas","pelea_abandonada","pelea_juicio","pelea_paz","parte_pueblo","pue1","pue2","pue3","pue4","pue5","pleito_deuda","pleito_truco","pleito_lucia","pleito_asado","pleito_colores","pleito_cachito","parte_anec","anec_rex","anec_mensaje","anec_museo","anec_cumple","anec_internet","mapas1","mapa_isla","mapa_fjordur","mapa_gen","jefes1","jefe_reina","jefe_gorila","jefe_dragon","jefes_rank","even1","even2","even3","lid1","parte_bodas","boda_ivy_karito","boda_alee_such","boda_kempy_kratos","boda_kenshi_roma","boda_manolo","boda_padre","parte_sangre","sangre_buscado","sangre_alee","sangre_ley","sangre_ranking","parte_buenos","buenos","malos","balance","asa1","asa2","asa3","asa4","asa5","asa6","parte_asa","asa_nanuqo","asa_rex48","asa_castillo","asa_barco","asa_grinch","asa_hub","asa_tru","asa_tru_f1","asa_tru_f2","asa_kar","asa_kar_f1","asa_kar_f2","asa_mau","asa_mau_f1","asa_mau_f2","asa_meg","asa_agu","asa_rol","asa_min","asa_otr","silencio","voto","gracias","final","descarga"];
 const OFFLINE = false;
 function descargarLibro() {
   if (OFFLINE) { alert('Ya tenés el libro descargado: es este mismo archivo. ¡Que lo disfrutes!'); return; }
