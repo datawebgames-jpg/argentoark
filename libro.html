@@ -1,60 +1,71 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Las Crónicas de ArgentoPro · Ayer y hoy · Libro de aventuras</title>
+<title>Las Crónicas de ArgentoPro · Cuento de nuestro amado ArgentoPro</title>
 <style>
-:root{--perg:#f1e4c3;--tinta:#2b1d0e;--oro:#c8923a;--rojo:#8c2f1b}
+:root{--perg:#f1e4c3;--tinta:#2b1d0e;--oro:#c8923a;--rojo:#8c2f1b;--pw:420px;--ph:560px;--fs:16px}
 *{box-sizing:border-box}
-body{margin:0;background:#120d08 url(img/fondo.jpg) center/cover fixed;font-family:Georgia,'Palatino Linotype',serif;color:var(--tinta)}
-body:before{content:"";position:fixed;inset:0;background:rgba(10,6,3,.78);z-index:-1}
-.top{max-width:820px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#e7d3a2;font-size:14px}
-.top a,.top button{color:#e7d3a2;background:none;border:1px solid #7a5b2a;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none}
-.libro{max-width:820px;margin:0 auto 40px;background:var(--perg);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 50%),radial-gradient(circle at 80% 90%,rgba(120,80,20,.18),transparent 55%);border:3px solid #6b4a1e;border-radius:14px;box-shadow:0 20px 60px #000c,inset 0 0 60px rgba(90,55,10,.35);padding:26px 30px 32px}
-.cap{font-variant:small-caps;letter-spacing:2px;color:var(--rojo);font-size:14px;margin:0 0 4px}
-h1,h2{font-family:'Palatino Linotype',Georgia,serif;margin:0 0 12px;line-height:1.15}
-h1{font-size:38px;text-align:center;color:#4a2c0c}
-h2{font-size:28px;color:#4a2c0c;border-bottom:2px solid var(--oro);padding-bottom:6px}
-.img{display:block;margin:14px auto;max-width:100%;max-height:340px;border:3px solid #6b4a1e;border-radius:8px;background:#0003;object-fit:contain;box-shadow:0 6px 18px #0006}
-.img.mapa{object-fit:cover;width:100%}
-.pie{text-align:center;font-style:italic;font-size:13px;color:#6b4a1e;margin:-6px 0 12px}
-p{font-size:19px;line-height:1.55;margin:0 0 13px;text-align:justify}
-p.drop:first-letter{float:left;font-size:58px;line-height:46px;padding:4px 8px 0 0;color:var(--rojo);font-weight:bold}
-.dialogo{border-left:4px solid var(--oro);padding:2px 0 2px 12px;margin:10px 0;background:rgba(200,146,58,.1)}
-.dialogo p{margin:4px 0;font-size:17px}
-.dialogo b{color:var(--rojo)}
-.opc{margin-top:18px;border-top:2px dashed #8a6a35;padding-top:12px}
-.opc small{display:block;text-align:center;color:#6b4a1e;margin-bottom:8px;font-style:italic}
-.opc button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;font:600 18px Georgia,serif;color:#3a2208;background:linear-gradient(180deg,#f7e9c7,#e4cd96);border:2px solid #8a6a35;border-radius:10px;cursor:pointer}
-.opc button:hover{background:linear-gradient(180deg,#fff3d6,#efd9a2);border-color:var(--rojo)}
-.nom{columns:3 150px;font-size:15px;line-height:1.55;margin:10px 0}
-.nom span{display:block;break-inside:avoid}
-.num{position:absolute;right:12px;top:6px;font-size:12px;color:#6b4a1e}
-.rel{position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
-.grid img{width:100%;height:90px;object-fit:contain;background:#0002;border-radius:6px;border:1px solid #8a6a35}
-@media(max-width:560px){.libro{padding:18px 16px 24px;margin:0 6px 30px}h1{font-size:30px}h2{font-size:23px}p{font-size:17.5px}}
-
-.escena{max-width:820px;margin:0 auto 40px;position:relative;perspective:2200px}
-.escena .libro{margin:0}
-.hoja{position:absolute;inset:0;z-index:5;transform-origin:left center;backface-visibility:hidden;pointer-events:none;border-radius:14px;overflow:hidden;box-shadow:0 0 40px #000a}
-.hoja:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(255,255,255,.1));pointer-events:none}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#120d08 url(img/fondo.jpg) center/cover fixed;font-family:Georgia,'Palatino Linotype',serif;color:var(--tinta);display:flex;flex-direction:column;align-items:center}
+body:before{content:"";position:fixed;inset:0;background:rgba(10,6,3,.82);z-index:0}
+.top{position:relative;z-index:2;width:min(980px,98vw);padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;color:#e7d3a2;font-size:14px}
+.top a,.top button{color:#e7d3a2;background:rgba(40,22,8,.7);border:1px solid #7a5b2a;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.top .tit{flex:1;text-align:center;font-variant:small-caps;letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.popup .fuera{display:none}
+.mesa{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;width:100%;perspective:2600px;min-height:0}
+.libro3d{position:relative;display:flex;perspective:2600px;padding:12px;background:linear-gradient(135deg,#4a2710,#2a1406);border-radius:12px;box-shadow:0 30px 80px #000d,0 0 0 2px #7a5222,inset 0 0 20px #000a}
+.libro3d:before{content:"";position:absolute;inset:7px;border-radius:7px;box-shadow:0 0 0 3px #e9dcb8,0 0 0 5px #b79b5a,0 0 0 7px #e9dcb8;pointer-events:none;opacity:.9}
+.pag{width:var(--pw);height:var(--ph);background:var(--perg);position:relative;overflow:hidden;font-size:var(--fs);line-height:1.5;padding:30px 30px 26px}
+.pag.izq{border-radius:6px 0 0 6px;background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.35),transparent 55%),linear-gradient(90deg,rgba(90,55,15,.12),rgba(90,55,15,0) 18%,rgba(90,55,15,0) 88%,rgba(70,40,10,.38))}
+.pag.der{border-radius:0 6px 6px 0;background-image:radial-gradient(circle at 85% 10%,rgba(255,255,255,.35),transparent 55%),linear-gradient(270deg,rgba(90,55,15,.12),rgba(90,55,15,0) 18%,rgba(90,55,15,0) 88%,rgba(70,40,10,.38))}
+.pag.sola{border-radius:6px}
+.pag .in{height:calc(var(--ph) - 56px - 24px);overflow:hidden}
+.pag .nro{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#7a5b2a}
+.pag.medida{position:absolute;left:-9999px;top:0;visibility:hidden}
+.cap{font-variant:small-caps;letter-spacing:2px;color:var(--rojo);font-size:.82em;margin:0 0 2px}
+.rh{font-variant:small-caps;letter-spacing:1px;color:#8a6a35;font-size:.8em;border-bottom:1px solid #c8a76a;margin-bottom:8px}
+h1,h2{font-family:'Palatino Linotype',Georgia,serif;margin:0 0 8px;line-height:1.15;color:#4a2c0c}
+h2{font-size:1.55em;border-bottom:2px solid var(--oro);padding-bottom:4px}
+h1{font-size:1.9em;text-align:center}
+.pag p{margin:0 0 .7em;text-align:justify;hyphens:auto}
+.pag p.drop:first-letter{float:left;font-size:3.1em;line-height:.8;padding:.08em .1em 0 0;color:var(--rojo);font-weight:bold}
+.pag p.dl{border-left:3px solid var(--oro);padding-left:9px;margin:0 0 .35em;background:rgba(200,146,58,.1);font-size:.95em;text-align:left}
+.pag p.dl b{color:var(--rojo)}
+.pag img.fig{display:block;margin:6px auto 4px;height:calc(var(--ph) * .24);max-width:100%;object-fit:contain;border:2px solid #6b4a1e;border-radius:6px;background:#0002}
+.pag img.fig.mapa{object-fit:cover;width:100%}
+.pag .pie{text-align:center;font-style:italic;font-size:.78em;color:#6b4a1e;margin:0 0 8px}
+.pag .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+.pag .gal img{width:100%;height:calc(var(--ph) * .1);object-fit:contain;background:#0002;border-radius:5px;border:1px solid #8a6a35}
+.pag .sep{text-align:center;color:#6b4a1e;font-style:italic;font-size:.85em;border-top:2px dashed #8a6a35;padding-top:6px;margin-top:6px}
+.pag button.op{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;font:600 .92em Georgia,serif;color:#3a2208;background:linear-gradient(180deg,#f7e9c7,#e4cd96);border:2px solid #8a6a35;border-radius:8px;cursor:pointer}
+.pag button.op:hover{border-color:var(--rojo);background:linear-gradient(180deg,#fff3d6,#efd9a2)}
+.pag button.op .pg{float:right;font-weight:400;font-size:.8em;color:#7a5b2a}
+.pag .nom{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:.82em;line-height:1.45}
+.pag .centro{text-align:center}
+.leaf{position:absolute;top:12px;z-index:20;pointer-events:none;transform-style:preserve-3d}
+.leaf .cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .cara.dorso{transform:rotateY(180deg)}
+.leaf .sombra{position:absolute;inset:0;background:#000;opacity:0;border-radius:6px;pointer-events:none}
+.flecha{position:fixed;top:50%;z-index:30;transform:translateY(-50%);width:44px;height:64px;border:2px solid #7a5b2a;background:rgba(40,22,8,.75);color:#f1d58a;font-size:26px;border-radius:10px;cursor:pointer}
+.flecha.izq{left:6px}.flecha.der{right:6px}
+.flecha[disabled]{opacity:.25;cursor:default}
+.flecha.izq,.flecha.der{touch-action:manipulation}
+@media(max-width:859px){.flecha{top:auto;bottom:8px;transform:none;width:52px;height:42px;font-size:24px}.flecha.izq{left:10px}.flecha.der{right:10px}.top .tit{display:none}.top{justify-content:center}}
 .tapa{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#080502;perspective:2000px;transition:background .9s}
-.tapa .cubierta{width:min(86vw,520px);aspect-ratio:3/4;position:relative;transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),opacity .4s 1s;border-radius:6px 18px 18px 6px;background:#3a1d0a;padding:14px;box-shadow:0 30px 80px #000,inset 0 0 40px #000a;border:3px solid #c8923a;cursor:pointer}
-.tapa .cubierta img{width:100%;height:78%;object-fit:cover;border-radius:6px;border:2px solid #c8923a;display:block}
-.tapa .cubierta h1{color:#f1d58a;font-size:clamp(20px,5.4vw,30px);margin:10px 0 2px;text-shadow:0 2px 6px #000}
+.tapa .cubierta{width:min(86vw,500px,calc(86vh * .75));aspect-ratio:3/4;position:relative;transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),opacity .4s 1s;border-radius:6px 18px 18px 6px;background:#3a1d0a;padding:14px;box-shadow:0 30px 80px #000,inset 0 0 40px #000a;border:3px solid #c8923a;cursor:pointer}
+.tapa .cubierta img{width:100%;height:76%;object-fit:cover;border-radius:6px;border:2px solid #c8923a;display:block}
+.tapa .cubierta h1{color:#f1d58a;font-size:clamp(18px,4.6vw,28px);margin:10px 0 2px;text-shadow:0 2px 6px #000}
 .tapa .cubierta small{display:block;text-align:center;color:#e7d3a2;letter-spacing:2px;font-variant:small-caps}
-.tapa.abre{background:rgba(8,5,2,0)}.tapa.abre .cubierta{transform:rotateY(-172deg);opacity:0}
+.tapa.abre{background:rgba(8,5,2,0)}
+.tapa.abre .cubierta{transform:rotateY(-172deg);opacity:0}
 .tapa.fuera{display:none}
-body.popup .top a.fuera{display:none}
-body.popup{background-attachment:scroll}
-.lomo{position:absolute;left:-6px;top:6px;bottom:6px;width:10px;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#2a1406,#5a3412)}
 </style></head><body>
 <div class="tapa" id="tapa" onclick="abrirLibro()"><div class="cubierta"><img src="img/cuento.webp" alt=""><h1>Cuento de nuestro amado ArgentoPro</h1><small>Tocá para abrir el libro</small></div></div>
-<div class="top"><a class="fuera" href="index.html">← A la página</a><span id="trail"></span><button onclick="reiniciar()">📖 Empezar de nuevo</button></div>
-<div class="escena" id="escena"><div class="libro rel" id="pag"></div></div>
+<div class="top"><a class="fuera" href="ase.html">← A la página</a><span class="tit" id="trail"></span><button onclick="irA('hub')">🧭 Índice</button><button onclick="reiniciar()">📖 Empezar</button></div>
+<div class="mesa" id="mesa"><div class="libro3d" id="libro3d"><div class="pag izq" id="izq"></div><div class="pag der" id="der"></div></div></div>
+<button class="flecha izq" id="fizq" onclick="pasar(-1)">‹</button><button class="flecha der" id="fder" onclick="pasar(1)">›</button>
 <script>
 const NOMBRES = ["1Guardian10","4sual","ABELICO","Adastan","ADOF","Agente 007","AGUJO","Aileen","akagamidw","ale17","AleeXis25","Alquita","ALS111","ALX","Amegd","Ananas","APOLLOZEIRO","Arcachmage","Ares24H","ArQui","Artyom","Ayano","bauti","beni","bestion","big buty","bkz","Bob","Bobi","Bombon","brian","Britany","bruneto","brunish","bruno1841","BuenaFortuna","Byako","caballedo","CACHECHO PICHA SUELTA","caiman","carachato","carlos","CarlosAlucin","CARTOLAAPK","cata","catita","Cattlecake","cefestars","CesuS","chaser","Chavy","Chev","CHILANGO","chubaka","CHUCKY","Chupap007","cipotonuwu","CJ","colo","ColtPeck","coneja","Crysis","cusca","Daro","DAVI ZIN","david","David Webb","DAXX","Deep","demon","Depredador","Derpy","didikin","DIXX","Django","Don Marron","Drako","duduzim","ecualizaelfacto","Eduardo Munianio","el negro de wasap","El Zeque","ElCochinoLarry","eljuanjo","ElN4zi","Elpechof4","elpepe","ELPOLLO","elxiann","EMILIA MERNES TE VEO EL","emit800","EnanaSinVerguenza","Eric","Escabeche","Eskitit","evelpacheco","eze","Fabricio","Facu","facu","FacunJz","Fasito","FasoMonte","feli","Felicarbonero","felipe","FENRIR","fernan","FERNANDO","FGFGG","FIRSTEGO","Firux","FlameAlan","FLOKI","ForecastOhio51","FOTBELL","FR44NTELECHEA64","franco","FRANK","Gacia","GASPAR NOE","Gaspark","GastoonBz","GeneralFaria","Genox22","geronimo","Gex","giga","ginin","Godcron","goku","Gonza","Gordiny","GuiBroering","Guille","HancocK","hitman","ianklk","Igna","Ima","Imundinho","inafloo","INDO","isshy","Iva","IvyLuna","jack","jake","Jardincito","jeringazo","JHONNYvan","Joacooo","joao","jose","Josecito","juanchi","juancho","JuanPeek","JuanTTT","Juli","JULI","k4bba","kaguna","Kareviano","Karim","karito","KARITO","KattV","Kempy","Kempysito","Kenshi","kethan","kev","Kfu","KiKi_Nova","Killua","kiti","KitViking","kratos","KratosMache","KuKo","Kultiga","kuromaruJPN","Kuroo","Kwilaxou","LaChinchilla","LAIPIN","lakaka","lamakina","LAPLACE","Lauchele","lauta","Lautaro","Laynni","leann","Leather","LeoNa","LIA","Lio","lori","lucas","lukas","Luvi","M a s t r o s i m o n e","Macu","MADS","Maia","Maite","Malinaftw","Malkavyr","Manolo","Marck","MarcosPines","MARIO","Mark Hiuston","masha","matias","Matsuke","matute","Maty","Matycabj","Mauri","mecha","megadeth","MELKAR","Melodic","Menem","MENZABETS","Micaela UY","MichuPichu","Miguelillo","Milider","miuturex","MOISES}","Moni Argento","Mono","monojuanpi","mp3mgh","muyuii","Naif","Naiki","Napster","nazareno","Neckros","NeginhaDoBidu","Nestor","neymarch","NICASIO","Nicolais","Norious","OnlyWOLF","P0pey3","pablo","PACO","Palomotaku","Papá-Kú","Papaangu","papas","papoi","papoi operada","papuhub","Patricio El Rey","PAULOXO","pear","pebete","pedasi","Perinola","perkin","Peter","PICHU - LONG","PiKudo","pindarolio","Pingoduro","pingolargo OG","Piojo","pipe","PIPO","pk","PksTaReLoko","polelover","Poste de luz","poto","Potu","ProfeTT","Puppy","PXVRZZ","QUEENIB","RAMITA","raul jujeyo","Raul Tucumano","RedRage","renteee","ReptilianoAno","rey raknar","ReyDami","ricardo","Rinde2","Rodrigo Lucas Lagos Zanc","Roljus","Rollo The Walker","Roma","Romaxx13","roomano247","RRANO","s2ci","Sac Ado","Salamin","sanyurth","Sape325","Satori","SCOTT","scouts12","SDR001","Sebabentos","sebas26","Shiva","Silentdork","skiper","Slasher","smoke","SnowMix","Sora","SOYKIRITO","Spook","sprunki","Stefilu007","straptor","SuchSpeed","SZAC","TACOBLACK","TADIUS","Tania","tata","TataPeck","TECNOMEN","temxo","Th_Galo","TheeBrythanNisS","TheZhong6","ThiagoEze002","tiquino","Tito Maeh","tltabi","TOldG","Tom3r223","Toobii","topuria","tosk","Toto","TPZord","trabuco del bosque","TriPode","Trup3r","Truper","Tucho","TYRONE","UngaUnga","UnTalIvan","uriel","Uvita","vic","victore","vida loka","Visholi","VnX","xaes","xanxino","xMONOx","XPYROX","xronin","yena","yesica","Ygor","yomy","YoungDree","Zabumafu","Zapay zapallo","ZARIGUEYA","zenky","Zero"];
 const W = n => 'img/wiki/' + n + '.png';
-const MAPA = n => 'img/wiki/' + n + '.jpg';
 const PAGS = {};
 function P(id, o) { PAGS[id] = o; }
 P('portada', { portada: 1, t: 'Las Crónicas de ArgentoPro', img: 'img/wiki/Rex.png', pie: 'Libro de aventuras · Ayer y hoy · ASE y ASA',
@@ -402,39 +413,518 @@ P('asa_otr', { cap: 'ASA', t: 'Venus, INDO y los que cruzaron el mar', img: 'img
     'También aparecieron, de a ratos, personajes de la vieja Isla que cruzaron el mar para ver cómo era el nuevo mundo: <b>ArQui</b>, <b>Agente 007</b>, <b>Malkavyr</b>, <b>Roljus</b>. Nadie se sorprendió de verlos: los viajeros siempre encuentran el camino de vuelta a los lugares que quieren.'],
   op: [['↩️ Más héroes de ASA', 'asa_hub'], ['🧭 Volver a la encrucijada', 'hub']] });
 
-let historial = [];
-function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
-let flip = true;
-function ir(id, push = true) {
-  if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'ase.html'; return; }
-  const p = PAGS[id]; if (!p) return;
-  if (push) { historial.push(id); location.hash = id; }
-  let h = (p.cap ? `<div class="cap">${p.cap}</div>` : '') + (p.portada ? `<h1>${p.t}</h1>` : `<h2>${p.t}</h2>`);
-  if (p.img) h += `<img class="img ${p.mapa ? 'mapa' : ''}" src="${p.img}" alt="" onerror="this.style.display='none'">` + (p.pie ? `<div class="pie">${p.pie}</div>` : '');
-  if (p.galeria) h += '<div class="grid">' + p.galeria.map(g => `<img src="${W(g)}" alt="" onerror="this.style.display='none'">`).join('') + '</div>';
-  (p.txt || []).forEach((t, i) => {
-    if (Array.isArray(t)) h += '<div class="dialogo">' + t.map(([q, d]) => `<p><b>${q}:</b> ${d}</p>`).join('') + '</div>';
-    else h += `<p class="${i === 0 && !p.portada ? 'drop' : ''}">${t}</p>`;
-  });
-  if (p.nombres) h += '<div class="nom">' + NOMBRES.map(n => `<span>✦ ${esc(n)}</span>`).join('') + '</div>';
-  if (p.op && p.op.length) h += '<div class="opc"><small>¿Qué hacés?</small>' + p.op.map(([t, d]) => `<button onclick="ir('${d}')">${t}</button>`).join('') + '</div>';
-  const pg = document.getElementById('pag');
-  if (flip && pg.innerHTML.trim()) {
-    const esc2 = document.getElementById('escena'), hoja = pg.cloneNode(true); hoja.removeAttribute('id'); hoja.className = 'libro hoja';
-    hoja.style.margin = '0'; esc2.appendChild(hoja);
-    const atras = flip === 'atras';
-    hoja.style.transformOrigin = atras ? 'right center' : 'left center';
-    const a = hoja.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: `rotateY(${atras ? 100 : -100}deg)`, filter: 'brightness(.55)', offset: .6 }, { transform: `rotateY(${atras ? 180 : -180}deg)`, filter: 'brightness(.4)' }], { duration: 850, easing: 'ease-in-out' });
-    a.onfinish = () => hoja.remove();
-  }
-  pg.innerHTML = h + `<div class="num">${p.n || ''}</div>`;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  document.getElementById('trail').textContent = p.cap || '';
+/* ===== TERCERA TANDA: cacerías, peleas, raideos, pleitos del pueblo y anécdotas ===== */
+P('parte_caza', { cap: 'Libro segundo', t: 'Las grandes cacerías', img: 'img/wiki/Carnotaurus.png', pie: 'Donde el que no corre, vuela',
+  txt: ['En la Isla se cazaba por hambre, por gloria o por aburrimiento. Las que siguen son las cacerías que el pueblo todavía cuenta en el fogón, siempre con un dato nuevo cada vez que alguien las repite.'] });
+
+P('caza_dodorex', { cap: 'Cacerías', t: 'La noche del Dodo Rex', img: 'img/wiki/Dodo.png', pie: 'El Dodo Rex en un raro momento de calma',
+  txt: ['Todo empezó con un grito del Pibe Matías: <i>«¡Hay un dodo con colmillos!»</i>. Nadie le creyó, porque el Pibe vivía viendo cosas, hasta que a la mañana siguiente aparecieron tres sillas de Raptor mordidas en el camino al Obelisco. El <b>Dodo Rex</b> era real: un dodo del tamaño de una casa, con dientes de Rex y orgullo de intendente.',
+    'El pueblo se organizó como pudo. Don Ramón armó un mapa en el suelo con piedritas. Marcela afiló tres espadas que no iban a servir. El Tano ofreció cobrar entrada para mirar. Y el Sargento Ledesma, con un silbato, ordenó formar «una patrulla antidodo».',
+    [['Sargento Ledesma', 'Atención, soldados: el sospechoso mide diez metros y no tiene documentos.'], ['Doña Rosa', 'Ledesma, es un dodo.'], ['Sargento Ledesma', 'Los más peligrosos son los que parecen inocentes.']],
+    'La caza duró tres horas. Lo acorralaron frente al mar, entre diez tribus que se pisaban los pies. Cuando por fin cayó, el Dodo Rex dejó un huevo del tamaño de una sandía. Los jugadores se lo repartieron en paz, cosa rarísima. Y Matías, orgulloso, dijo lo de siempre: <i>«¿Vieron que yo tenía razón?»</i>.'],
+  op: [['🧭 Ir al índice', 'hub']] });
+
+P('caza_tio', { cap: 'Cacerías', t: 'El tío del asado', img: 'img/wiki/Andrewsarchus.png', pie: 'El Andrewsarchus, hambriento como siempre',
+  txt: ['Lo llamaban <b>«el tío del asado»</b> porque olía a leña y a chorizo desde dos kilómetros. Era un Andrewsarchus enorme, medio lobo, medio toro, que rondaba por la selva del sur y se llevaba, sin pedir permiso, las parrillas de la gente.',
+    'Cuando el cartel de la isla anunció una <i>Leyenda</i>, medio server salió a buscarlo con zanahorias, trampas, tranquilizantes y mucho mate. Lo encontraron cerca del pantano, frente a una parrilla abandonada, comiendo despacito. El primero en llegar fue Karito, pero también estaban Kenshi, ArQui, y dos Trolistas que habían venido sólo por curiosidad.',
+    'La discusión sobre quién lo dormiría duró tanto que el tío del asado se aburrió, se terminó la parrilla y se fue caminando tranquilamente hacia el mar. <i>«¡Se escapa!»</i>, gritó alguien. Karito, sin apurarse, lo siguió y le puso una zanahoria en el hocico. Se dejó domar sin una queja.',
+    'Esa noche, el tío del asado vigilaba la base de Karito con un delantal de cocina que nadie supo de dónde había salido.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('caza_alfas', { cap: 'Cacerías', t: 'La noche de los alfas', img: 'img/wiki/Raptor_Saddle.png', pie: 'Las sillas de raptor, esas noches, no descansaban',
+  txt: ['Hubo una noche en que los alfas salieron todos juntos. Nadie supo por qué. Quizá fue la luna llena. Quizá un jefe de cuyo nombre nadie quiere acordarse. Lo cierto es que, entre las nueve y la medianoche, el chat de la isla se llenó de avisos: <i>«Raptor alfa… Carnotauro alfa… Dakosaurio alfa…»</i>.',
+    'Kenshi y Ares24H se repartieron el este. IvyLuna, sola, se metió en el oeste, murió dos veces en el primer alfa y cuatro en el segundo, pero a las dos de la madrugada llevaba <b>cinco alfas</b> a la espalda. ArQui, que cazaba desde un Grifo, sumó siete. AleeXis25, con la puntería de siempre, no falló ni una flecha.',
+    [['IvyLuna', '¿Cuántos llevás?'], ['AleeXis25', 'Nueve. ¿Y vos?'], ['IvyLuna', 'Cinco. Pero me morí más veces que vos disparaste.'], ['AleeXis25', 'Eso no es una estadística.'], ['IvyLuna', 'Para mí sí.']],
+    'Al amanecer, el chat entero festejaba. La isla se había quedado sin alfas por un día, y el Pueblo les armó una fogata en la plaza. Doña Rosa sirvió empanadas. El Tano quiso cobrarlas. Se le tiró una torta encima.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('caza_wyvern', { cap: 'Cacerías', t: 'El Wyvern de agua y el pescador', img: 'img/wiki/Ice_Wyvern.png', pie: 'Las wyverns, hermanas de fuego y de hielo',
+  txt: ['Los pescadores del sur contaban que de noche, cuando la luna se reflejaba en el agua, salía del mar un <b>Wyvern alfa de agua</b>. Una criatura brillante, de escamas azules y mirada fría, que pasaba rozando las olas y se llevaba lo que encontrara.',
+    'Kenshi lo mató una vez. Y otra. Y una tercera. Cada vez, el cartel de la isla anunciaba: <i>«Kenshi mató al Wyvern Alfa de Agua»</i>, y cada vez, a la noche siguiente, el Wyvern reaparecía, un poco más enojado. Dicen que había algo personal entre los dos.',
+    [['Kenshi', 'Es el mismo de ayer, lo reconozco por la cara.'], ['Ares24H', 'Los wyverns no tienen cara.'], ['Kenshi', 'Éste sí. Una cara de pocos amigos.']],
+    'Con el tiempo, el Wyvern y Kenshi se fueron acostumbrando. Él le dejaba un pescado en la orilla antes de pelear, por cortesía. El Wyvern, a su vez, esperaba a que Kenshi terminara de armarse antes de salir del agua. Los dos eran caballeros.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('caza_fjordur', { cap: 'Cacerías', t: 'Los lobos de Fjordur', img: 'img/wiki/Fenrir.png', pie: 'El Fenrir aulló tres noches seguidas',
+  txt: ['En el norte nevado, la gente hablaba de los <b>Fenrires</b> con voz baja: lobos gigantes, rápidos como el viento, con ojos de plata. Domar uno era un sueño. Matarlos, un error.',
+    'ArQui y el Zeque pasaron dos semanas cruzando la nieve detrás de un par de ellos. Armaron una trampa con huesos y una soga larga, y esperaron en silencio, congelados, sin hablar. A la tercera noche, una hembra blanca se acercó a oler la carnada. ArQui, con el corazón en la boca, le habló despacito: <i>«Tranquila, tranquila…»</i>.',
+    'La Fenrir lo miró un largo rato, levantó la cabeza y aulló. Y desde las montañas respondió el eco de otra docena de lobos. El Zeque, temblando, susurró: <i>«ArQui… ¿esto era parte del plan?»</i>. <i>«No»</i>, dijo ArQui, <i>«pero me gusta»</i>.',
+    'Al amanecer, la manada se había dispersado. Y una sola Fenrir caminaba junto a ellos, con la nieve en el lomo y los ojos de plata.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('parte_peleas', { cap: 'Libro tercero', t: 'Peleas y raideos', img: 'img/wiki/Rock_Elemental.png', pie: 'Muros de piedra, de metal… y de paja',
+  txt: ['La Isla no siempre fue en paz. Hubo épocas de sábados con asedios, de noches con duelos y de bases que cambiaban de dueño con el sol. Éstas son las peleas que se recuerdan, con humor, con cariño y con algún que otro recuerdo doloroso.'] });
+
+P('pelea_asedio', { cap: 'Raideos', t: 'El gran asedio del sábado', img: 'img/wiki/Giganotosaurus.png', pie: 'Los giganotos marchaban en formación',
+  txt: ['Los sábados, de ocho a diez de la noche, se abrían las compuertas. Eran los <b>asedios</b>: dos horas en las que se podían atacar las bases. Las tribus se preparaban toda la semana: muros nuevos, trampas, cañones, nervios.',
+    'El asedio más grande fue el de una noche de tormenta. <b>UnrealKillers</b> venía por el este con una columna de Giganotos. <b>EQQD</b> los esperaba en lo alto de un acantilado con arcos y piedras. Los <b>Trolistas</b>, en el medio, hacían como que estaban en otra cosa.',
+    [['Kempysito', 'Chicos, ¿alguien trajo algo para comer?'], ['KratosMache', 'Yo traje una parrilla.'], ['IvyLuna', '¿Una parrilla? ¡Hay un asedio!'], ['KratosMache', 'Y los asedios dan hambre.']],
+    'Durante dos horas, las flechas cruzaron el cielo, los muros temblaron, las torres se cayeron. Y cuando el reloj marcó las diez, todos se quedaron quietos, como si alguien hubiera apagado un interruptor. Se dieron la mano, se sacaron fotos, y volvieron a casa a dormir. Así eran los asedios en la Isla.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pelea_trampas', { cap: 'Raideos', t: 'La base de las cien trampas', img: 'img/wiki/Titanoboa.png', pie: 'Las serpientes también eran trampas',
+  txt: ['Los Trolistas tenían la base más ridícula de toda la isla. Para entrar había que pasar por un puente que se rompía, un túnel con pinchos, una sala de espejos, una trampa de agua y, en el último piso, una puerta que decía <b>«EMPUJE»</b> pero había que tirar.',
+    'Una banda de atacantes llegó un día convencida de que sería fácil. Al primer paso, el puente los dejó colgando. Al segundo, un balde de agua helada. Al tercero, un cartel que decía <i>«Estás lejos»</i>. Cuando por fin llegaron a la puerta, Kempysito los esperaba sentado con una taza de té.',
+    [['Atacante', '¿Esto es una base o un chiste?'], ['Kempysito', 'Las dos cosas. ¿Querés un té?'], ['Atacante', 'Bueno… ¿tenés azúcar?']],
+    'Los atacantes se fueron tomando té y con una invitación para el próximo asado. Desde entonces, la base de las cien trampas fue la más respetada de la isla: nadie la atacaba, por miedo a quedar en ridículo.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pelea_abandonada', { cap: 'Raideos', t: 'La base que desapareció', img: 'img/wiki/Mantis.png', pie: 'Lo que el bosque no usa, el bosque lo devuelve',
+  txt: ['Existía una regla vieja de la Isla, tan antigua como los Obeliscos: <b>«Las construcciones que no se usan desaparecen del mapa»</b>. La paja a los cinco días, la madera a los diez, la piedra a los quince, el metal a los veinte, si nadie de la tribu pasaba cerca.',
+    'Un día, un jugador volvió después de una larga ausencia, camino a su base, y no la encontró. Ni un cimiento. Ni un clavo. Sólo hierba alta y una Mantis curiosa. Se sentó en una piedra, desconsolado, y habló con el viento.',
+    [['El jugador', '¿Dónde está mi base?'], ['Don Ramón', 'Donde la dejaste, muchacho. Hace veinte días.'], ['El jugador', '¿Y mis cosas?'], ['Don Ramón', 'Las cosas viajan con quien las usa.']],
+    'Aprendió la lección. Desde ese día, cada vez que se ausentaba, dejaba una nota al amigo más fiel: <i>«Pasá por mi base de vez en cuando, que no se me caiga el techo»</i>. Y el pueblo, que no olvida, lo esperaba cada tanto con un mate caliente.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pelea_juicio', { cap: 'Peleas', t: 'El juicio de la playa', img: 'img/wiki/Megalodon.png', pie: 'Un megalodón de testigo',
+  txt: ['Una mañana, en la playa, el Sargento Ledesma instaló un tribunal improvisado con un cajón de madera, un martillo de piedra y un cartel que decía <b>«JUSTICIA»</b>. Había un detenido: un jugador de nivel bajo acusado de «robar una bandera».',
+    [['Sargento Ledesma', 'Acusado, ¿cómo se declara?'], ['El acusado', 'Inocente, Su Señoría. La bandera ya estaba tirada.'], ['Doña Rosa', 'Mentira. La vi con mis propios ojos.'], ['El Tano', 'Y yo la vi cuando él la agarró.'], ['El acusado', 'Pero Tano, vos no ves ni a un metro.'], ['El Tano', 'Eso es irrelevante.']],
+    'El juicio duró cuatro horas, porque cada testigo contaba una versión distinta. Don Ramón dijo que había sido una Pteranodon. Marcela, que el mismo viento. El Pibe Matías, que él no había visto nada pero que opinaba igual. Al final, Ledesma golpeó el martillo: <i>«Se lo declara… condenado a invitar el asado»</i>.',
+    'Los vecinos aplaudieron. El acusado compró chorizos. Y a la bandera la ataron a un palo en el centro del pueblo, para que a nadie le diera ganas de robarla.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pelea_paz', { cap: 'Peleas', t: 'El Decreto de la Paz', img: 'img/wiki/Quetzal.png', pie: 'Un Quetzal llevaba el decreto a los cuatro vientos',
+  txt: ['Un día, el cielo se aclaró y todos los carteles de la Isla dijeron lo mismo: <b>«A partir de hoy el server es PvE. Ya no existen los duelos entre jugadores ni los asedios. Sólo se raidean las bases inactivas, las que pasan más de cinco días sin entrar»</b>.',
+    'El pueblo recibió la noticia con un largo silencio y después con una ovación. Marcela guardó la espada. Los Trolistas desarmaron las trampas más peligrosas. Los UnrealKillers, que venían de ganar la corona, miraron la bandera de su base y sonrieron: ya no había nada que probar.',
+    [['Don Ramón', 'Se acabó la pelea entre humanos. Ahora nos queda pelear contra los jefes.'], ['Kenshi', 'Eso sí que lo sé hacer.'], ['Doña Rosa', 'Y con los vecinos, que se arreglen con una empanada.']],
+    'Desde esa tarde, el que se acercaba a una base ajena era mirado con desconfianza. Quien necesitaba algo, lo pedía. Y los viajeros descubrieron algo nuevo en la Isla: que se podía vivir sin mirar siempre por encima del hombro.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('parte_pueblo', { cap: 'Libro cuarto', t: 'Pleitos del pueblo', img: 'img/wiki/Compy.png', pie: 'Los Compys, que escuchaban todo y repetían la mitad',
+  txt: ['Un pueblo sin pelea no es un pueblo. Entre vecinos hubo discusiones por una gallina, por una deuda, por un cactus, por un truco mal cantado. Y como en toda familia, a la noche se reconciliaban con un mate.'] });
+
+P('pleito_deuda', { cap: 'Pleitos del pueblo', t: 'Doña Rosa contra el Tano: la deuda', img: 'img/wiki/Metal_Ingot.png', pie: 'Veinte lingotes, la causa de todo',
+  txt: ['El Tano le debía veinte lingotes de metal a Doña Rosa desde hacía tres semanas. Ella se los reclamaba cada mañana con la misma frase: <i>«¿Y mi plata, Tano?»</i>. Él, como siempre, la esquivaba con una excusa nueva: que se le había caído al río, que una Mantis se los había robado, que estaba esperando una herencia.',
+    'Hasta que un día Doña Rosa, harta, puso un cartel en la puerta del almacén: <b>«NO SE FÍA A TANOS»</b>. El pueblo se enteró enseguida. Marcela, que le tenía bronca por lo suyo, colgó otro: <b>«NI A TANOS NI A TANITOS»</b>. Don Ramón agregó uno más: <b>«EL QUE DEBE, PAGA. EL QUE PAGA, DUERME»</b>.',
+    [['El Tano', 'Esto es una conspiración.'], ['Doña Rosa', 'Es una conspiración de la gente decente.'], ['El Tano', 'Y yo qué soy, ¿un vago?'], ['Doña Rosa', 'Vos sos un deudor serial.']],
+    'Terminó solucionándose a la noche: el Tano apareció con veinte lingotes que nadie supo de dónde sacó. Doña Rosa los miró, los guardó y dijo, seria: <i>«Quedás perdonado. Y dejá de robar los míos»</i>. El Tano, ofendido, juró que eran suyos.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pleito_truco', { cap: 'Pleitos del pueblo', t: 'El truco de Ramón y Matías', img: 'img/wiki/Ovis.png', pie: 'Hasta las ovejas se asomaban a mirar',
+  txt: ['Una tarde de lluvia, Don Ramón y el Pibe Matías se sentaron a jugar al truco. Apostaron una empanada. Después, dos. Después, el sombrero de Ramón y la pala de Matías. Cuando la noche cayó, la cosa se había puesto seria: se jugaban el asado del domingo.',
+    [['Matías', '¡Truco!'], ['Don Ramón', 'Quiero retruco.'], ['Matías', '¡Vale cuatro!'], ['Don Ramón', 'Quiero. Y te digo algo: tengo el ancho de espadas.'], ['Matías', '¡Mentira!'], ['Don Ramón', 'Mirá.']],
+    'Matías puso las cartas sobre la mesa con una sonrisa gigante. Tenía el ancho de espadas y el siete de oro. El pueblo, que se había juntado alrededor, estalló en gritos. Don Ramón se quedó mirándolo en silencio, tomó el mate, y dijo despacito: <i>«Pibe… el ancho de espadas me lo robaste de la mano».</i>',
+    'Hubo una discusión de media hora. Intervino Ledesma, intervino Clementina, intervino hasta un Dodo. Al final, decidieron que el asado lo pagaban los dos y que el truco quedaba suspendido «por tiempo indeterminado». Dos días después, volvieron a jugar.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pleito_lucia', { cap: 'Pleitos del pueblo', t: 'Lucía y Valentina: el Parasaur asustado', img: 'img/wiki/Parasaur.png', pie: 'El Parasaur, protagonista involuntario',
+  txt: ['Lucía la Gaucha y Valentina Sosa eran amigas desde hacía años, hasta el día en que un Parasaur las enfrentó. Valentina lo había domado con cariño, pero el animal se asustaba de todo: del viento, de las moscas, de su propia sombra.',
+    [['Valentina', 'Lucía, ¿cómo hago para que no se asuste?'], ['Lucía', 'Tratalo como a los vecinos: con comida y sin gritarle.'], ['Valentina', 'Lo intento, pero Matías le grita.'], ['El Pibe Matías', 'Yo sólo le dije hola, che.']],
+    'Lucía le dio un consejo más: <i>«Hablale con paciencia, y dejalo que él venga»</i>. Valentina probó. Pasó una semana. El Parasaur, de a poco, empezó a acercarse. Y un día, sin que nadie se lo esperara, apoyó la cabeza en el hombro de Valentina y se quedó dormido.',
+    'Esa noche, las dos amigas bebieron mate bajo las estrellas, con el Parasaur roncando al lado. Matías, de lejos, miraba sin atreverse a decir nada. <i>«No le grites»</i>, le dijo Lucía. <i>«No pensaba»</i>, respondió Matías, en voz bajita.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pleito_asado', { cap: 'Pleitos del pueblo', t: 'El campeonato de asado: Martita contra Rosa', img: 'img/wiki/Raw_Prime_Meat.png', pie: 'Carne prime, el premio mayor',
+  txt: ['Nadie supo quién propuso el campeonato de asado, pero todos coincidieron en que era una mala idea. Doña Rosa, reina del almacén, contra Martita, la cocinera de los piensos. Quince vecinos de jurado. Un Rex de público.',
+    'Rosa llevó chorizos, morcillas y una vaciopa que olía a gloria. Martita llevó costillas de Mamut, un kibble excepcional rallado por encima «para darle sabor» y una salsa secreta que nadie quiso probar. El jurado, con la boca llena, discutía en voz baja.',
+    [['Sargento Ledesma', 'Voto por Rosa. Los chorizos están perfectos.'], ['Sor Clementina', 'Voto por Martita. La salsa es un milagro.'], ['El Tano', 'Voto por el que me invite más.'], ['Don Ramón', 'Voto por empate, así nadie se enoja.']],
+    'Empataron. Las dos cocineras se miraron, se abrazaron y repartieron todo entre los presentes. Esa noche, el pueblo entero comió hasta reventar. El Rex del público, que se había quedado afuera, se llevó una costilla gigante y se fue, feliz, sin romper nada.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pleito_colores', { cap: 'Pleitos del pueblo', t: 'Celeste y Estelita: los colores que no existen', img: 'img/celeste.webp', pie: 'Celeste, mirando un color que no podía nombrar',
+  txt: ['Celeste, la pintora, le dijo un día a Estelita: <i>«Tengo todos los colores del mundo»</i>. Estelita, que había visto cosas, le contestó: <i>«No. Te falta el que se oye»</i>.',
+    [['Celeste', '¿Cómo que el color que se oye?'], ['Estelita', 'Uno que suena como una campana. Lo vi anoche, en el hongo azul.'], ['Celeste', 'Ay, Estelita…'], ['Estelita', 'Probalo vos, ya vas a ver.']],
+    'Celeste se negó, claro. Pero esa noche no pudo dormir. Se pasó horas mezclando pinturas: azul con violeta, violeta con verde, verde con un poquito de nada. Y de golpe, en medio de una mezcla imposible, le pareció escuchar una campana lejana. <i>«No puede ser»</i>, murmuró. Y siguió pintando.',
+    'A la mañana siguiente, el pueblo encontró en la puerta del taller un cuadro enorme, de un color que nadie supo nombrar. Estelita lo miró y dijo, sonriendo: <i>«Te dije»</i>. Celeste, con ojeras, respondió: <i>«Ya sé. Pero no se lo cuentes a nadie»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('pleito_cachito', { cap: 'Pleitos del pueblo', t: 'Cachito, Emiliano y el bebé', img: 'img/juancito.webp', pie: 'Juancito, siempre vigilando',
+  txt: ['Cachito y Emiliano eran, según todos, los peores padres posibles. Una vez dejaron a un bebé Dodo en una criobola y se olvidaron dónde. Otra vez le dieron de comer arena creyendo que era harina. Pero querían ser padres con tantas ganas que Juancito, el Ministro de Adopción, no tuvo corazón para decirles que no.',
+    [['Juancito', 'Les doy un bebé, pero con una condición: tres lecciones por día.'], ['Cachito', '¡Tres! ¡Hecho!'], ['Emiliano', '¿Qué es una lección?'], ['Juancito', 'Dios mío.']],
+    'El bebé era un Raptor chiquito de ojos grandes. A los tres días ya sabía abrir cajones. A la semana, se escapaba de noche. A las dos semanas, volvía con regalos: bayas, huesos, una vez hasta un cinturón. Cachito y Emiliano, orgullosos, lo llamaron <b>«Tuerca»</b>.',
+    'Cuando el bebé creció, Juancito lo revisó con lupa y dijo, aliviado: <i>«Sorprendentemente, salió bien»</i>. Cachito lloró de emoción. Emiliano preguntó, tímido: <i>«¿Podemos tener otro?»</i>. Juancito se tapó la cara con las dos manos.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('parte_anec', { cap: 'Libro quinto', t: 'Anécdotas del fogón', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis dando vueltas sobre el fogón',
+  txt: ['Las historias chiquitas son las que más duran. Éstas son las anécdotas que, de tanto repetirlas, ya nadie sabe si pasaron de verdad o si las inventó Don Ramón una noche de lluvia.'] });
+
+P('anec_rex', { cap: 'Anécdotas', t: 'El día que el Tano compró un Rex', img: 'img/wiki/Rex.png', pie: 'El Rex que el Tano pensó que era una bicicleta',
+  txt: ['Un vendedor ambulante le ofreció al Tano un «caballo de raza, ideal para viajes largos». El Tano, que no sabía nada de caballos, lo compró sin preguntar. Cuando el vendedor desapareció, se dio cuenta de que el animal medía cinco metros y tenía los dientes de una sierra.',
+    [['El Tano', 'Che… esto no es un caballo.'], ['El Rex', '(ruge)'], ['El Tano', 'Bueno, un caballo con carácter.']],
+    'Lo llevó al pueblo con una cuerda de lana. El Rex, para sorpresa de todos, se dejó guiar. Se quedó parado frente al almacén de Doña Rosa, bufando, y la mujer le dijo: <i>«Tano, o lo sacás o te cobro estacionamiento»</i>. El Tano lo ató a un poste. El poste cedió. El Rex se paseó por el pueblo con el poste a cuestas, sin romper nada.',
+    'Esa noche, el Tano durmió abrazado al Rex. Nadie lo supo hasta la mañana, cuando lo encontraron roncando contra el lomo de la bestia. Dicen que se llamaban amigos. Y que el Rex, de vez en cuando, le dejaba una oveja de regalo.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('anec_mensaje', { cap: 'Anécdotas', t: 'El mensaje equivocado de Matías', img: 'img/wiki/Pteranodon.png', pie: 'El Pteranodon llegó a destino, aunque tarde',
+  txt: ['El Pibe Matías tenía un trabajo sencillo: llevar un mensaje de Doña Rosa a Don Ramón. Se lo habían dicho tres veces: <i>«Dile que el mate está listo»</i>. Matías asintió, se montó en un Pteranodon y salió volando.',
+    'En el camino, un Quetzal le cruzó por delante. Matías, distraído, se olvidó la frase. Cuando llegó a lo de Ramón, intentó acordarse: <i>«Dice que… el… la… ¡que la jarra está lista!»</i>. Ramón lo miró, confundido: <i>«¿Qué jarra?»</i>. <i>«La de… ¡la del volcán!»</i>.',
+    'Don Ramón entendió que el volcán estaba por explotar. Salió corriendo, juntó al pueblo entero, y todos subieron a las colinas con mantas y arroz. Doña Rosa, desde el almacén, los vio pasar y gritó: <i>«¿Adónde van? ¡El mate se enfría!»</i>.',
+    'Pasaron la noche en la colina, mirando un volcán perfectamente dormido, mientras el mate se enfriaba. Matías, avergonzado, no volvió a mostrar la cara en dos días. Al tercero, Rosa le dio una empanada y le dijo: <i>«La próxima, escribilo»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('anec_museo', { cap: 'Anécdotas', t: 'El museo de las 281 muertes', img: 'img/wiki/Dimetrodon.png', pie: 'Un Dimetrodon como guardia del museo',
+  txt: ['Una noche, Doña Rosa y el Tano inauguraron, sin pedir permiso, un museo. Ocupaba un galpón al lado del almacén y se llamaba <b>«Museo de las 281 muertes de IvyLuna»</b>. Cada sala exhibía una: el Raptor de la primera, la Reina de Enjambre, el Dilofosaurio traicionero, el Dodo que la empujó al agua.',
+    'La entrada costaba una moneda. El Tano atendía la caja. El Pibe Matías, con un sombrero, hacía de guía: <i>«A su derecha, la muerte número cuarenta y dos: una caída desde un acantilado. A su izquierda, la número cuarenta y tres: lo mismo, pero con más gritos»</i>.',
+    'IvyLuna se enteró al tercer día. Entró sin avisar y miró las salas, una por una, con los brazos cruzados. Al final, frente a un cartel que decía <i>«Aquí falleció la dignidad»</i>, se rió tanto que se le cayó el mate.',
+    [['IvyLuna', 'Les falta la última, la de ayer.'], ['El Tano', 'Si me contás los detalles, la agrego mañana.'], ['IvyLuna', 'Me pisó un Mamut. Pero fue con cariño.']],
+    'El museo duró un mes. Después lo cerraron porque se llenó de gente que quería firmar el libro de visitas. En la última página, alguien había escrito: <i>«Gracias por seguir volviendo»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('anec_cumple', { cap: 'Anécdotas', t: 'El cumpleaños del Rey', img: 'img/wiki/Mammoth.png', pie: 'El mamut cargó con los regalos',
+  txt: ['Cuando la tribu <b>UnrealKillers</b> fue coronada con las cuatro cabezas, hubo quien dijo que era momento de hacerle un cumpleaños al Rey. No importaba si era su cumpleaños o no. En la Isla, cualquier excusa servía.',
+    'Doña Rosa trajo una torta de bayas. Marcela, una espada de adorno. Celeste, un cuadro en tonos dorados. El Tano, un regalo envuelto con mucha pompa, que resultó ser una piedra pintada de rojo. Estelita llevó un ramo de flores raras que cantaban si uno las miraba demasiado.',
+    [['Roma', '¿Y esto qué es?'], ['Estelita', 'Una flor que te dice la verdad.'], ['Roma', '¿Y qué dice?'], ['Estelita', 'Que sos un buen Rey. Y que tenés una araña en el hombro.']],
+    'Roma se sacó la araña de encima de un salto y todos rieron hasta llorar. Esa noche brindaron con chicha, cantaron canciones viejas y bailaron en la plaza hasta el amanecer. Cuando el sol salió, el Rey se sentó en su trono, miró a su pueblo dormido sobre las alfombras y murmuró: <i>«Ojalá siempre sea así»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('anec_internet', { cap: 'Anécdotas', t: 'La noche en que se cayó todo', img: 'img/wiki/Spider.png', pie: 'Hasta las arañas se quedaron sin señal',
+  txt: ['Un jueves a la noche, de golpe, el mundo entero se congeló. Los dinos quedaron suspendidos en el aire. Los jugadores, con los ojos abiertos, esperaban. El chat se detuvo. Una Pteranodon se quedó inmóvil en pleno vuelo, con una expresión de sorpresa.',
+    'Era un corte. Una de esas caídas que a veces ocurren sin avisar, cuando el router decide descansar o el cable hace una pausa. Los jugadores esperaron cinco minutos, diez, veinte. El Pueblo, en el chat, se mantenía quieto. Hasta que una voz rompió el silencio: <i>«¿Alguien me escucha?»</i>.',
+    'Era Estelita, claro, hablándole a un dodo congelado. <i>«¿Vos también ves cómo se mueve la nada?»</i>, preguntó. Nadie respondió, porque nadie podía. Hasta que, de pronto, todo se reanudó con un estruendo: los dinos cayeron, los jugadores se sacudieron, la Pteranodon aterrizó con un graznido.',
+    '<i>«Qué susto»</i>, dijo alguien. <i>«Yo lo estaba disfrutando»</i>, respondió Estelita. Y siguió hablando con el dodo, que ahora sí le contestaba.'],
+  op: [['↩️ Índice', 'hub']] });
+
+/* ----- más historias de ASA ----- */
+P('parte_asa', { cap: 'Libro sexto', t: 'La otra orilla: más historias de ASA', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok, al amanecer',
+  txt: ['Del otro lado del mar, la Isla nueva tenía sus propias leyendas. Éstas son las que se contaron en los castillos, en las playas y en las cuevas de ARK Ascended.'] });
+
+P('asa_nanuqo', { cap: 'ASA · Cacerías', t: 'KARITO y el Nanuqo de nivel 100', img: 'img/wiki/Direwolf.png', pie: 'Los lobos del norte la reconocían',
+  txt: ['Las nieves de Dragontopia guardaban a un <b>Nanuqo alfa de nivel 100</b>, un oso blanco del tamaño de una casa. Se lo había visto pasar en las ventiscas, siempre al amanecer, y nadie había vuelto para contarlo. Hasta que una mañana, KARITO decidió salir a buscarlo.',
+    'Fue sola, con un abrigo de piel, una lanza y una flauta de hueso. Caminó dos días entre la nieve. Al tercero, el oso apareció frente a ella, enorme, blanco, silencioso. Ella no corrió. Ni gritó. Se quedó parada y le habló despacito.',
+    [['KARITO', 'No te vengo a lastimar.'], ['El Nanuqo', '(gruñe)'], ['KARITO', 'Bueno, un poco sí. Pero con respeto.']],
+    'La pelea duró una hora. KARITO esquivó dos zarpazos que le habrían arrancado la cabeza, le clavó la lanza en el flanco, y con un grito que se oyó en toda la montaña lo derribó. El oso cayó con un estruendo blando de nieve. Cuando volvió al castillo, la esperaban todos. <i>«No fue nada»</i>, dijo. <i>«Sólo le hablé despacito»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('asa_rex48', { cap: 'ASA · Cacerías', t: 'Truper y el Rex alfa', img: 'img/wiki/Rex.png', pie: 'El Rex alfa nunca se olvidó de Truper',
+  txt: ['Al principio, cuando Truper recién había llegado a Ragnarok, un Rex alfa de nivel 48 lo perseguía por la playa. Corría y corría, hasta que se tropezó con una piedra y cayó de cara a la arena. El Rex se detuvo a un metro, lo miró, y soltó un rugido enorme.',
+    'Truper se levantó, se sacudió y le dijo: <i>«Ahora te vas a arrepentir»</i>. Sacó la ballesta que le había hecho Marcela en la Isla vieja, apuntó, y con tres flechas certeras lo derribó. Los pescadores que miraban desde lejos aplaudieron. El Rex alfa quedó tendido en la arena como una montaña dormida.',
+    'Desde ese día, cada vez que Truper pasaba por la playa, sentía que algo lo miraba desde el mar. <i>«El fantasma del Rex»</i>, decían los vecinos. <i>«No»</i>, respondía él. <i>«Es el cariño»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('asa_castillo', { cap: 'ASA · Peleas', t: 'La pelea por el castillo', img: 'img/wiki/Therizinosaur.png', pie: 'Los guardianes del castillo, listos',
+  txt: ['El Patrón había estado años encerrado en su torre, y los soldados Thrall, a su servicio, defendían las murallas con una fidelidad que ya era leyenda. Pero un día, un grupo de jugadores decidió asaltarlo. Eran <b>Truper, KARITO, Mauri, megadeth y Roljus</b>, cinco amigos con ganas de probar suerte.',
+    'La noche anterior se juntaron en la playa a armar un plan. <i>«Entramos por el costado»</i>, dijo Mauri. <i>«Distraemos a los Thralls»</i>, dijo megadeth. <i>«Yo mato al Patrón»</i>, dijo Truper. <i>«¿Y yo qué hago?»</i>, preguntó Roljus. <i>«Vos cuidá la ballesta»</i>, respondió KARITO.',
+    'El ataque fue un desastre glorioso. Hubo flechas que volaron para cualquier lado, un Rex que apareció donde no debía, dos Thralls que se cayeron de la muralla y una escalera que se rompió justo a la mitad. Pero al final, entre gritos y risas, lograron entrar a la sala del trono.',
+    'El Patrón los miró, desde su silla de piedra, con una ceja levantada. <i>«¿Qué hacen aquí?»</i>. <i>«Venimos a vencerte»</i>, dijo Truper. <i>«Qué simpáticos»</i>, respondió el Patrón. <i>«Pasen, que les hago una prueba»</i>.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('asa_barco', { cap: 'ASA · Aventuras', t: 'La noche del barco fantasma', img: 'img/wiki/Mosasaurus.png', pie: 'Los mosasaurios rondaban el barco',
+  txt: ['Una noche sin luna, un barco fantasma emergió de la niebla frente a la costa de Dragontopia. Sus velas rotas se agitaban sin viento. Sus cañones, oxidados, apuntaban a la playa. Y en cubierta, un esqueleto con sombrero de capitán saludaba con la mano.',
+    'Era el evento de los <b>Piratas</b>: 2.500 monedas de oro en un cofre, un Titán Dragón guardián y centinelas de piedra que despertaban a cada paso. Los jugadores se juntaron en la playa con antorchas. Mauri, al frente, gritó: <i>«¡Al abordaje!»</i>, y nadie lo siguió porque a todos les daba miedo mojarse.',
+    'Fue Estelita, que había llegado con una canasta de hongos, la que rompió la tensión. <i>«Miren qué pajarito, qué locooo»</i>, dijo, señalando al capitán. Y el esqueleto, sorprendido, miró hacia arriba. Esa fracción de segundo bastó: los jugadores treparon al barco y, tras una pelea memorable, llegaron al cofre.',
+    'Ganó quien se sentó arriba, con una pata de gallina en la mano, y dijo: <i>«Yo sólo vine por la sopa»</i>. Nadie le creyó. Pero se llevó el oro.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('asa_grinch', { cap: 'ASA · Anécdotas', t: 'El Grinch que se llevó las luces', img: 'img/wiki/Megaloceros.png', pie: 'Los renos, tristes sin sus luces',
+  txt: ['Una mañana de diciembre, la plaza de Ragnarok amaneció sin luces. Ni una guirnalda, ni una estrella. Hasta el arbolito gigante quedó pelado, como si alguien lo hubiera desnudado a oscuras. El pueblo entero se reunió, indignado.',
+    [['Doña Rosa', '¡Se robaron la Navidad!'], ['Don Ramón', 'Fue un Grinch.'], ['El Tano', 'Los Grinch no existen.'], ['Don Ramón', 'Ayer vi uno. Verde, con barba. Y se reía.']],
+    'La búsqueda empezó de inmediato. Lucía rastreó huellas, Ledesma interrogó a los renos, Estelita habló con los pájaros. Finalmente, el Grinch apareció en una cueva, rodeado de luces, comiendo turrón. Los jugadores lo rodearon con las espadas en alto.',
+    '<i>«¡Esperen!»</i>, gritó el Grinch. <i>«Sólo quería ver cómo brillaban de cerca»</i>. El pueblo lo miró en silencio. Y Doña Rosa, con la voz quebrada, le dijo: <i>«Devolvelas y te invito a la mesa»</i>. Esa Nochebuena, el Grinch se sentó entre todos, con un gorro rojo, y por primera vez en su vida se rió de verdad.'],
+  op: [['↩️ Índice', 'hub']] });
+
+P('exlibris', { cap: 'Ex libris', t: 'Para todos los que jugaron', img: 'img/cuento.webp', pie: 'Cuento de nuestro amado ArgentoPro',
+  txt: ['Este libro pertenece a todos los que alguna vez pisaron la arena de nuestras islas: a los que se quedaron mucho y a los que sólo vinieron una noche, a los que mataron jefes y a los que se perdieron en la playa.', '<i>Que cada hoja que des te devuelva un recuerdo.</i>'] });
+
+P('hub', { cap: 'Índice', t: 'Elegí tu camino', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis te lleva hasta la página que quieras',
+  txt: ['Este es un libro de <b>sigue tu propia aventura</b>. Podés leerlo de corrido, dando vuelta las hojas con las flechas o deslizando el dedo, o saltar adonde quieras con estos botones. Todos los caminos terminan en el mismo lugar: el último capítulo.'],
+  op: [['🔥 IvyLuna, la que se murió 281 veces', 'ivy1'], ['🐺 Kempysito, el cazador de jefes', 'kem1'], ['🌸 Karito, la domadora', 'kar1'], ['⚔️ Kenshi y Roma, los UnrealKillers', 'unr1'], ['🦊 ArQui y el Zeque, Mapache Salvaje', 'arq1'], ['👑 Trup3r, el de nivel 114', 'tru1'], ['🏹 AleeXis25 y los EQQD', 'ale1'], ['🌟 Más personajes de la Isla', 'ase_mas'],
+    ['🏹 Las grandes cacerías', 'parte_caza'], ['⚔️ Peleas y raideos', 'parte_peleas'], ['🏘️ Pleitos del pueblo', 'pue1'], ['📖 Anécdotas del fogón', 'parte_anec'], ['🗺️ Los mapas', 'mapas1'], ['🐉 Los jefes', 'jefes1'], ['🏆 Eventos y ganadores', 'even1'], ['👑 Los líderes y la corona', 'lid1'],
+    ['🏰 La otra orilla: ARK Ascended', 'asa1'], ['🛡️ Los héroes de ASA', 'asa_hub'], ['🌑 El último capítulo', 'silencio']] });
+
+P('final', { cap: 'Fin del libro', t: 'Y las aventuras siguen en ASA', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok te espera',
+  txt: ['Cerrás el libro. La Isla duerme. Pero allá, del otro lado del mar, hay un castillo con un Patrón que te espera, un barco pirata que aparece de noche, un Pueblo nuevo donde Doña Rosa, el Tano, Estelita y Juancito siguen hablando en el chat. Hay un Rex encadenado que todavía necesita que alguien lo rescate.',
+    '<b>Las aventuras siguen en ARK Ascended (ASA).</b> Allá nos vemos.',
+    '<i>Con cariño, para todos los que formaron ArgentoPro. Fin del libro, no de la historia.</i>'],
+  op: [['🏰 Ir a la página de ASA', 'irasa'], ['🏠 Volver a la página principal', 'irhome'], ['📖 Leer otra vez desde el principio', 'exlibris']] });
+
+P('asa1', { cap: 'La otra orilla', t: 'ARK Ascended: la isla nueva', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok, donde empezó la segunda parte',
+  txt: ['Mientras la Isla vieja envejecía, en el horizonte se encendió otra luz: <b>ARK Ascended</b>. Más brillante, más filosa, con un cielo que parecía pintado a mano. Una parte del Pueblo cruzó el mar para ver qué había del otro lado, y descubrió que la magia no se mudaba: se multiplicaba.',
+    'El primer mapa fue <b>Ragnarok</b>: volcanes, ruinas vikingas, un castillo en lo alto y cuevas con puertas de piedra. Después se sumó <b>Dragontopia</b>, un mundo de dragones y piratas, y una <b>rotación de mapas</b> que se votaba desde la página: Valguero, Isla Perdida, Crystal Isles, Scorched, Aberration, Extinction. Un slot, ocho destinos.',
+    'Los viejos nombres volvieron a aparecer: Trup3r con su base, IvyLuna cuidando que todo funcionara, vecinos que ya conocías y vecinos nuevos que apenas llegaban.'] });
+
+/* ===== CUARTA TANDA: ramificaciones y finales para cada personaje (sigue tu propia aventura) ===== */
+const FIN = (q) => `<p class="centro" style="text-align:center;font-variant:small-caps;letter-spacing:2px;color:#8c2f1b;margin-top:.6em">✦ Fin de la aventura de ${q} ✦</p>`;
+const OPFIN = [['🧭 Seguir a otro personaje (índice)', 'hub'], ['🌑 Ir al último capítulo del cuento', 'silencio']];
+
+/* ----- IVYLUNA ----- */
+P('ivy3', { cap: 'IvyLuna · la encrucijada', t: 'El Obelisco que susurra', img: 'img/wiki/Quetzal.png', pie: 'Un Quetzal esperaba junto al Obelisco',
+  txt: ['Pasaron los días. IvyLuna volvió una noche al Obelisco donde todo había empezado. Estaba cansada, con la armadura abollada y el mate frío. Apoyó la mano en la piedra y la isla, por fin, le habló con una voz que sonaba a muchas voces juntas.',
+    [['El Obelisco', 'Doscientas ochenta y una veces te caíste. Y otras tantas volviste. ¿Por qué?'], ['IvyLuna', 'Porque me gusta cómo se ve el amanecer desde la playa.'], ['El Obelisco', 'Puedo darte dos regalos. Elegí uno.']],
+    'El primero era una promesa: <b>no morir nunca más</b>, ni una sola vez, pero a cambio la isla dejaría de ser un desafío. El segundo era más raro: <b>dejar de pelear</b> y quedarse a cuidar el pueblo, con el mate siempre caliente y las historias de todos.',
+    'IvyLuna se quedó mirando el horizonte. Lo pensó mucho rato. El Pibe Matías la esperaba abajo con una empanada.'],
+  op: [['⚔️ Elegir no morir nunca más', 'ivy_fin1'], ['🍵 Elegir dejar de pelear y cuidar el pueblo', 'ivy_fin2']] });
+P('ivy_fin1', { cap: 'IvyLuna · final', t: 'La que siempre vuelve', img: 'img/wiki/Raptor.png', pie: 'Un raptor, ya sin miedo',
+  txt: ['IvyLuna aceptó el primer regalo. De golpe sintió una calma enorme, como si la isla le hubiera soltado la mano. Caminó por los senderos que antes la mataban y los raptors, los carnotauros y hasta la Reina del Enjambre la miraban pasar sin atacarla, con un respeto raro.',
+    'Pero al poco tiempo descubrió algo: sin riesgo, el amanecer no sabía igual. Las cuevas dejaron de darle miedo y, con el miedo, también se fue la emoción. Una noche, sentada en la playa, murmuró: <i>«Les robé a mis muertes lo mejor que tenían»</i>.',
+    'Entonces rompió el pacto. Caminó hasta el Obelisco, lo devolvió, y volvió a caerse por un acantilado a propósito. Le dolió. Se rió. Y supo que la isla, con sus doscientas ochenta y una caídas, siempre iba a ser su hogar. <b>Sigue peleando hasta hoy.</b>', FIN('IvyLuna')],
+  op: OPFIN });
+P('ivy_fin2', { cap: 'IvyLuna · final', t: 'El mate de despedida', img: 'img/wiki/Megaloceros.png', pie: 'El megaloceros, siempre fiel',
+  txt: ['IvyLuna eligió el segundo regalo. Colgó la espada en el almacén de Doña Rosa, junto a las ollas, y se puso un delantal. Al principio le dio vergüenza. Después, fue la cosa más natural del mundo.',
+    'Cada tarde recibía a los novatos que llegaban a la playa con los ojos grandes. Les daba una manta, un consejo y una empanada. <i>«No pelees con el Rex solo»</i>, les decía. <i>«Y si te morís, no pasa nada: yo me morí doscientas ochenta y una veces»</i>.',
+    'Los años pasaron. Los jugadores nuevos nunca supieron que la mujer del delantal había matado cincuenta y tres alfas y veintitrés jefes. Para ellos era simplemente IvyLuna, la del mate, la que siempre tenía una palabra buena. Y algunas noches de luna llena, cuando todos dormían, se sentaba junto al Obelisco con el mate caliente y le decía a la isla: <i>«Gracias»</i>.', FIN('IvyLuna')],
+  op: OPFIN });
+
+/* ----- KEMPYSITO ----- */
+P('kem3', { cap: 'Kempysito · la encrucijada', t: 'La sombra del Gorila', img: 'img/wiki/Gigantopithecus.png', pie: 'Un gigantopiteco: el Gorila tenía parientes',
+  txt: ['Una noche de niebla, Kempysito se encontró cara a cara con algo que no esperaba: el Gorila, el rey de la selva al que había derrotado tres veces, estaba sentado en una roca, solo, mirando la luna. No gruñó. No se levantó. Sólo suspiró.',
+    [['El Gorila', 'Me cansé de que vengas a pelear conmigo.'], ['Kempysito', '¿Hablás?'], ['El Gorila', 'Ya ves. Los jefes también tenemos ganas de otra cosa.']],
+    'Le ofreció un trato: <b>una última pelea</b>, justa, sin armas, de un solo golpe, y el que ganara se quedaba con el título de «el mejor de la isla». O, si Kempysito prefería, podía <b>dejar la ballesta</b> y quedarse a conversar con él hasta el amanecer.'],
+  op: [['🥊 Aceptar la última pelea', 'kem_fin1'], ['🌙 Dejar la ballesta y conversar', 'kem_fin2']] });
+P('kem_fin1', { cap: 'Kempysito · final', t: 'El último jefe', img: 'img/wiki/Giganotosaurus.png', pie: 'Un giganoto aplaudía desde lejos',
+  txt: ['Pelearon sin armas, a puño limpio, bajo la luna. El Gorila golpeaba como una montaña. Kempysito esquivaba, resbalaba, se levantaba. Cada golpe retumbaba por el bosque y hasta el viento se quedó a mirar.',
+    'Al amanecer, los dos estaban tirados en el pasto, agotados, sin saber quién había ganado. <i>«Empate»</i>, dijo el Gorila. <i>«Empate»</i>, aceptó Kempysito, riéndose. Y se dieron la mano.',
+    'Desde ese día, Kempysito nunca volvió a cazar un jefe: los visitaba, les llevaba bayas y les contaba chistes. Los otros jugadores lo veían pasar con un saco al hombro y no entendían nada. <b>Era, dicen, el único cazador que terminó siendo amigo de sus presas.</b>', FIN('Kempysito')],
+  op: OPFIN });
+P('kem_fin2', { cap: 'Kempysito · final', t: 'El cazador que dejó la ballesta', img: 'img/wiki/Wyvern.png', pie: 'Una wyvern bajó a saludar',
+  txt: ['Kempysito apoyó la ballesta en el suelo y se sentó junto al Gorila. Hablaron toda la noche de cosas chiquitas: del frío, de la comida, de lo raro que es tener nombre. A la mañana, el Gorila le regaló un cuerno viejo. <i>«Para cuando me extrañes»</i>.',
+    'Kempysito volvió al pueblo con las manos vacías y una sonrisa enorme. Abrió una escuela de caza en la playa: les enseñaba a los novatos a respetar a los jefes antes de enfrentarlos. <i>«No se mata por matar»</i>, repetía. <i>«Se pelea cuando hace falta. Y se agradece siempre»</i>.',
+    'Con los años, la Isla se llenó de cazadores que sabían pelear con honor. Y cuando alguno le preguntaba cuál había sido su mejor trofeo, Kempysito levantaba el cuerno viejo del Gorila y decía: <i>«Éste. Porque me lo regalaron»</i>.', FIN('Kempysito')],
+  op: OPFIN });
+
+/* ----- KARITO ----- */
+P('kar3', { cap: 'Karito · la encrucijada', t: 'La cueva de los primeros dinos', img: 'img/wiki/Pachy.png', pie: 'Un Pachy, tan viejo como las rocas',
+  txt: ['La huella la llevó, por fin, hasta una cueva escondida detrás de una cascada. Adentro, el aire olía a tierra mojada y a siglos. En las paredes había dibujos antiguos: criaturas que ya nadie recordaba, domadores de otras épocas, un mapa de estrellas.',
+    'En el fondo, sobre una piedra plana, había un huevo del tamaño de una sandía, tibio, latiendo. Karito se acercó despacio. Una voz suave, parecida al eco, le habló desde las paredes: <i>«Es el último de su especie. Puede nacer… o puede quedarse dormido para siempre»</i>.',
+    'Karito entendió que debía elegir: <b>criar al huevo</b> y convertirse en la guardiana de una criatura única, con todo lo que eso significaba, o <b>devolverlo a la tierra</b> y dejar que la isla decidiera su destino.'],
+  op: [['🥚 Criar al huevo', 'kar_fin1'], ['🌱 Devolverlo a la tierra', 'kar_fin2']] });
+P('kar_fin1', { cap: 'Karito · final', t: 'La guardiana', img: 'img/wiki/Therizinosaur.png', pie: 'Un Therizinosaurio, con cría',
+  txt: ['Karito se llevó el huevo a casa envuelto en su campera. Lo incubó tres noches con una lámpara y mucho mate. A la cuarta, la cáscara se rompió y salió una criatura que no aparecía en ningún libro: pequeña, de plumas plateadas, con unos ojos enormes que la miraron como se mira a una madre.',
+    'Lo llamó <b>Luz</b>. Creció con ella, aprendió su idioma, y con los años se convirtieron en leyenda: la domadora y su criatura única. Cuando la Isla se hizo pequeña para las dos, cruzaron el mar rumbo a ASA, con el pueblo despidiéndolas en la orilla.',
+    '<i>«¿Volverán?»</i>, preguntó el Pibe Matías. Don Ramón, mirando el horizonte, respondió: <i>«Las historias como ésa nunca se terminan, muchacho. Sólo cambian de isla»</i>.', FIN('Karito')],
+  op: OPFIN });
+P('kar_fin2', { cap: 'Karito · final', t: 'El bosque que ella plantó', img: 'img/wiki/Dimetrodon.png', pie: 'Un Dimetrodon, entre helechos',
+  txt: ['Karito enterró el huevo en un claro, bajo un árbol viejo, con las manos temblando. Lo cubrió de tierra y le cantó una canción sin letra. Después se sentó a su lado y esperó. Pasó un día, una semana, un mes.',
+    'Nada pasó. Hasta que una mañana de primavera vio asomar del suelo un brote verde. Y de ese brote creció un bosque entero, luminoso, lleno de criaturas nuevas que nadie había visto: pajaritos de colores, lagartos pequeñitos, insectos de luz.',
+    'Karito supo entonces que el huevo no había muerto: <b>se había hecho bosque</b>. Desde entonces vivió allí, entre los árboles, hablándoles despacito a los animales que llegaban. Y cuando los jugadores pasaban por la selva y sentían un aire distinto, ella sonreía desde la sombra: <i>«Es mi bosque»</i>.', FIN('Karito')],
+  op: OPFIN });
+
+/* ----- UNREALKILLERS ----- */
+P('unr3', { cap: 'UnrealKillers · la encrucijada', t: 'El trono que pesa', img: 'img/wiki/Rex_Saddle.png', pie: 'La silla del Rey de La Isla',
+  txt: ['Pasado el primer mes de reinado, Roma empezó a sentir el peso de la corona. Cada mañana, una fila de vecinos esperaba a la puerta del trono con quejas, pedidos, regalos y amenazas. Kenshi, a su lado, escuchaba con cara de aburrido.',
+    [['Kenshi', 'Roma, yo mato alfas. No me hagas hacer de secretario.'], ['Roma', 'Y yo domo dinos. Pero esto lo tenemos que hacer.'], ['Kenshi', '¿Y si dejamos todo?']],
+    'La pregunta quedó flotando. Podían <b>repartir la corona</b> entre las tribus de la Isla, para que todos gobernaran un poco. O <b>quedarse en guardia</b> y defender el trono, para siempre, con todo lo que eso exigía.'],
+  op: [['🤝 Repartir la corona', 'unr_fin1'], ['🛡️ Defender el trono para siempre', 'unr_fin2']] });
+P('unr_fin1', { cap: 'UnrealKillers · final', t: 'El Rey que repartió la corona', img: 'img/wiki/Mammoth.png', pie: 'Un mamut llevó los pedazos',
+  txt: ['Roma convocó al pueblo entero a la plaza. Subió al trono, se sacó la corona y la partió en cuatro con una piedra. Hubo un silencio largo, hasta que Doña Rosa preguntó: <i>«¿Qué hacés, nene?»</i>. Roma sonrió: <i>«Una cabeza para cada tribu. Que cuide cada uno su pedazo»</i>.',
+    'Los EQQD recibieron la de la Madre de Enjambre. Los Trolistas, la del Gorila. Mapache Salvaje, la del Dragón. Y los UnrealKillers se quedaron con la del Guardián. Desde ese día no hubo más guerras por el trono: cada tribu defendía su trocito y, de paso, el de los demás.',
+    'La Isla vivió la época más tranquila de su historia. Y cuando un viajero le preguntaba a Roma si no extrañaba el poder, él contestaba: <i>«Prefiero tener amigos que súbditos»</i>.', FIN('Roma y Kenshi')],
+  op: OPFIN });
+P('unr_fin2', { cap: 'UnrealKillers · final', t: 'La guardia eterna', img: 'img/wiki/Rock_Drake.png', pie: 'El drake de piedra, centinela del trono',
+  txt: ['Roma y Kenshi se quedaron. Armaron turnos de guardia, hicieron un muro más alto, juntaron a los mejores domadores de la Isla y se dedicaron a proteger el trono. Fueron años de vigilia, de noches sin dormir, de ojos clavados en el horizonte.',
+    'Nadie se atrevió a desafiarlos. Con el tiempo, el trono pasó a ser un símbolo: un lugar al que la gente iba a mirar y a sacarse fotos. Los UnrealKillers, cansados pero firmes, se convirtieron en el emblema de la Isla: una tribu que había ganado la corona y no la había soltado nunca.',
+    'En la última noche de la Isla, cuando todos se fueron, Roma y Kenshi seguían ahí, sentados en el trono, con el mate frío entre las manos. <i>«Aguantamos»</i>, dijo Kenshi. <i>«Aguantamos»</i>, repitió Roma. Y la luna, desde lo alto, los saludó.', FIN('Roma y Kenshi')],
+  op: OPFIN });
+
+/* ----- ARQUI Y EL ZEQUE ----- */
+P('arq3', { cap: 'Mapache Salvaje · la encrucijada', t: 'La noche de las leyendas', img: 'img/wiki/Snow_Owl.png', pie: 'La lechuza de las nieves, testigo',
+  txt: ['Una noche, el cielo se llenó de carteles: tres leyendas aparecieron al mismo tiempo. Un ciervo de astas doradas en el norte, una ballena que cantaba en el mar y un lobo de plata en las montañas. Tres criaturas imposibles, tres cazas simultáneas, un solo ArQui.',
+    [['El Zeque', 'Tenés que elegir una. No llegás a las tres.'], ['ArQui', 'Yo llego a todo.'], ['El Zeque', 'No, nene. Esta vez no.']],
+    'ArQui miró el mapa, miró el reloj, miró a su amigo. Podía <b>correr tras las tres a la vez</b>, a riesgo de perderlas todas, o <b>elegir sólo una</b> y compartir las otras con los demás jugadores del pueblo.'],
+  op: [['🏃 Correr tras las tres', 'arq_fin1'], ['🤝 Elegir una y compartir las otras', 'arq_fin2']] });
+P('arq_fin1', { cap: 'Mapache Salvaje · final', t: 'El coleccionista de leyendas', img: 'img/wiki/Griffin.png', pie: 'El Grifo, cómplice de la locura',
+  txt: ['ArQui corrió. Voló con el Grifo hasta el norte, nadó hasta el mar, trepó la montaña, y por increíble que parezca, las atrapó a las tres antes del amanecer. El ciervo lo miró con ojos de oro. La ballena le cantó una canción. El lobo de plata se echó a sus pies.',
+    'Esa noche entró a la historia de la Isla como el único jugador que había completado tres leyendas en una sola madrugada. Pero al día siguiente, cuando quiso presumir, se dio cuenta de que el Zeque no estaba. Se había ido a dormir temprano, con una nota: <i>«Para la próxima, avisá»</i>.',
+    'ArQui se rió, con lágrimas en los ojos. Y entendió que lo más difícil de ser leyenda no era atraparlas: <b>era tener con quién contarlo</b>.', FIN('ArQui y el Zeque')],
+  op: OPFIN });
+P('arq_fin2', { cap: 'Mapache Salvaje · final', t: 'El vuelo final con el Grifo', img: 'img/wiki/Pelagornis.png', pie: 'Un Pelagornis planeando sobre las olas',
+  txt: ['ArQui eligió la ballena. Se subió al Grifo y voló hasta el mar. Las otras dos leyendas las compartió: avisó por el chat a todos los jugadores, y entre decenas de manos amigas atraparon al ciervo de astas doradas y al lobo de plata. Fue la noche en que toda la Isla cazó junta.',
+    'La ballena, al ser domada, nadó hasta la costa y cantó una canción tan hermosa que el pueblo entero salió a la playa a escucharla. Doña Rosa lloró. El Tano se sacó el sombrero. Estelita aseguró que la canción tenía color.',
+    'Cuando todo terminó, ArQui volvió a subir al Grifo y sobrevoló la Isla por última vez. Abajo, el Zeque lo saludaba con las dos manos. <i>«¡Gracias por avisar!»</i>, gritó. Y ArQui, riendo, abrió los brazos al viento: <b>nunca había sido tan feliz</b>.', FIN('ArQui y el Zeque')],
+  op: OPFIN });
+
+/* ----- TRUP3R ----- */
+P('tru2', { cap: 'Trup3r · la encrucijada', t: 'Cuando se acabaron los jefes', img: 'img/wiki/Titanoboa.png', pie: 'Un Titanoboa, el último desafío',
+  txt: ['Un día, Trup3r se dio cuenta de que ya no quedaba nada por cazar. Había matado cincuenta y nueve jefes, treinta y seis alfas, y subido hasta el nivel ciento catorce. Caminaba por la selva sin encontrar enemigos que lo hicieran sudar.',
+    [['Trup3r', 'Mi mapa se quedó chico.'], ['Doña Pocha', 'Todos los héroes llegan a este día, hijo.'], ['Trup3r', '¿Y qué hacen?'], ['Doña Pocha', 'Algunos se van lejos. Otros se quedan a enseñar.']],
+    'Del otro lado del mar, ARK Ascended lo esperaba con sus castillos, sus dragones y sus alfas nuevos. Pero acá, en la Isla, había cientos de novatos que no sabían ni empuñar una lanza. Trup3r tenía que decidir: <b>cruzar el mar</b> en busca de desafíos, o <b>quedarse</b> a formar a la próxima generación.'],
+  op: [['⛵ Cruzar el mar hacia ASA', 'tru_fin1'], ['🎓 Quedarse a enseñar en la playa', 'tru_fin2']] });
+P('tru_fin1', { cap: 'Trup3r · final', t: 'El que cruzó el mar', img: 'img/wiki/Rex.png', pie: 'Un Rex despide a Trup3r',
+  txt: ['Trup3r juntó sus cosas, saludó a todos con un abrazo largo, y subió a un barco de madera en la costa del sur. El pueblo entero fue a despedirlo. Doña Rosa le dio una bolsa de empanadas. El Tano, un mapa. Estelita, un hongo «por si el viaje se hace largo».',
+    'Del otro lado lo esperaba Ragnarok. En pocas semanas, su nombre ya sonaba en los pasillos del castillo: nivel 110, cincuenta criaturas domadas, diecinueve alfas. El Patrón lo miró desde su trono y murmuró: <i>«Éste es de los que no se detienen»</i>.',
+    'Y no se detuvo. Cruzó mares, cazó dragones y tejió amistades en cada isla. En las noches de luna llena, mirando el horizonte, todavía se acordaba del primer Obelisco. <i>«Gracias por empezarme»</i>, murmuraba. Y seguía caminando.', FIN('Trup3r')],
+  op: OPFIN });
+P('tru_fin2', { cap: 'Trup3r · final', t: 'El maestro de la playa', img: 'img/wiki/Daeodon.png', pie: 'Un Daeodon, siempre cerca de los que enseñan',
+  txt: ['Trup3r se quedó en la playa. Armó una carpa grande con un cartel que decía <b>«ESCUELA DE SOBREVIVIENTES»</b>. Los novatos llegaban a montones, con los ojos abiertos y las manos vacías. Él los recibía con una sonrisa y una frase: <i>«Acá nadie se muere solo»</i>.',
+    'Les enseñaba a domar, a construir, a cazar, a perder. Les contaba las historias de los jefes. Les mostraba sus cicatrices. Y cuando alguno se desanimaba, le decía: <i>«Yo también me caí muchas veces. La diferencia es que nadie me vio»</i>.',
+    'Pasaron los años. Los alumnos se convirtieron en héroes, y algunos de ellos lo superaron. Cada vez que uno lo hacía, Trup3r lo aplaudía el primero. En el fondo, sabía que ése era el verdadero nivel ciento catorce: <b>haber dejado una escuela</b>.', FIN('Trup3r')],
+  op: OPFIN });
+
+/* ----- ALEEXIS Y LOS EQQD ----- */
+P('ale2', { cap: 'EQQD · la encrucijada', t: 'El puente de los arcos', img: 'img/wiki/Spino.png', pie: 'Un Spino vigilaba el río',
+  txt: ['Los EQQD tenían un plan para tomar el Puente del Norte, el único paso entre dos tierras. Del otro lado, los esperaba una banda enorme de alfas y un Titán tan grande que tapaba el sol. AleeXis25 repasaba el plan por décima vez.',
+    [['SuchSpeed', 'Hay dos formas de hacerlo.'], ['AleeXis25', 'Contame.'], ['SuchSpeed', 'La rápida: disparamos todo y corremos. O la lenta: nos quedamos protegiendo el puente hasta que pasen todos.']],
+    'La rápida era la más gloriosa y la más peligrosa. La lenta, la más aburrida y la que salvaba a todos. Los EQQD se miraron en silencio. Había que elegir.'],
+  op: [['🏹 Disparar todo y correr', 'ale_fin1'], ['🛡️ Quedarse a proteger el puente', 'ale_fin2']] });
+P('ale_fin1', { cap: 'EQQD · final', t: 'La flecha eterna', img: 'img/wiki/Thylacoleo.png', pie: 'El Tilacoleo que los guió',
+  txt: ['AleeXis25 tensó el arco, apuntó al cielo y disparó una flecha tan alta que se perdió entre las nubes. Después otra. Y otra. Cincuenta flechas cayeron sobre los alfas como una lluvia de fuego. El Titán rugió, tropezó, y se vino abajo con un estruendo que hizo temblar el mundo.',
+    'Los EQQD corrieron entre el humo, cruzaron el puente, y del otro lado encontraron un valle verde que nadie había pisado. Fundaron allí su nueva base. Desde entonces, cada noche, AleeXis25 disparaba una flecha al cielo en recuerdo de aquella batalla.',
+    'Los vecinos decían que, si uno miraba bien, podía ver esa flecha todavía cruzando el firmamento. <i>«Es la flecha eterna»</i>, decía SuchSpeed, orgulloso. <b>Y nadie se animó a contradecirlo.</b>', FIN('AleeXis25 y los EQQD')],
+  op: OPFIN });
+P('ale_fin2', { cap: 'EQQD · final', t: 'Los hermanos del escudo', img: 'img/wiki/Ankylosaurus.png', pie: 'El Ankylo, escudo viviente',
+  txt: ['Los EQQD se plantaron en medio del puente con sus escudos levantados. Los alfas cargaron, una vez, dos veces, diez. Las flechas llovían. El Titán golpeaba. Pero el puente aguantaba, porque cada miembro de la tribu sostenía al de al lado.',
+    'Mientras tanto, del otro lado, decenas de viajeros que esperaban pasar aprovecharon el momento y cruzaron corriendo. Madres con niños, domadores heridos, mercaderes con carros. Cuando el último llegó a salvo, AleeXis25 bajó el escudo, miró a su tribu, y dijo: <i>«Listo. Ahora sí podemos descansar»</i>.',
+    'Los EQQD quedaron en la historia de la Isla como los hermanos del escudo. Nunca ganaron la batalla más espectacular, pero sí la más importante: <b>nadie quedó atrás</b>.', FIN('AleeXis25 y los EQQD')],
+  op: OPFIN });
+
+/* ----- ASA: TRUPER, KARITO Y MAURI ----- */
+P('asa_tru_f1', { cap: 'ASA · Truper · final', t: 'El nuevo Patrón de la torre', img: 'img/wiki/Therizinosaurus_Saddle.png', pie: 'La silla del Patrón',
+  txt: ['Truper subió al castillo, desafió al Patrón y, después de una pelea larguísima, lo venció. El viejo señor, derribado, sonrió: <i>«Hacía siglos que esperaba a alguien así»</i>. Y le entregó las llaves de la torre.',
+    'Truper se convirtió en el nuevo Patrón de Ragnarok. Mantuvo a los soldados Thrall, abrió las puertas del castillo a los viajeros y cobró, como era costumbre, las mil monedas por la prueba. Pero con un detalle: a los que fracasaban les devolvía la mitad y los invitaba a cenar.',
+    'Los castillos, dicen, se mantienen en pie por quien los habita. Y el de Ragnarok nunca tuvo un señor más querido. En la torre más alta, cada noche, una luz brillaba para los que venían de lejos. <b>Era la luz de Truper.</b>', FIN('Truper (ASA)')],
+  op: OPFIN });
+P('asa_tru_f2', { cap: 'ASA · Truper · final', t: 'La playa del Rex', img: 'img/wiki/Rex.png', pie: 'El Rex alfa, ahora amigo',
+  txt: ['Truper no subió al castillo. Se quedó en la playa donde, tantas veces, el Rex alfa lo había perseguido. Armó una cabaña de piedra, una hamaca y una parrilla. Y se sentó a mirar el mar.',
+    'Una tarde, entre las olas, apareció un Rex enorme, de ojos dorados. Truper lo reconoció: era el alfa de nivel 48 que había derribado al comienzo. Pero estaba vivo, <i>renacido</i> por la magia de la isla. Se miraron un largo rato. El Rex bajó la cabeza y se echó a su lado.',
+    'Vivieron años en esa playa: el guerrero y su viejo enemigo, compartiendo el sol, la sal y las historias. Los viajeros que pasaban por la costa veían, de lejos, a un hombre y a un Rex mirando juntos el atardecer. <b>Y ya nadie quería pelear.</b>', FIN('Truper (ASA)')],
+  op: OPFIN });
+P('asa_kar_f1', { cap: 'ASA · KARITO · final', t: 'La Reina del hielo', img: 'img/wiki/Direwolf.png', pie: 'Los lobos del norte la nombraron reina',
+  txt: ['Después de derrotar al Nanuqo de nivel cien, KARITO se quedó en las nieves de Dragontopia. Los lobos la seguían, los osos le abrían camino y los pájaros blancos le traían noticias. Un día, los animales del norte se juntaron en círculo a su alrededor y se arrodillaron.',
+    '<i>«Reina»</i>, dijo el más viejo de los lobos. KARITO se rió, nerviosa. Pero el título le quedó. Gobernó las nieves con paciencia y mano suave: cuidaba a los cachorros, le hablaba a las tormentas, repartía el alimento en los inviernos duros.',
+    'Los jugadores que subían a Dragontopia se quedaban boquiabiertos al ver a una mujer con una corona de hielo, rodeada de bestias enormes, tomando mate frente a una fogata. <i>«Les hablé despacito»</i>, explicaba ella. <b>Y le creían.</b>', FIN('KARITO (ASA)')],
+  op: OPFIN });
+P('asa_kar_f2', { cap: 'ASA · KARITO · final', t: 'Los pajaritos de la cueva', img: 'img/wiki/Sinomacrops.png', pie: 'Un Sinomacrops, su primer amigo en ASA',
+  txt: ['KARITO volvió a la cueva donde había domado a los tres pajaritos, sus primeros amigos en ASA. Se sentó en la entrada, como el primer día, con un puñado de semillas. Y los tres bajaron, uno por uno, a posarse en sus hombros.',
+    'Allí se quedó. Construyó una casita junto a la cueva, plantó un huerto y se dedicó a cuidar a los pájaros. Los visitantes llegaban a montones: querían domar a los pajaritos, pero ella los miraba con cariño y les decía: <i>«Primero, aprendan a escucharlos»</i>.',
+    'Con el tiempo, la cueva se llenó de cantos. Se decía que, en las tardes de verano, se oía una melodía que no era de ningún pájaro conocido. Era la canción que KARITO cantaba mientras regaba el huerto. <b>Y los tres pajaritos la acompañaban en coro.</b>', FIN('KARITO (ASA)')],
+  op: OPFIN });
+P('asa_mau_f1', { cap: 'ASA · Mauri · final', t: 'El banco de los recuerdos', img: 'img/wiki/Cryopod.png', pie: 'Una criobola, guardiana de lo perdido',
+  txt: ['Después de recuperar su inventario, Mauri entendió que el Banco ArgentoPro tenía algo especial: no sólo guardaba objetos, sino también historias. Cada ítem recuperado traía un recuerdo: la espada de la primera pelea, el cinturón de la primera doma, la bolsa de la primera aventura.',
+    'Así que se ofreció a trabajar allí. Cada día, un jugador venía a contarle qué había perdido, y él, con paciencia, buscaba entre los registros hasta devolverle lo suyo. <i>«No hay nada perdido para siempre»</i>, repetía, <i>«sólo cosas que esperan que alguien las busque»</i>.',
+    'Con los años, el Banco se llenó de relatos. Y la gente decía que, si uno tenía suerte, hasta se podía recuperar lo que no se sabía que se había perdido: <b>un amigo, una canción, una isla vieja</b>.', FIN('Mauri (ASA)')],
+  op: OPFIN });
+P('asa_mau_f2', { cap: 'ASA · Mauri · final', t: 'Los Artríticos eternos', img: 'img/wiki/Dodo.png', pie: 'El dodo de la tribu, el más viejo',
+  txt: ['Mauri, KARITO y Kempy se juntaron una noche en su base de Ragnarok con un mate y un asado. Nadie dijo nada durante un rato. Hasta que Mauri, mirando las brasas, murmuró: <i>«Somos Los Artríticos. Estamos viejos. Pero acá seguimos»</i>.',
+    'Se rieron a carcajadas. Prometieron que, pasara lo que pasara, se juntarían todos los años, en la misma fecha, en el mismo lugar, a comer el mismo asado. Y así lo hicieron. Cada vez eran más: se sumaban hijos adoptivos, amigos nuevos, hasta un Dodo regordete que se quedó a vivir.',
+    'Con los años, la tribu se llenó de gente joven, pero la mesa grande, la del centro, seguía siendo de los tres de siempre. <i>«Artríticos eternos»</i>, brindaban. Y la luna, desde las colinas, les respondía con un guiño. <b>Era la mejor mesa de toda Ragnarok.</b>', FIN('Mauri (ASA)')],
+  op: OPFIN });
+
+/* ----- engancharlo todo: parches a los capítulos existentes ----- */
+PAGS.ivy2a.op = [['🏘️ Subir al Pueblo a contarlo', 'ivy2b'], ['🌌 Volver al Obelisco', 'ivy3']];
+PAGS.ivy2b.op = [['🌌 Ir al Obelisco', 'ivy3'], ['↩️ Ver el índice', 'hub']];
+PAGS.kem2a.op = [['🍖 Volver a celebrar con la tribu', 'kem2b'], ['🌫️ Internarse en la niebla', 'kem3']];
+PAGS.kem2b.op = [['🌫️ Salir a caminar entre la niebla', 'kem3'], ['↩️ Ver el índice', 'hub']];
+PAGS.kar2a.op = [['🏘️ Contárselo a Don Ramón', 'kar2b'], ['💧 Buscar la cueva de la cascada', 'kar3']];
+PAGS.kar2b.op = [['💧 Buscar la cueva de la cascada', 'kar3'], ['↩️ Ver el índice', 'hub']];
+PAGS.unr1.op = [['🔥 Acompañar a Kenshi de cacería', 'unr2'], ['👑 Sentarse en el trono', 'unr3']];
+PAGS.unr2.op = [['👑 Volver al trono', 'unr3'], ['↩️ Ver el índice', 'hub']];
+PAGS.arq2a.op = [['🦅 Volar con el Grifo', 'arq2b'], ['🌙 La noche de las tres leyendas', 'arq3']];
+PAGS.arq2b.op = [['🌙 La noche de las tres leyendas', 'arq3'], ['↩️ Ver el índice', 'hub']];
+PAGS.tru1.op = [['🌊 Mirar el mar y decidir', 'tru2'], ['↩️ Ver el índice', 'hub']];
+PAGS.ale1.op = [['🌉 Marchar hacia el puente', 'ale2'], ['↩️ Ver el índice', 'hub']];
+PAGS.asa_tru.op = [['🏰 Subir al castillo del Patrón', 'asa_tru_f1'], ['🌊 Quedarse en la playa', 'asa_tru_f2']];
+PAGS.asa_kar.op = [['❄️ Quedarse en las nieves', 'asa_kar_f1'], ['🐦 Volver a la cueva de los pajaritos', 'asa_kar_f2']];
+PAGS.asa_mau.op = [['🏦 Trabajar en el Banco', 'asa_mau_f1'], ['🍖 Armar el asado eterno', 'asa_mau_f2']];
+
+const ORDEN = ["exlibris","habia","prologo","pueblo_nace","hub","ivy1","ivy2a","ivy2b","ivy3","ivy_fin1","ivy_fin2","kem1","kem2a","kem2b","kem3","kem_fin1","kem_fin2","kar1","kar2a","kar2b","kar3","kar_fin1","kar_fin2","unr1","unr2","unr3","unr_fin1","unr_fin2","arq1","arq2a","arq2b","arq3","arq_fin1","arq_fin2","tru1","tru2","tru_fin1","tru_fin2","ale1","ale2","ale_fin1","ale_fin2","ase_mas","mil1","kra1","ag7","pot1","ces1","xmo1","parte_caza","caza_dodorex","caza_tio","caza_alfas","caza_wyvern","caza_fjordur","parte_peleas","pelea_asedio","pelea_trampas","pelea_abandonada","pelea_juicio","pelea_paz","parte_pueblo","pue1","pue2","pue3","pue4","pue5","pleito_deuda","pleito_truco","pleito_lucia","pleito_asado","pleito_colores","pleito_cachito","parte_anec","anec_rex","anec_mensaje","anec_museo","anec_cumple","anec_internet","mapas1","mapa_isla","mapa_fjordur","mapa_gen","jefes1","jefe_reina","jefe_gorila","jefe_dragon","jefes_rank","even1","even2","even3","lid1","asa1","asa2","asa3","asa4","asa5","asa6","parte_asa","asa_nanuqo","asa_rex48","asa_castillo","asa_barco","asa_grinch","asa_hub","asa_tru","asa_tru_f1","asa_tru_f2","asa_kar","asa_kar_f1","asa_kar_f2","asa_mau","asa_mau_f1","asa_mau_f2","asa_meg","asa_agu","asa_rol","asa_min","asa_otr","silencio","voto","gracias","final"];
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+let doble = true, paginas = [], primera = {}, cur = 0, ocupado = false;
+
+function medidas() {
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight; doble = vw >= 860;
+  const aH = vh - 120, aW = vw * 0.97;
+  let pw, ph;
+  if (doble) { pw = Math.min(aW / 2 - 12, aH / 1.28, 560); ph = pw * 1.3; }
+  else { pw = Math.min(aW - 26, 520, aH / 1.25); ph = Math.min(aH, pw * 1.5); }
+  const r = document.documentElement.style;
+  r.setProperty('--pw', Math.round(pw) + 'px'); r.setProperty('--ph', Math.round(ph) + 'px'); r.setProperty('--fs', Math.max(13.5, Math.min(19, pw / 24)).toFixed(1) + 'px');
 }
-window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (PAGS[id] && id !== historial[historial.length - 1]) { flip = 'atras'; ir(id, false); flip = true; } });
+
+// ---- armado de bloques y paginado automatico ----
+function bloques(id) {
+  const p = PAGS[id], b = [];
+  if (p.img) b.push({ h: `<img class="fig ${p.mapa ? 'mapa' : ''}" src="${p.img}" alt="" onerror="this.style.display='none'">` + (p.pie ? `<div class="pie">${p.pie}</div>` : ''), img: 1 });
+  if (p.galeria) b.push({ h: '<div class="gal">' + p.galeria.map(g => `<img src="${W(g)}" alt="" onerror="this.style.display='none'">`).join('') + '</div>' });
+  (p.txt || []).forEach((t, i) => {
+    if (Array.isArray(t)) t.forEach(([q, d]) => b.push({ h: `<p class="dl"><b>${q}:</b> ${d}</p>` }));
+    else b.push({ h: `<p class="${i === 0 && !p.portada ? 'drop' : ''}">${t}</p>`, texto: t, drop: i === 0 });
+  });
+  if (p.nombres) { for (let i = 0; i < NOMBRES.length; i += 3) b.push({ nom: NOMBRES.slice(i, i + 3) }); }
+  const sig = ORDEN[ORDEN.indexOf(id) + 1];
+  if (p.op && p.op.length && !(p.op.length === 1 && p.op[0][1] === sig)) p.op.forEach(([t, d], i) => b.push({ h: (i === 0 ? '<div class="sep">¿Qué hacés?</div>' : '') + `<button class="op" onclick="irA('${d}')">${t} <span class="pg">pág. @@${d}@@</span></button>` }));
+  return b;
+}
+function paginar() {
+  const m = document.createElement('div'); m.className = 'pag medida'; m.innerHTML = '<div class="in"></div>'; document.body.appendChild(m);
+  const inn = m.querySelector('.in');
+  const desborda = () => inn.scrollHeight > inn.clientHeight + 1;
+  paginas = []; primera = {};
+  for (const id of ORDEN) {
+    const p = PAGS[id]; if (!p) continue;
+    let h = '', nuevo = true; primera[id] = paginas.length;
+    const cab = () => `<div class="cap">${p.cap || ''}</div>` + (p.portada ? `<h1>${p.t}</h1>` : `<h2>${p.t}</h2>`);
+    const rh = `<div class="rh">${p.t}</div>`;
+    const cerrar = () => { paginas.push(inn.innerHTML); inn.innerHTML = ''; };
+    inn.innerHTML = cab();
+    for (const b of bloques(id)) {
+      let html = b.nom ? `<div class="nom">${b.nom.map(n => `<span>✦ ${esc(n)}</span>`).join('')}</div>` : b.h;
+      const antes = inn.innerHTML;
+      inn.insertAdjacentHTML('beforeend', html);
+      if (!desborda()) continue;
+      // no entra: se intenta partir el parrafo en oraciones
+      inn.innerHTML = antes;
+      if (b.texto) {
+        const oraciones = b.texto.split(/(?<=[.!?…»])\s+(?![^<]*>)/);
+        let resto = oraciones.slice(), primeraParte = true;
+        const vacia = () => !inn.querySelector('p,button,.fig,.gal,.nom,.sep');
+        while (resto.length) {
+          const ult = inn.innerHTML, cl = () => (b.drop && primeraParte ? 'drop' : '');
+          let n = 0;
+          for (let i = 1; i <= resto.length; i++) {
+            inn.innerHTML = ult;
+            inn.insertAdjacentHTML('beforeend', `<p class="${cl()}">${resto.slice(0, i).join(' ')}</p>`);
+            if (desborda()) break; n = i;
+          }
+          inn.innerHTML = ult;
+          if (n === 0 && vacia()) n = 1; // una oracion sola que no entra: se fuerza
+          if (n > 0) { inn.insertAdjacentHTML('beforeend', `<p class="${cl()}">${resto.slice(0, n).join(' ')}</p>`); resto = resto.slice(n); primeraParte = false; }
+          if (resto.length) { cerrar(); inn.innerHTML = rh; }
+        }
+      } else {
+        cerrar(); inn.innerHTML = rh + html;
+      }
+    }
+    cerrar();
+  }
+  m.remove();
+  if (paginas.length % 2) paginas.push('');
+  paginas = paginas.map((c, i) => c.replace(/@@([a-z0-9_]+)@@/g, (_, id) => (primera[id] !== undefined ? primera[id] : 0)));
+}
+const cuerpo = i => i < 0 || i >= paginas.length ? '' : `<div class="in">${paginas[i]}</div>` + (paginas[i] ? `<div class="nro">${i}</div>` : '');
+const total = () => doble ? Math.ceil(paginas.length / 2) : paginas.length;
+
+function pintar(s) {
+  const izq = document.getElementById('izq'), der = document.getElementById('der');
+  if (doble) { izq.style.display = ''; izq.className = 'pag izq'; der.className = 'pag der'; izq.innerHTML = cuerpo(2 * s); der.innerHTML = cuerpo(2 * s + 1); }
+  else { izq.style.display = 'none'; der.className = 'pag sola'; der.innerHTML = cuerpo(s); }
+  cur = s; document.getElementById('fizq').disabled = s <= 0; document.getElementById('fder').disabled = s >= total() - 1;
+  const idx = doble ? 2 * s : s, quien = [...ORDEN].reverse().find(id => primera[id] <= idx && PAGS[id]);
+  document.getElementById('trail').textContent = quien ? (PAGS[quien].cap || PAGS[quien].t) : '';
+}
+function hoja(contenido, clase) { const d = document.createElement('div'); d.className = 'pag ' + clase; d.innerHTML = contenido; d.style.position = 'absolute'; d.style.inset = '0'; d.style.width = 'auto'; d.style.height = 'auto'; return d; }
+function girar(t) {
+  if (ocupado || t === cur || t < 0 || t >= total()) return; ocupado = true;
+  const libro = document.getElementById('libro3d'), izq = document.getElementById('izq'), der = document.getElementById('der');
+  const sig = t > cur, pw = der.offsetWidth, ph = der.offsetHeight;
+  const leaf = document.createElement('div'); leaf.className = 'leaf'; leaf.style.width = pw + 'px'; leaf.style.height = ph + 'px';
+  let frente, dorso, desde, hasta, origen;
+  if (doble) {
+    if (sig) { leaf.style.left = (12 + pw) + 'px'; origen = 'left center'; frente = cuerpo(2 * cur + 1); dorso = cuerpo(2 * t); der.innerHTML = cuerpo(2 * t + 1); desde = 0; hasta = -180; }
+    else { leaf.style.left = '12px'; origen = 'right center'; frente = cuerpo(2 * cur); dorso = cuerpo(2 * t + 1); izq.innerHTML = cuerpo(2 * t); desde = 0; hasta = 180; }
+    const f = hoja(frente, sig ? 'der' : 'izq'), d = hoja(dorso, sig ? 'izq' : 'der'); f.classList.add('cara'); d.classList.add('cara', 'dorso'); leaf.append(f, d);
+  } else {
+    leaf.style.left = '12px'; origen = 'left center';
+    if (sig) { frente = cuerpo(cur); dorso = ''; der.innerHTML = cuerpo(t); desde = 0; hasta = -180; }
+    else { frente = cuerpo(t); dorso = ''; desde = -180; hasta = 0; }
+    const f = hoja(frente, 'sola'), d = hoja('', 'sola'); f.classList.add('cara'); d.classList.add('cara', 'dorso'); leaf.append(f, d);
+  }
+  const sombra = document.createElement('div'); sombra.className = 'sombra'; leaf.appendChild(sombra);
+  leaf.style.transformOrigin = origen; libro.appendChild(leaf);
+  leaf.animate([{ transform: `rotateY(${desde}deg)` }, { transform: `rotateY(${(desde + hasta) / 2}deg)` }, { transform: `rotateY(${hasta}deg)` }], { duration: 1000, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' });
+  sombra.animate([{ opacity: 0 }, { opacity: .35 }, { opacity: 0 }], { duration: 1000 });
+  setTimeout(() => { pintar(t); leaf.remove(); ocupado = false; }, 1010);
+}
+const pasar = d => girar(cur + d);
+function irA(id) { if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'ase.html'; return; } if (primera[id] === undefined) return; girar(doble ? Math.floor(primera[id] / 2) : primera[id]); }
+function reiniciar() { girar(0); }
+function abrirLibro() { const t = document.getElementById('tapa'); if (t.classList.contains('abre')) return; t.classList.add('abre'); setTimeout(() => t.classList.add('fuera'), 1400); }
+
+function iniciar() {
+  medidas(); paginar(); pintar(Math.min(cur, total() - 1));
+}
 if (/popup=1/.test(location.search)) document.body.classList.add('popup');
-function abrirLibro() { const t = document.getElementById('tapa'); if (t.classList.contains('abre')) return; t.classList.add('abre'); setTimeout(() => { t.classList.add('fuera'); }, 1400); }
-function reiniciar() { historial = []; flip = true; ir('portada'); }
-if (PAGS[location.hash.slice(1)]) { document.getElementById('tapa').classList.add('fuera'); flip = false; ir(location.hash.slice(1), false); flip = true; }
-else { flip = false; ir('habia', false); flip = true; }
+iniciar();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const idx = doble ? 2 * cur : cur; const antes = doble; medidas(); paginar(); pintar(Math.max(0, Math.min(total() - 1, doble ? Math.floor(idx / 2) : idx))); }, 250); });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
+let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) pasar(dx < 0 ? 1 : -1); }, { passive: true });
 </script></body></html>
