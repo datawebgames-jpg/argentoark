@@ -1,5 +1,58 @@
 [
  {
+  "fecha": "2026-12-22",
+  "titulo": "🎅 ¡LLEGÓ LA NAVIDAD A ARGENTOPRO! 🎄",
+  "nuevo": [
+   "ARK Survival Ascended, server argentino x5, PvE y crossplay (PC, Xbox y PlayStation).",
+   "🎁 Papá Noel dentro del juego: encontralo y te da un regalo.",
+   "❄️ Evento Winter Wonderland: renos, Raptor Claus y jengibre.",
+   "😈 El Grinch a las 22 hs y los renos a las 13 hs.",
+   "🚀 x15 el 24, 25, 31 y 1.",
+   "🎄 Regalos todos los días.",
+   "👉 is.gd/argentopro · 💬 tinyurl.com/argentodiscord"
+  ],
+  "arreglado": []
+ },
+ {
+  "fecha": "2026-12-22",
+  "titulo": "🧱 Bloques Argentos, Trivia con premios y tablero de récords",
+  "nuevo": [
+   "🧱 BLOQUES ARGENTOS en Juegos: armá líneas y peleá el récord.",
+   "🧠 TRIVIA ARGENTA: 10 preguntas por día; cada acierto paga más que el anterior (10 de 10 = 500 AC).",
+   "🏆 Tablero flotante de récords: quién va ganando en cada juego."
+  ],
+  "arreglado": []
+ },
+ {
+  "fecha": "2026-12-22",
+  "titulo": "📰 ARK: actualización 104.5 y Winter Wonderland",
+  "nuevo": [
+   "❄️ Empieza Winter Wonderland, el evento de invierno de ARK: del 22/12 al 11/1.",
+   "🎁 Raptor Claus aparece a la medianoche del juego. Hay renos montables, el Yeti de Papá Noel, el Gacha Claus y el Grinch de los pegomastax.",
+   "⚓ Nuevo barco Jolly Stone Army en el vacío (10% de chance), con carbón y muérdago.",
+   "🍪 Nuevos chibis, el emote de galletas y el set de construcción de jengibre.",
+   "🏰 Cambió el terreno alrededor de la torre Splinterstone y ahí hay zona sin construcción.",
+   "📝 Las notas detalladas de la versión 104 todavía no fueron publicadas."
+  ],
+  "arreglado": []
+ },
+ {
+  "fecha": "2026-12-22",
+  "titulo": "🎅 Papá Noel en el juego, evento de Navidad y carteles nuevos",
+  "nuevo": [
+   "🎅 PAPÁ NOEL EN EL JUEGO: cada hora aparece cerca de algún jugador. Acercate y te da un regalo (AC, gorros, disfraz o caja de regalo). Se queda 25 minutos.",
+   "😂 Papá Noel cuenta chistes en cartel gigante.",
+   "❄️ Sumamos el evento oficial Winter Wonderland: renos, Raptor Claus, carbón, muérdago y skins de jengibre.",
+   "🎄 Siguen los arbolitos con regalos, el Grinch a las 22 hs, los renos a las 13 hs y x15 el 24, 25, 31 y 1.",
+   "⬆️ Servidor actualizado a la versión 104.5 de ARK."
+  ],
+  "arreglado": [
+   "📢 Todos los carteles de arriba salen grandes y prolijos, de a uno.",
+   "💬 El bot de Discord volvió: chat, entradas, salidas, mapas y comandos con /.",
+   "💾 Las copias de seguridad automáticas ahora sí guardan los mapas."
+  ]
+ },
+ {
   "fecha": "2026-12-20",
   "titulo": "🐢 Bancos de peces, esclavos que recorren la base y donaciones",
   "nuevo": [
