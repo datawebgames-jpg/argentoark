@@ -32,11 +32,27 @@ p.drop:first-letter{float:left;font-size:58px;line-height:46px;padding:4px 8px 0
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .grid img{width:100%;height:90px;object-fit:contain;background:#0002;border-radius:6px;border:1px solid #8a6a35}
 @media(max-width:560px){.libro{padding:18px 16px 24px;margin:0 6px 30px}h1{font-size:30px}h2{font-size:23px}p{font-size:17.5px}}
+
+.escena{max-width:820px;margin:0 auto 40px;position:relative;perspective:2200px}
+.escena .libro{margin:0}
+.hoja{position:absolute;inset:0;z-index:5;transform-origin:left center;backface-visibility:hidden;pointer-events:none;border-radius:14px;overflow:hidden;box-shadow:0 0 40px #000a}
+.hoja:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(255,255,255,.1));pointer-events:none}
+.tapa{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#080502;perspective:2000px;transition:background .9s}
+.tapa .cubierta{width:min(86vw,520px);aspect-ratio:3/4;position:relative;transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),opacity .4s 1s;border-radius:6px 18px 18px 6px;background:#3a1d0a;padding:14px;box-shadow:0 30px 80px #000,inset 0 0 40px #000a;border:3px solid #c8923a;cursor:pointer}
+.tapa .cubierta img{width:100%;height:78%;object-fit:cover;border-radius:6px;border:2px solid #c8923a;display:block}
+.tapa .cubierta h1{color:#f1d58a;font-size:clamp(20px,5.4vw,30px);margin:10px 0 2px;text-shadow:0 2px 6px #000}
+.tapa .cubierta small{display:block;text-align:center;color:#e7d3a2;letter-spacing:2px;font-variant:small-caps}
+.tapa.abre{background:rgba(8,5,2,0)}.tapa.abre .cubierta{transform:rotateY(-172deg);opacity:0}
+.tapa.fuera{display:none}
+body.popup .top a.fuera{display:none}
+body.popup{background-attachment:scroll}
+.lomo{position:absolute;left:-6px;top:6px;bottom:6px;width:10px;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#2a1406,#5a3412)}
 </style></head><body>
-<div class="top"><a href="ase.html">← A la página</a><span id="trail"></span><button onclick="ir('portada')">📖 Empezar de nuevo</button></div>
-<div class="libro rel" id="pag"></div>
+<div class="tapa" id="tapa" onclick="abrirLibro()"><div class="cubierta"><img src="img/cuento.webp" alt=""><h1>Cuento de nuestro amado ArgentoPro</h1><small>Tocá para abrir el libro</small></div></div>
+<div class="top"><a class="fuera" href="index.html">← A la página</a><span id="trail"></span><button onclick="reiniciar()">📖 Empezar de nuevo</button></div>
+<div class="escena" id="escena"><div class="libro rel" id="pag"></div></div>
 <script>
-const NOMBRES = ["1Guardian10","4sual","Adastan","ADOF","Agente 007","Aileen","akagamidw","ale17","AleeXis25","Alquita","ALS111","ALX","Amegd","Ananas","APOLLOZEIRO","Arcachmage","Ares24H","ArQui","Artyom","Ayano","bauti","beni","bestion","big buty","bkz","Bob","Bobi","Bombon","brian","Britany","bruneto","brunish","bruno1841","BuenaFortuna","caballedo","CACHECHO PICHA SUELTA","caiman","carachato","carlos","CarlosAlucin","CARTOLAAPK","cata","catita","cefestars","CesuS","chaser","Chavy","Chev","CHILANGO","chubaka","CHUCKY","Chupap007","cipotonuwu","CJ","colo","ColtPeck","coneja","Crysis","cusca","Daro","DAVI ZIN","david","David Webb","DAXX","Deep","demon","Depredador","didikin","DIXX","Django","Don Marron","Drako","duduzim","ecualizaelfacto","Eduardo Munianio","el negro de wasap","El Zeque","ElCochinoLarry","eljuanjo","ElN4zi","Elpechof4","elpepe","ELPOLLO","elxiann","EMILIA MERNES TE VEO EL","emit800","EnanaSinVerguenza","Eric","Eskitit","evelpacheco","eze","Fabricio","Facu","facu","FacunJz","Fasito","FasoMonte","feli","Felicarbonero","felipe","FENRIR","fernan","FERNANDO","FGFGG","FIRSTEGO","Firux","FlameAlan","FLOKI","ForecastOhio51","FOTBELL","FR44NTELECHEA64","franco","FRANK","Gacia","GASPAR NOE","Gaspark","GastoonBz","GeneralFaria","Genox22","geronimo","Gex","giga","ginin","Godcron","goku","Gonza","Gordiny","GuiBroering","Guille","HancocK","hitman","ianklk","Igna","Ima","Imundinho","inafloo","isshy","Iva","IvyLuna","jack","jake","Jardincito","jeringazo","JHONNYvan","Joacooo","joao","jose","Josecito","juanchi","juancho","JuanPeek","JuanTTT","Juli","JULI","k4bba","kaguna","Kareviano","Karim","karito","KattV","Kempysito","Kenshi","kethan","kev","Kfu","KiKi_Nova","Killua","kiti","KitViking","KratosMache","KuKo","Kultiga","kuromaruJPN","Kuroo","Kwilaxou","LaChinchilla","LAIPIN","lakaka","lamakina","LAPLACE","Lauchele","lauta","Lautaro","Laynni","leann","Leather","LeoNa","LIA","Lio","lori","lucas","lukas","Luvi","M a s t r o s i m o n e","Macu","MADS","Maia","Maite","Malinaftw","Malkavyr","Manolo","Marck","MarcosPines","MARIO","Mark Hiuston","masha","matias","Matsuke","matute","Maty","mecha","MELKAR","Melodic","Menem","MENZABETS","Micaela UY","MichuPichu","Miguelillo","Milider","miuturex","MOISES}","Moni Argento","Mono","monojuanpi","mp3mgh","muyuii","Naif","Naiki","Napster","nazareno","Neckros","NeginhaDoBidu","Nestor","neymarch","NICASIO","Nicolais","Norious","OnlyWOLF","P0pey3","pablo","PACO","Palomotaku","Papá-Kú","Papaangu","papas","papoi","papoi operada","papuhub","Patricio El Rey","PAULOXO","pear","pebete","pedasi","Perinola","perkin","Peter","PICHU - LONG","PiKudo","pindarolio","Pingoduro","pingolargo OG","Piojo","pipe","PIPO","pk","PksTaReLoko","polelover","Poste de luz","poto","Potu","ProfeTT","Puppy","PXVRZZ","QUEENIB","RAMITA","raul jujeyo","Raul Tucumano","RedRage","renteee","ReptilianoAno","rey raknar","ReyDami","ricardo","Rinde2","Rodrigo Lucas Lagos Zanc","Roljus","Rollo The Walker","Roma","Romaxx13","roomano247","RRANO","s2ci","Sac Ado","Salamin","sanyurth","Sape325","SCOTT","scouts12","SDR001","sebas26","Shiva","Silentdork","skiper","Slasher","smoke","SnowMix","SOYKIRITO","Spook","sprunki","Stefilu007","straptor","SuchSpeed","SZAC","TACOBLACK","TADIUS","Tania","tata","TataPeck","TECNOMEN","temxo","Th_Galo","TheeBrythanNisS","TheZhong6","ThiagoEze002","tiquino","Tito Maeh","tltabi","TOldG","Tom3r223","Toobii","topuria","tosk","Toto","TPZord","trabuco del bosque","TriPode","Trup3r","Tucho","TYRONE","UngaUnga","UnTalIvan","uriel","Uvita","vic","victore","vida loka","Visholi","VnX","xaes","xanxino","xMONOx","XPYROX","yena","yesica","Ygor","yomy","YoungDree","Zabumafu","Zapay zapallo","ZARIGUEYA","zenky","Zero"];
+const NOMBRES = ["1Guardian10","4sual","ABELICO","Adastan","ADOF","Agente 007","AGUJO","Aileen","akagamidw","ale17","AleeXis25","Alquita","ALS111","ALX","Amegd","Ananas","APOLLOZEIRO","Arcachmage","Ares24H","ArQui","Artyom","Ayano","bauti","beni","bestion","big buty","bkz","Bob","Bobi","Bombon","brian","Britany","bruneto","brunish","bruno1841","BuenaFortuna","Byako","caballedo","CACHECHO PICHA SUELTA","caiman","carachato","carlos","CarlosAlucin","CARTOLAAPK","cata","catita","Cattlecake","cefestars","CesuS","chaser","Chavy","Chev","CHILANGO","chubaka","CHUCKY","Chupap007","cipotonuwu","CJ","colo","ColtPeck","coneja","Crysis","cusca","Daro","DAVI ZIN","david","David Webb","DAXX","Deep","demon","Depredador","Derpy","didikin","DIXX","Django","Don Marron","Drako","duduzim","ecualizaelfacto","Eduardo Munianio","el negro de wasap","El Zeque","ElCochinoLarry","eljuanjo","ElN4zi","Elpechof4","elpepe","ELPOLLO","elxiann","EMILIA MERNES TE VEO EL","emit800","EnanaSinVerguenza","Eric","Escabeche","Eskitit","evelpacheco","eze","Fabricio","Facu","facu","FacunJz","Fasito","FasoMonte","feli","Felicarbonero","felipe","FENRIR","fernan","FERNANDO","FGFGG","FIRSTEGO","Firux","FlameAlan","FLOKI","ForecastOhio51","FOTBELL","FR44NTELECHEA64","franco","FRANK","Gacia","GASPAR NOE","Gaspark","GastoonBz","GeneralFaria","Genox22","geronimo","Gex","giga","ginin","Godcron","goku","Gonza","Gordiny","GuiBroering","Guille","HancocK","hitman","ianklk","Igna","Ima","Imundinho","inafloo","INDO","isshy","Iva","IvyLuna","jack","jake","Jardincito","jeringazo","JHONNYvan","Joacooo","joao","jose","Josecito","juanchi","juancho","JuanPeek","JuanTTT","Juli","JULI","k4bba","kaguna","Kareviano","Karim","karito","KARITO","KattV","Kempy","Kempysito","Kenshi","kethan","kev","Kfu","KiKi_Nova","Killua","kiti","KitViking","kratos","KratosMache","KuKo","Kultiga","kuromaruJPN","Kuroo","Kwilaxou","LaChinchilla","LAIPIN","lakaka","lamakina","LAPLACE","Lauchele","lauta","Lautaro","Laynni","leann","Leather","LeoNa","LIA","Lio","lori","lucas","lukas","Luvi","M a s t r o s i m o n e","Macu","MADS","Maia","Maite","Malinaftw","Malkavyr","Manolo","Marck","MarcosPines","MARIO","Mark Hiuston","masha","matias","Matsuke","matute","Maty","Matycabj","Mauri","mecha","megadeth","MELKAR","Melodic","Menem","MENZABETS","Micaela UY","MichuPichu","Miguelillo","Milider","miuturex","MOISES}","Moni Argento","Mono","monojuanpi","mp3mgh","muyuii","Naif","Naiki","Napster","nazareno","Neckros","NeginhaDoBidu","Nestor","neymarch","NICASIO","Nicolais","Norious","OnlyWOLF","P0pey3","pablo","PACO","Palomotaku","Papá-Kú","Papaangu","papas","papoi","papoi operada","papuhub","Patricio El Rey","PAULOXO","pear","pebete","pedasi","Perinola","perkin","Peter","PICHU - LONG","PiKudo","pindarolio","Pingoduro","pingolargo OG","Piojo","pipe","PIPO","pk","PksTaReLoko","polelover","Poste de luz","poto","Potu","ProfeTT","Puppy","PXVRZZ","QUEENIB","RAMITA","raul jujeyo","Raul Tucumano","RedRage","renteee","ReptilianoAno","rey raknar","ReyDami","ricardo","Rinde2","Rodrigo Lucas Lagos Zanc","Roljus","Rollo The Walker","Roma","Romaxx13","roomano247","RRANO","s2ci","Sac Ado","Salamin","sanyurth","Sape325","Satori","SCOTT","scouts12","SDR001","Sebabentos","sebas26","Shiva","Silentdork","skiper","Slasher","smoke","SnowMix","Sora","SOYKIRITO","Spook","sprunki","Stefilu007","straptor","SuchSpeed","SZAC","TACOBLACK","TADIUS","Tania","tata","TataPeck","TECNOMEN","temxo","Th_Galo","TheeBrythanNisS","TheZhong6","ThiagoEze002","tiquino","Tito Maeh","tltabi","TOldG","Tom3r223","Toobii","topuria","tosk","Toto","TPZord","trabuco del bosque","TriPode","Trup3r","Truper","Tucho","TYRONE","UngaUnga","UnTalIvan","uriel","Uvita","vic","victore","vida loka","Visholi","VnX","xaes","xanxino","xMONOx","XPYROX","xronin","yena","yesica","Ygor","yomy","YoungDree","Zabumafu","Zapay zapallo","ZARIGUEYA","zenky","Zero"];
 const W = n => 'img/wiki/' + n + '.png';
 const MAPA = n => 'img/wiki/' + n + '.jpg';
 const PAGS = {};
@@ -296,8 +312,99 @@ P('final', { cap: 'Fin del libro', t: 'Y las aventuras siguen en ASA', img: 'img
     '<i>Con cariño, para todos los que formaron ArgentoPro. Fin del libro, no de la historia.</i>'],
   op: [['🏰 Ir a la página de ASA', 'irasa'], ['🏠 Volver a la página principal', 'irhome'], ['📖 Leer otra vez desde el principio', 'portada']] });
 
+/* ===== Segunda tanda: el comienzo clásico, más personajes de ASE y los de ASA ===== */
+P('habia', { cap: 'Capítulo primero', t: 'Había una vez…', img: 'img/cuento.webp', pie: 'El cuento de nuestro amado ArgentoPro',
+  txt: ['<b>Había una vez</b> un mundo. Un mundo hecho de selvas húmedas y volcanes dormidos, de mares sin orillas y de montañas tan altas que las nubes se enredaban en sus picos. Era un mundo viejo, más viejo que la memoria de los hombres, y en él vivían criaturas enormes que caminaban, volaban y nadaban bajo un cielo que cambiaba de color a cada hora.',
+    'Nadie sabía quién lo había creado. Los sabios decían que lo habían soñado las estrellas. Los cazadores, que lo había hecho un dragón aburrido. Los niños, que simplemente había estado siempre ahí, esperando. Pero todos coincidían en una cosa: <i>ese mundo tenía hambre de historias</i>.',
+    'Y un día, como suelen llegar las cosas importantes, sin ruido y de a poquito, empezaron a llegar viajeros. Llegaban desnudos, sin nombre, con una pregunta pegada en el pecho. Hablaban un idioma raro, el castellano, con un acento del sur del mundo. Y traían, sin saberlo, lo único que esa tierra necesitaba: <b>ganas de quedarse</b>.',
+    'Esta es la historia de esos viajeros.'],
+  op: [['📜 Seguir leyendo', 'prologo']] });
+
+P('portada', { portada: 1, t: 'Las Crónicas de ArgentoPro', img: 'img/cuento.webp', pie: 'Libro de aventuras · Ayer y hoy · ASE y ASA',
+  txt: ['<i>Un cuento místico y maravilloso para todos los que alguna vez pisaron la arena de nuestras islas.</i>',
+    'Los personajes son los jugadores de verdad, los jefes, los vecinos del pueblo y esas voces que a veces hablan en el chat sin que nadie sepa bien quién las manda. <b>Cada tanto te tocará elegir</b>: si querés seguir a IvyLuna, a Kempysito, a Karito, a Truper o a cualquiera de los que aparecen, hacé clic en su camino y la aventura cambia.'],
+  op: [['📖 Había una vez…', 'habia']] });
+
+P('hub', { cap: 'La encrucijada', t: 'Elegí tu camino', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis te lleva hasta donde quieras',
+  txt: ['Ante vos se abren muchos senderos. Cada uno lleva a un personaje, a un mapa o a una historia distinta. No hay uno mejor que otro: <b>todos terminan en el mismo lugar, el último capítulo</b>.',
+    '<b>Elegí a quién seguir:</b>'],
+  op: [['🔥 IvyLuna, la que se murió 281 veces y siguió', 'ivy1'], ['🐺 Kempysito, el que mató 42 jefes', 'kem1'], ['🌸 Karito, la domadora', 'kar1'], ['⚔️ Kenshi y Roma, los UnrealKillers', 'unr1'],
+    ['🦊 ArQui y el Zeque, Mapache Salvaje', 'arq1'], ['👑 Trup3r, el de nivel 114', 'tru1'], ['🏹 AleeXis25 y los EQQD', 'ale1'], ['🌟 Más personajes de la Isla (ASE)', 'ase_mas'],
+    ['🏰 Los héroes de ARK Ascended (ASA)', 'asa_hub'], ['🏘️ El Pueblo y las charlas', 'pue1'], ['🗺️ Los mapas', 'mapas1'], ['🐉 Los jefes', 'jefes1'], ['🏆 Los eventos y sus ganadores', 'even1'], ['👑 Los líderes y la corona', 'lid1'], ['🌑 Ir directo al final del cuento', 'silencio']] });
+
+/* ---------- MÁS PERSONAJES DE LA ISLA ---------- */
+P('ase_mas', { cap: 'Más personajes de la Isla', t: 'Otros que dejaron huella', img: 'img/wiki/Spino.png', pie: 'Un Spino vigilando el río',
+  txt: ['La Isla tuvo cientos de habitantes, y cada uno escribió su propio capítulo. Algunos fueron famosos. Otros pasaron como un viento tibio, sin que nadie les anotara el nombre, pero dejaron su marca en la arena. Éstos son algunos de los que más se recuerdan:'],
+  op: [['🛡️ Milider, el de Rappi Prime', 'mil1'], ['💥 KratosMache, el del martillo', 'kra1'], ['🕵️ Agente 007, el del camello', 'ag7'], ['🧗 Potu, SnowMix y los de nivel 107+', 'pot1'], ['💰 CesuS, el más rico', 'ces1'], ['🍄 xMonox y sus visiones', 'xmo1'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('mil1', { cap: 'Milider', t: 'El escudo de Rappi Prime', img: 'img/wiki/Ankylosaurus.png', pie: 'Un Ankylo, tan terco como su dueño',
+  txt: ['<b>Milider</b> era un tanque con patas. Nivel <b>111</b>, de los más altos de la isla, y con una tribu de nombre misterioso: <b>Rappi Prime</b>. Nadie supo nunca cuál era el origen del nombre, pero todos aprendieron a respetarlo.',
+    'Domó <b>19 criaturas</b>, derribó <b>20 alfas</b> y estuvo a un paso de ser el campeón de duelos. Pero lo que más recordaban de él era otra cosa: aparecía siempre en el momento justo para sacar a un novato de un lío. <i>«Quedate detrás mío»</i>, decía. Y se plantaba como un muro.'],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+P('kra1', { cap: 'KratosMache', t: 'El del martillo', img: 'img/wiki/Giganotosaurus_Saddle.png', pie: 'La silla que usaba en las grandes cacerías',
+  txt: ['<b>KratosMache</b>, nivel <b>109</b>, de Los Trolistas. Veintiséis jefes en su lista de trofeos y la costumbre de entrar a las cuevas gritando. Tenía fama de impaciente: «¿para qué esperar al jefe si el jefe puede esperar a mí?», decía.',
+    'Nunca tuvo un mal amigo. Cuando IvyLuna se caía por vez doscientos, era él quien llegaba con las curaciones. Cuando Kempysito se aburría, él lo desafiaba a otra carrera. La isla lo recordaba como un guerrero de risa fácil y puños duros.'],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+P('ag7', { cap: 'Agente 007', t: 'El del camello sin agua', img: 'img/wiki/Morellatops.png', pie: 'Un Morellatops, el camello del desierto',
+  txt: ['Con <b>31 criaturas domadas</b>, <b>Agente 007</b> era uno de los domadores más constantes. No hacía ruido ni alardeaba, pero cada tanto el cartel de la isla anunciaba su nombre: <i>«Agente 007 completó la leyenda»</i>.',
+    'La más famosa fue <b>«El camello sin agua»</b>, un Morellatops que apareció perdido en una duna y que 007 domó con paciencia de relojero. Se dice que ese camello todavía lo sigue por la isla, y que a veces le deja un cactus en la puerta, de regalo.'],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+P('pot1', { cap: 'Los de nivel altísimo', t: 'Potu, SnowMix, CesuS y los que llegaron a la cima', img: 'img/wiki/Daeodon.png', pie: 'Un Daeodon, siempre cerca de los que suben de nivel',
+  txt: ['Subir de nivel en la isla era como escalar una montaña con los pies descalzos. Pero hubo quienes llegaron lejos: <b>Potu</b> (109), <b>SnowMix</b> (107), <b>xMONOx</b> (106), <b>CesuS</b> (105) y <b>OnlyWOLF</b> (105). Con ellos y con Trup3r, Milider, KratosMache, ArQui, Kempysito, Kenshi e IvyLuna, formaron el selecto grupo de los que superaron el nivel 105.',
+    'Potu, además, domó <b>23 criaturas</b> y siempre llevaba, colgado del cinturón, un termo que, juraba, <i>«tenía el mate más fuerte de las islas»</i>. Nadie se animó nunca a comprobarlo.'],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+P('ces1', { cap: 'CesuS', t: 'El más rico del cluster', img: 'img/wiki/Metal_Ingot.png', pie: 'Lingotes de metal, la moneda de los listos',
+  txt: ['<b>CesuS</b> acumuló <b>13.880 ArgenCoins</b>, la mayor fortuna de la isla. Nadie supo bien cómo lo hizo. Algunos decían que cobraba peaje en el puente. Otros, que le vendía hielo a los del volcán. El Tano, rabioso de envidia, aseguraba que le debía plata a él.',
+    [['El Tano', 'CesuS, ¿me prestás cinco monedas?'], ['CesuS', 'Te presto diez. Pero me las devolvés con intereses.'], ['El Tano', 'Prefiero pedirle a Marcela.'], ['Marcela', 'Yo tampoco, Tano.']]],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+P('xmo1', { cap: 'xMonox', t: 'El que ve cosas', img: 'img/estelita.webp', pie: 'Estelita, siempre con alguna visión',
+  txt: ['<b>xMonox</b> era, dicen, el amigo más fiel de Estelita. Los dos solían sentarse en la orilla a mirar el mar y a ver cosas que nadie más veía: una tortuga que daba la hora, un Rex con sombrero, una manada de colores. Los vecinos los miraban pasar con una mezcla de miedo y ternura.',
+    'Lo cierto es que, entre tanto humo y tantas risas, xMonox llegó al <b>nivel 106</b> y nunca perdió el buen humor. Y cuando alguien le preguntaba por su secreto, él respondía, guiñando un ojo: <i>«Hay que mirar el mundo de costado»</i>.'],
+  op: [['↩️ Más personajes', 'ase_mas']] });
+
+/* ---------- LOS HÉROES DE ASA ---------- */
+P('asa_hub', { cap: 'ARK Ascended', t: 'Los héroes de la otra orilla', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok, el primer mapa de ASA',
+  txt: ['Del otro lado del mar, en las tierras brillantes de <b>ARK Ascended</b>, nacieron otras leyendas. Algunas eran viejas conocidas que cruzaron el océano. Otras eran caras nuevas que llegaron con el viento. Todas tenían algo en común: <b>no se rindieron</b>.',
+    'Éstos son los que más se oyeron en los pasillos del castillo y en las playas de Dragontopia:'],
+  op: [['🛡️ Truper, el del nivel 110', 'asa_tru'], ['🌸 KARITO, la reina del tameo', 'asa_kar'], ['🧙 Mauri y Los Artríticos', 'asa_mau'], ['🎸 megadeth, el de la guitarra', 'asa_meg'], ['🏹 AGUJO y SeekerZ', 'asa_agu'], ['⚔️ Roljus, el de PERTINAX', 'asa_rol'], ['🐷 Los Minions Obesos: Derpy, Satori y Cattlecake', 'asa_min'], ['🌌 Venus, INDO y los demás', 'asa_otr'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('asa_tru', { cap: 'ASA · Truper', t: 'El que cruzó el mar sin mirar atrás', img: 'img/wiki/Rex_Saddle.png', pie: 'La silla que lo acompañó en Ragnarok',
+  txt: ['Si en la vieja Isla lo conocían como Trup3r, en las tierras nuevas lo llamaban <b>Truper</b>. Llegó con una tribu llamada <b>S.O.A.D</b> y, en pocas semanas, se había convertido en el más alto del mapa: <b>nivel 110</b>, <b>50 criaturas domadas</b> y <b>19 alfas</b> abatidos. Una cifra que ninguno de los otros acercaba ni de lejos.',
+    'Cazó al <b>Rex alfa</b> de nivel 48 cuando recién empezaba, y de ahí en adelante no dejó de buscar más. A su lado peleaban <b>kratos</b> y <b>Venus</b>, de la misma tribu, y la gente decía que cuando aparecían los tres juntos, hasta los jefes bajaban la voz.',
+    'Se cuenta que en una noche de luna llena Truper armó su base junto a una torre y que, al día siguiente, los vecinos encontraron una procesión de criaturas con ojos rojos mirando desde la oscuridad. Era la <b>noche de vampiros</b>. Truper sólo dijo: <i>«Estaban invitados»</i>.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_kar', { cap: 'ASA · KARITO', t: 'La que hablaba despacito', img: 'img/wiki/Sinomacrops.png', pie: 'El pajarito de la cueva, su primer amor',
+  txt: ['Si en la Isla era <i>Karito</i>, en ASA se escribía <b>KARITO</b>, con mayúsculas, porque su nombre parecía pedirlo a gritos. Con <b>57 criaturas domadas</b>, fue la mejor domadora de Ragnarok: nadie, ni en la tierra ni en el aire, domó más que ella.',
+    'No sólo domaba. También peleaba: derribó <b>4 jefes</b> y fue ella quien, en las nieves de Dragontopia, cayó sobre un <b>Nanuqo alfa de nivel 100</b> y lo derrotó casi sin ayuda. La noticia dio la vuelta al mapa en pocos minutos.',
+    'Entre sus domas más tiernas estuvo la de los <b>pajaritos de la cueva</b>, tres Sinomacrops que sólo se dejaban acercar entre las doce del mediodía y las once de la noche. Karito se sentó frente a la cueva con un puñado de semillas, y los tres bajaron uno a uno. <i>«Les hablé despacito»</i>, dijo, como siempre.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_mau', { cap: 'ASA · Mauri', t: 'Los Artríticos y el inventario perdido', img: 'img/wiki/Cryopod.png', pie: 'Una criobola, esperanza de los perdidos',
+  txt: ['<b>Mauri</b> era el cerebro de una tribu con un nombre que daba risa: <b>Los Artríticos</b>, integrada por él, por KARITO y por Kempy. Nivel <b>105</b>, <b>55 criaturas domadas</b>, 6 alfas y 2 jefes en su haber. Un domador de los buenos.',
+    'Pero lo que lo hizo famoso fue su <b>inventario perdido</b>. Una noche, un error del mundo se tragó todo lo que Mauri llevaba encima: más de 230 objetos que había juntado durante semanas. Cuando lo contó en el chat, el pueblo entero se quedó callado. Hasta Estelita dejó de hablar con los pájaros.',
+    'Entonces entró en escena el <b>Banco ArgentoPro</b>. Con paciencia, revisaron las copias del mundo, buscaron los registros, y uno por uno devolvieron todos los objetos. Mauri, emocionado, escribió: <i>«No sé cómo agradecerles»</i>. Y el pueblo contestó, a coro: <i>«Con un asado»</i>.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_meg', { cap: 'ASA · megadeth', t: 'El del nivel 108', img: 'img/wiki/Thylacoleo_Saddle.png', pie: 'La silla del Tilacoleo, su compañero silencioso',
+  txt: ['<b>megadeth</b> llegó a ASA y se hizo sentir. Nivel <b>108</b>, el segundo más alto del mapa, con 16 criaturas domadas y 4 alfas en su historial. Se juntaba con Truper en la tribu <b>S.O.A.D</b> y, cuando entraba a un combate, se oía a lo lejos algo parecido a una guitarra eléctrica.',
+    'Algunos decían que era el viento. Otros, que el propio megadeth tarareaba mientras peleaba. Los sabios del fogón opinaban que ese ruido era la marca de los que no le tienen miedo a nada.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_agu', { cap: 'ASA · AGUJO', t: 'El que buscaba con la mirada', img: 'img/wiki/Argentavis_Saddle.png', pie: 'Una silla de Argentavis, para los exploradores',
+  txt: ['<b>AGUJO</b> fundó la tribu <b>SeekerZ</b>, la de los buscadores. Nivel <b>99</b>, <b>25 criaturas domadas</b> y la manía de explorar cada rincón de los mapas. Descubrió cuevas que nadie había visto, rincones escondidos en las costas y hasta un nido de wyverns que se había olvidado en el mapa.',
+    'Cuando le preguntaban qué buscaba, respondía: <i>«No sé. Pero cuando lo encuentre, lo voy a reconocer»</i>. Y seguía caminando.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_rol', { cap: 'ASA · Roljus', t: 'El Raptor de nivel 115', img: 'img/wiki/Raptor_Saddle.png', pie: 'Una silla de Raptor, rápida y filosa',
+  txt: ['<b>Roljus</b>, de la tribu <b>PERTINAX</b>, no llegó a ser el más alto de nivel (86), pero sí el que más cazaba a los Raptors alfa: derribó dos, uno de <b>nivel 50</b> y otro de <b>nivel 115</b>, ambos en Ragnarok. Con <b>12 criaturas domadas</b> y 5 alfas, era el cazador estrella de los alfas rápidos.',
+    'Lo había aprendido en la vieja Isla, donde también se lo veía. Y cuando le preguntaban si le daban miedo los Raptors alfa, él sonreía: <i>«Más miedo me da perder el mate»</i>.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_min', { cap: 'ASA · Minions Obesos', t: 'Derpy, Satori y Cattlecake', img: 'img/wiki/Dodo.png', pie: 'Un dodo gordito, mascota oficial de la tribu',
+  txt: ['Hay tribus que son temidas y hay tribus que son queridas. Los <b>Minions Obesos</b>, formados por <b>Derpy, Satori y Cattlecake</b>, pertenecían claramente a la segunda categoría. Nadie les temía y todos los saludaban.',
+    'Su base era un campamento desordenado lleno de comida, de dodos regordetes y de risas. Se pasaban las noches contándose chistes malos y comiendo bayas en el techo. Y aunque nunca ganaron un torneo, el pueblo coincidía en algo: <i>sin los Minions Obesos, el mapa sería mucho más serio</i>.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub']] });
+P('asa_otr', { cap: 'ASA', t: 'Venus, INDO y los que cruzaron el mar', img: 'img/wiki/Megalodon.png', pie: 'Los que cruzaron el mar se encontraron con él',
+  txt: ['<b>Venus</b>, de la tribu S.O.A.D, domaba con elegancia y hablaba poco. <b>INDO</b>, al que dieron por perdido un día y volvió, devuelto por el mapa, con una sonrisa que decía <i>«¿me extrañaron?»</i>. <b>ABELICO</b>, de nivel respetable y con una tribu de un solo miembro, que decía que prefería la soledad. <b>Sora</b>, <b>Byako</b>, <b>xronin</b>, <b>Sebabentos</b>, <b>Escabeche</b>… cada uno con un rincón del mapa y una historia chiquita.',
+    'También aparecieron, de a ratos, personajes de la vieja Isla que cruzaron el mar para ver cómo era el nuevo mundo: <b>ArQui</b>, <b>Agente 007</b>, <b>Malkavyr</b>, <b>Roljus</b>. Nadie se sorprendió de verlos: los viajeros siempre encuentran el camino de vuelta a los lugares que quieren.'],
+  op: [['↩️ Más héroes de ASA', 'asa_hub'], ['🧭 Volver a la encrucijada', 'hub']] });
+
 let historial = [];
 function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+let flip = true;
 function ir(id, push = true) {
   if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'ase.html'; return; }
   const p = PAGS[id]; if (!p) return;
@@ -311,10 +418,23 @@ function ir(id, push = true) {
   });
   if (p.nombres) h += '<div class="nom">' + NOMBRES.map(n => `<span>✦ ${esc(n)}</span>`).join('') + '</div>';
   if (p.op && p.op.length) h += '<div class="opc"><small>¿Qué hacés?</small>' + p.op.map(([t, d]) => `<button onclick="ir('${d}')">${t}</button>`).join('') + '</div>';
-  document.getElementById('pag').innerHTML = h + `<div class="num">${p.n || ''}</div>`;
+  const pg = document.getElementById('pag');
+  if (flip && pg.innerHTML.trim()) {
+    const esc2 = document.getElementById('escena'), hoja = pg.cloneNode(true); hoja.removeAttribute('id'); hoja.className = 'libro hoja';
+    hoja.style.margin = '0'; esc2.appendChild(hoja);
+    const atras = flip === 'atras';
+    hoja.style.transformOrigin = atras ? 'right center' : 'left center';
+    const a = hoja.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: `rotateY(${atras ? 100 : -100}deg)`, filter: 'brightness(.55)', offset: .6 }, { transform: `rotateY(${atras ? 180 : -180}deg)`, filter: 'brightness(.4)' }], { duration: 850, easing: 'ease-in-out' });
+    a.onfinish = () => hoja.remove();
+  }
+  pg.innerHTML = h + `<div class="num">${p.n || ''}</div>`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   document.getElementById('trail').textContent = p.cap || '';
 }
-window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (PAGS[id]) ir(id, false); });
-ir(PAGS[location.hash.slice(1)] ? location.hash.slice(1) : 'portada', false);
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (PAGS[id] && id !== historial[historial.length - 1]) { flip = 'atras'; ir(id, false); flip = true; } });
+if (/popup=1/.test(location.search)) document.body.classList.add('popup');
+function abrirLibro() { const t = document.getElementById('tapa'); if (t.classList.contains('abre')) return; t.classList.add('abre'); setTimeout(() => { t.classList.add('fuera'); }, 1400); }
+function reiniciar() { historial = []; flip = true; ir('portada'); }
+if (PAGS[location.hash.slice(1)]) { document.getElementById('tapa').classList.add('fuera'); flip = false; ir(location.hash.slice(1), false); flip = true; }
+else { flip = false; ir('habia', false); flip = true; }
 </script></body></html>

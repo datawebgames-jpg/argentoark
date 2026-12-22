@@ -5638,5 +5638,6 @@ function donAbrir(){document.getElementById('donBg').style.display='flex'}
 function donCerrar(){document.getElementById('donBg').style.display='none'}
 function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById(id);e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
 </script>
+<script src="../libro-boton.js"></script>
 </body>
 </html>

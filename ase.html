@@ -536,7 +536,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
   <div id="encBox" class="card" style="margin:0 0 14px;border:2px solid #e84393;background:linear-gradient(160deg,rgba(232,67,147,.16),rgba(0,0,0,.2))"><p class="mut">Cargando la encuesta...</p></div>
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
-  <div style="margin:0 0 12px"><a class="btn" href="libro.html" style="display:block;text-align:center;font-size:19px;padding:14px;background:linear-gradient(90deg,#c8923a,#8c2f1b);color:#fff">📖 Leé el libro: «Las Crónicas de ArgentoPro» (sigue tu propia aventura)</a></div>
+  <div style="margin:0 0 12px"><a class="btn" href="javascript:void 0" onclick="abrirLibroPopup()" style="display:block;text-align:center;font-size:19px;padding:14px;background:linear-gradient(90deg,#c8923a,#8c2f1b);color:#fff">📖 Leé el libro: «Las Crónicas de ArgentoPro» (sigue tu propia aventura)</a></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
   <div style="margin:10px 0"><a class="btn" href="javascript:void 0" onclick="abrirRend()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-size:20px;padding:14px 26px;font-weight:800">⚡ Rendimiento</a></div>
   <div id="diarioBox" class="card" style="margin:10px 0;display:none"></div>
@@ -4066,5 +4066,6 @@ function encInvitar() {
 }
 setInterval(encRender, 4000); setTimeout(encRender, 1500);
 </script>
+<script src="libro-boton.js"></script>
 </body>
 </html>
