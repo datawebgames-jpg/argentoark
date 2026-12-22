@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las Crónicas de ArgentoPro · Ayer y hoy · Libro de aventuras</title>
+<style>
+:root{--perg:#f1e4c3;--tinta:#2b1d0e;--oro:#c8923a;--rojo:#8c2f1b}
+*{box-sizing:border-box}
+body{margin:0;background:#120d08 url(img/fondo.jpg) center/cover fixed;font-family:Georgia,'Palatino Linotype',serif;color:var(--tinta)}
+body:before{content:"";position:fixed;inset:0;background:rgba(10,6,3,.78);z-index:-1}
+.top{max-width:820px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#e7d3a2;font-size:14px}
+.top a,.top button{color:#e7d3a2;background:none;border:1px solid #7a5b2a;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none}
+.libro{max-width:820px;margin:0 auto 40px;background:var(--perg);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 50%),radial-gradient(circle at 80% 90%,rgba(120,80,20,.18),transparent 55%);border:3px solid #6b4a1e;border-radius:14px;box-shadow:0 20px 60px #000c,inset 0 0 60px rgba(90,55,10,.35);padding:26px 30px 32px}
+.cap{font-variant:small-caps;letter-spacing:2px;color:var(--rojo);font-size:14px;margin:0 0 4px}
+h1,h2{font-family:'Palatino Linotype',Georgia,serif;margin:0 0 12px;line-height:1.15}
+h1{font-size:38px;text-align:center;color:#4a2c0c}
+h2{font-size:28px;color:#4a2c0c;border-bottom:2px solid var(--oro);padding-bottom:6px}
+.img{display:block;margin:14px auto;max-width:100%;max-height:340px;border:3px solid #6b4a1e;border-radius:8px;background:#0003;object-fit:contain;box-shadow:0 6px 18px #0006}
+.img.mapa{object-fit:cover;width:100%}
+.pie{text-align:center;font-style:italic;font-size:13px;color:#6b4a1e;margin:-6px 0 12px}
+p{font-size:19px;line-height:1.55;margin:0 0 13px;text-align:justify}
+p.drop:first-letter{float:left;font-size:58px;line-height:46px;padding:4px 8px 0 0;color:var(--rojo);font-weight:bold}
+.dialogo{border-left:4px solid var(--oro);padding:2px 0 2px 12px;margin:10px 0;background:rgba(200,146,58,.1)}
+.dialogo p{margin:4px 0;font-size:17px}
+.dialogo b{color:var(--rojo)}
+.opc{margin-top:18px;border-top:2px dashed #8a6a35;padding-top:12px}
+.opc small{display:block;text-align:center;color:#6b4a1e;margin-bottom:8px;font-style:italic}
+.opc button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;font:600 18px Georgia,serif;color:#3a2208;background:linear-gradient(180deg,#f7e9c7,#e4cd96);border:2px solid #8a6a35;border-radius:10px;cursor:pointer}
+.opc button:hover{background:linear-gradient(180deg,#fff3d6,#efd9a2);border-color:var(--rojo)}
+.nom{columns:3 150px;font-size:15px;line-height:1.55;margin:10px 0}
+.nom span{display:block;break-inside:avoid}
+.num{position:absolute;right:12px;top:6px;font-size:12px;color:#6b4a1e}
+.rel{position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.grid img{width:100%;height:90px;object-fit:contain;background:#0002;border-radius:6px;border:1px solid #8a6a35}
+@media(max-width:560px){.libro{padding:18px 16px 24px;margin:0 6px 30px}h1{font-size:30px}h2{font-size:23px}p{font-size:17.5px}}
+</style></head><body>
+<div class="top"><a href="ase.html">← A la página</a><span id="trail"></span><button onclick="ir('portada')">📖 Empezar de nuevo</button></div>
+<div class="libro rel" id="pag"></div>
+<script>
+const NOMBRES = ["1Guardian10","4sual","Adastan","ADOF","Agente 007","Aileen","akagamidw","ale17","AleeXis25","Alquita","ALS111","ALX","Amegd","Ananas","APOLLOZEIRO","Arcachmage","Ares24H","ArQui","Artyom","Ayano","bauti","beni","bestion","big buty","bkz","Bob","Bobi","Bombon","brian","Britany","bruneto","brunish","bruno1841","BuenaFortuna","caballedo","CACHECHO PICHA SUELTA","caiman","carachato","carlos","CarlosAlucin","CARTOLAAPK","cata","catita","cefestars","CesuS","chaser","Chavy","Chev","CHILANGO","chubaka","CHUCKY","Chupap007","cipotonuwu","CJ","colo","ColtPeck","coneja","Crysis","cusca","Daro","DAVI ZIN","david","David Webb","DAXX","Deep","demon","Depredador","didikin","DIXX","Django","Don Marron","Drako","duduzim","ecualizaelfacto","Eduardo Munianio","el negro de wasap","El Zeque","ElCochinoLarry","eljuanjo","ElN4zi","Elpechof4","elpepe","ELPOLLO","elxiann","EMILIA MERNES TE VEO EL","emit800","EnanaSinVerguenza","Eric","Eskitit","evelpacheco","eze","Fabricio","Facu","facu","FacunJz","Fasito","FasoMonte","feli","Felicarbonero","felipe","FENRIR","fernan","FERNANDO","FGFGG","FIRSTEGO","Firux","FlameAlan","FLOKI","ForecastOhio51","FOTBELL","FR44NTELECHEA64","franco","FRANK","Gacia","GASPAR NOE","Gaspark","GastoonBz","GeneralFaria","Genox22","geronimo","Gex","giga","ginin","Godcron","goku","Gonza","Gordiny","GuiBroering","Guille","HancocK","hitman","ianklk","Igna","Ima","Imundinho","inafloo","isshy","Iva","IvyLuna","jack","jake","Jardincito","jeringazo","JHONNYvan","Joacooo","joao","jose","Josecito","juanchi","juancho","JuanPeek","JuanTTT","Juli","JULI","k4bba","kaguna","Kareviano","Karim","karito","KattV","Kempysito","Kenshi","kethan","kev","Kfu","KiKi_Nova","Killua","kiti","KitViking","KratosMache","KuKo","Kultiga","kuromaruJPN","Kuroo","Kwilaxou","LaChinchilla","LAIPIN","lakaka","lamakina","LAPLACE","Lauchele","lauta","Lautaro","Laynni","leann","Leather","LeoNa","LIA","Lio","lori","lucas","lukas","Luvi","M a s t r o s i m o n e","Macu","MADS","Maia","Maite","Malinaftw","Malkavyr","Manolo","Marck","MarcosPines","MARIO","Mark Hiuston","masha","matias","Matsuke","matute","Maty","mecha","MELKAR","Melodic","Menem","MENZABETS","Micaela UY","MichuPichu","Miguelillo","Milider","miuturex","MOISES}","Moni Argento","Mono","monojuanpi","mp3mgh","muyuii","Naif","Naiki","Napster","nazareno","Neckros","NeginhaDoBidu","Nestor","neymarch","NICASIO","Nicolais","Norious","OnlyWOLF","P0pey3","pablo","PACO","Palomotaku","Papá-Kú","Papaangu","papas","papoi","papoi operada","papuhub","Patricio El Rey","PAULOXO","pear","pebete","pedasi","Perinola","perkin","Peter","PICHU - LONG","PiKudo","pindarolio","Pingoduro","pingolargo OG","Piojo","pipe","PIPO","pk","PksTaReLoko","polelover","Poste de luz","poto","Potu","ProfeTT","Puppy","PXVRZZ","QUEENIB","RAMITA","raul jujeyo","Raul Tucumano","RedRage","renteee","ReptilianoAno","rey raknar","ReyDami","ricardo","Rinde2","Rodrigo Lucas Lagos Zanc","Roljus","Rollo The Walker","Roma","Romaxx13","roomano247","RRANO","s2ci","Sac Ado","Salamin","sanyurth","Sape325","SCOTT","scouts12","SDR001","sebas26","Shiva","Silentdork","skiper","Slasher","smoke","SnowMix","SOYKIRITO","Spook","sprunki","Stefilu007","straptor","SuchSpeed","SZAC","TACOBLACK","TADIUS","Tania","tata","TataPeck","TECNOMEN","temxo","Th_Galo","TheeBrythanNisS","TheZhong6","ThiagoEze002","tiquino","Tito Maeh","tltabi","TOldG","Tom3r223","Toobii","topuria","tosk","Toto","TPZord","trabuco del bosque","TriPode","Trup3r","Tucho","TYRONE","UngaUnga","UnTalIvan","uriel","Uvita","vic","victore","vida loka","Visholi","VnX","xaes","xanxino","xMONOx","XPYROX","yena","yesica","Ygor","yomy","YoungDree","Zabumafu","Zapay zapallo","ZARIGUEYA","zenky","Zero"];
+const W = n => 'img/wiki/' + n + '.png';
+const MAPA = n => 'img/wiki/' + n + '.jpg';
+const PAGS = {};
+function P(id, o) { PAGS[id] = o; }
+P('portada', { portada: 1, t: 'Las Crónicas de ArgentoPro', img: 'img/wiki/Rex.png', pie: 'Libro de aventuras · Ayer y hoy · ASE y ASA',
+  txt: ['<i>Un cuento místico y maravilloso para todos los que alguna vez pisaron la arena de nuestras islas.</i>',
+    'Este libro cuenta lo que pasó, y lo que podría haber pasado, en los mapas de <b>ARK: Survival Evolved</b> y en los de <b>ARK Ascended</b>. Los personajes son los jugadores de verdad, los jefes, los vecinos del pueblo y esas voces que a veces hablan en el chat sin que nadie sepa bien quién las manda.',
+    'No se lee de corrido: <b>cada tanto te tocará elegir</b>. Si querés seguir a IvyLuna, a Kempysito, a Karito, a Kenshi o a cualquiera de los que aparecen, hacé clic en su camino y la aventura cambia. Podés volver cuantas veces quieras.'],
+  op: [['📜 Abrir el libro: el prólogo', 'prologo']] });
+
+P('prologo', { cap: 'Prólogo', t: 'La isla que no tenía nombre', img: 'img/wiki/The_Island_Map.jpg', mapa: 1, pie: 'La Isla, donde empezó todo',
+  txt: ['Dicen los viejos del fogón que, antes de los mapas y los cluster, antes de los x5 y de las colas de tameo, existía una sola isla flotando en medio de un mar sin orillas. Los domadores la llamaban simplemente <b>La Isla</b>, y todos los que llegaban lo hacían igual: desnudos, sin nombre, con una pregunta pegada en el pecho. <i>¿Quién soy acá?</i>',
+    'En el centro de la isla se alzaban tres columnas de luz, los <b>Obeliscos</b>: azul, rojo y verde. Se decía que si alguien apoyaba la mano sobre uno, la isla le susurraba un secreto. A unos les decía dónde esconder la base. A otros, en qué cueva dormía el Rex que les iba a arruinar la tarde. Y a muy pocos les decía algo que nadie más sabía: que algún día iban a ser <b>leyenda</b>.',
+    'Así nació <b>ArgentoPro</b>. No fue un día ni una orden. Fue una mañana en que alguien encendió un servidor, le puso un nombre largo y un acento argentino, y dejó la puerta abierta. Entraron cinco. Después veinte. Después cientos. Y la isla, que siempre había sabido callar, empezó a hablar en castellano.'],
+  op: [['➡️ Seguir leyendo', 'pueblo_nace']] });
+
+P('pueblo_nace', { cap: 'Capítulo 1', t: 'El Pueblo nace del fogón', img: 'img/wiki/Dodo.png', pie: 'El primer vecino fue un dodo, dicen',
+  txt: ['Una noche, al borde de un volcán dormido, un grupo de sobrevivientes prendió un fuego y se quedó charlando hasta el amanecer. Esa fue la primera piedra del <b>Pueblo</b>. Con el tiempo llegaron los que le dieron vida: <b>Doña Rosa</b> con su almacén, <b>El Tano</b> que compraba metal y debía plata, <b>Lucía la Gaucha</b> que domaba lo que se le cruzaba, <b>Don Ramón</b> con sus historias, <b>Marcela</b> la herrera de manos duras, y <b>El Pibe Matías</b>, que hacía los mandados corriendo.',
+    'Nadie los votó ni los eligió. Simplemente estaban ahí, y el chat se llenó de sus voces. Hablaban entre ellos, saludaban a los nuevos, se quejaban de los precios. Algunos jugadores aseguraban que eran personas de carne y hueso. Otros juraban que eran fantasmas de la isla. La verdad es que a nadie le importaba: cuando el pueblo hablaba, el mundo parecía menos solo.'],
+  op: [['🧭 Elegir mi camino', 'hub']] });
+
+P('hub', { cap: 'La encrucijada', t: 'Elegí tu camino', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis te lleva hasta donde quieras',
+  txt: ['Ante vos se abren muchos senderos. Cada uno lleva a un personaje, a un mapa o a una historia distinta. No hay uno mejor que otro: <b>todos terminan en el mismo lugar, el último capítulo</b>, y para llegar tenés que haber caminado un poco con los que hicieron esta isla.',
+    '<b>Elegí a quién seguir:</b>'],
+  op: [['🔥 Seguir a IvyLuna, la que se murió 281 veces y siguió', 'ivy1'], ['🐺 Seguir a Kempysito, el que mató 42 jefes', 'kem1'], ['🌸 Seguir a Karito, la domadora', 'kar1'], ['⚔️ Seguir a Kenshi y a Roma, los UnrealKillers', 'unr1'],
+    ['🦊 Seguir a ArQui y al Zeque, Mapache Salvaje', 'arq1'], ['👑 Seguir a Trup3r, el de nivel 114', 'tru1'], ['🏹 Seguir a AleeXis25 y a los EQQD', 'ale1'], ['🏘️ Visitar el Pueblo y escuchar las charlas', 'pue1'],
+    ['🗺️ Recorrer los mapas', 'mapas1'], ['🐉 Conocer a los jefes', 'jefes1'], ['🏆 Los eventos y sus ganadores', 'even1'], ['👑 Los líderes y la corona', 'lid1'], ['🌑 Ir directo al final del cuento', 'silencio']] });
+
+/* ---------- IVYLUNA ---------- */
+P('ivy1', { cap: 'El camino de IvyLuna', t: 'La que se murió 281 veces', img: 'img/wiki/Raptor.png', pie: 'Un raptor, como el primero que la mató',
+  txt: ['Hay quien dice que a IvyLuna la isla la quería y la odiaba por partes iguales. Había caído <b>281 veces</b> en las garras de cuanta criatura caminaba, voló o nadaba por ahí. Y cada vez, al reaparecer en la playa, se sacudía la arena y decía lo mismo: <i>«Una más y me lo gano»</i>.',
+    'No era terquedad. Era una forma de magia. Cada muerte, un aprendizaje. Cada aprendizaje, un alfa menos en el mapa: terminó matando <b>53 alfas</b>, más que nadie en todas las islas, y derribó <b>23 jefes</b> junto a su tribu, <b>Los Trolistas</b>. Pero el trofeo del que más hablaba el pueblo no era ninguno de ésos. Era haber domado <b>30 criaturas</b> sin que ninguna la odiara.',
+    'Una madrugada, sentada junto a un Obelisco, IvyLuna sintió que la isla le susurraba. Le mostraba dos senderos: a la izquierda, el rugido de una Madre de Enjambre. A la derecha, las luces del Pueblo.'],
+  op: [['🕷️ Ir a enfrentar a la Reina del Enjambre', 'ivy2a'], ['🏘️ Bajar al Pueblo', 'ivy2b'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('ivy2a', { cap: 'IvyLuna', t: 'La Reina del Enjambre', img: 'img/wiki/Spider.png', pie: 'La Reina nunca vino sola',
+  txt: ['La cueva olía a miel quemada y a miedo viejo. Al fondo, entre telarañas gruesas como cuerdas de barco, la <b>Madre de Enjambre</b> abrió ocho ojos que brillaban como brasas. IvyLuna ajustó el escudo, respiró hondo, y escuchó el eco de sus 281 caídas, que parecían decirle <i>«ya sabés cómo es»</i>.',
+    'Peleó una hora y once minutos. Se murió dos veces, por supuesto. La tercera vez la bestia cayó con un chillido que hizo temblar la roca, y de entre las patas rotas rodó una luz verde: <b>un fragmento de artefacto</b>. En ese momento una voz que parecía venir de todos lados dijo: <i>«Vos no peleás para ganar. Peleás para volver»</i>.',
+    'IvyLuna sonrió. Era verdad.'],
+  op: [['🏘️ Subir al Pueblo a contarlo', 'ivy2b'], ['🔥 Pasar al siguiente mapa', 'mapas1'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('ivy2b', { cap: 'IvyLuna', t: 'Una noche en el almacén de Doña Rosa', img: 'img/wiki/Megaloceros.png', pie: 'Un megaloceros esperaba en la puerta',
+  txt: ['El pueblo estaba encendido. Doña Rosa servía mate a quien pasara; el Tano contaba monedas; Don Ramón hablaba del volcán. IvyLuna se sentó en un banco de madera y todos le hicieron lugar sin que ella pidiera nada.',
+    [['Doña Rosa', '¿Y vos, hija? ¿Cuántas van?'], ['IvyLuna', 'Doscientas ochenta y una, Rosa.'], ['El Tano', '¿Muertes? Qué aficionada. Yo tengo más deudas que eso.'], ['Don Ramón', 'Pibe, con esa cabeza dura vas a llegar lejos. O a la tumba. O las dos.']],
+    'Rieron hasta que amaneció. Y mientras la luz empezaba a teñir el mar, IvyLuna entendió por fin algo importante: la isla no recordaba las veces que uno se caía. <b>Recordaba cuántas veces se había levantado.</b>'],
+  op: [['⚔️ Ir a conocer a Kempysito, su compañero de tribu', 'kem1'], ['🏆 Ver los eventos de la isla', 'even1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- KEMPYSITO ---------- */
+P('kem1', { cap: 'El camino de Kempysito', t: 'El cazador de jefes', img: 'img/wiki/Giganotosaurus.png', pie: 'Un Giganoto, como los que Kempy llevaba de montura',
+  txt: ['Kempysito era de los que se levantaban tarde, desayunaban con un Giganoto y se iban a cazar jefes antes del almuerzo. Con <b>nivel 106</b>, <b>38 criaturas domadas</b> y la bandera de <b>Los Trolistas</b>, había derribado <b>42 jefes</b>: más que cualquiera en la tribu y segundo en todo el cluster.',
+    'No lo hacía por gloria. Decía que los jefes estaban solos, que alguien tenía que ir a visitarlos. Los demás se reían, pero cuando Kempy aparecía en un mapa, la Reina, el Gorila y el Dragón sentían un escalofrío igual que un perro cuando sabe que va a llover.',
+    'Una tarde el cielo se puso color violeta y en la arena del Dragón apareció una cola de fuego en la que nadie había reparado hasta entonces.'],
+  op: [['🐉 Seguirlo hasta la arena del Dragón', 'kem2a'], ['🍖 Quedarse a asar un asado con la tribu', 'kem2b'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('kem2a', { cap: 'Kempysito', t: 'La arena del Dragón', img: 'img/wiki/Wyvern.png', pie: 'Las wyverns eran sólo el calentamiento',
+  txt: ['El Dragón era enorme, antiguo, orgulloso. Su aliento llenó la arena de humo negro y Kempysito, sin soltar la ballesta, gritó algo que los demás oyeron en el chat entero: <i>«¡Vengan, que hoy cae!»</i>.',
+    'Fue una batalla larga. Hubo flechas, hubo gritos, hubo un Rex que se tropezó y cayó de panza. Cuando la bestia por fin se vino abajo, la tribu entera estaba cubierta de ceniza. Kempysito se sentó sobre un hueso del tamaño de una puerta y dijo, sin aliento: <i>«Quién me mandó a pedirle fuego a un dragón»</i>.',
+    'El premio fue un trofeo, un <b>cartel en pantalla</b> y la certeza de que, al menos por esa noche, la isla tenía un cazador menos al que temer y uno más a quien aplaudir.'],
+  op: [['🍖 Volver a la base a celebrar', 'kem2b'], ['👑 Ver quién llevaba la corona', 'lid1'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('kem2b', { cap: 'Kempysito', t: 'El asado de Los Trolistas', img: 'img/wiki/Raw_Prime_Meat.png', pie: 'Carne prime, la receta de la abuela de Martita',
+  txt: ['Los Trolistas nunca fueron la tribu más seria, pero sí la más ruidosa. Esa noche pusieron una parrilla gigante al borde del mar, y mientras la carne cantaba sobre el fuego, <b>IvyLuna, Kempysito y KratosMache</b> contaron entre risas cada una de sus hazañas, cada una de sus caídas.',
+    [['KratosMache', 'Yo maté 26 jefes y todavía me falta el Gorila.'], ['Kempysito', 'Yo ya lo maté tres veces y me dio lástima.'], ['IvyLuna', 'Yo lo maté una y me morí cuatro. Pero la que cuenta es la última.']],
+    'Una Martita invisible les mandó, por el chat, un mensaje de buena suerte: <i>«Coman bien, que para domar hay que alimentar bien»</i>. Nadie supo si era una broma o un conjuro. El asado salió perfecto.'],
+  op: [['🌸 Ir a conocer a Karito', 'kar1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- KARITO ---------- */
+P('kar1', { cap: 'El camino de Karito', t: 'La que escucha a los dinos', img: 'img/wiki/Therizinosaur.png', pie: 'Un Therizinosaurio, su favorito',
+  txt: ['Si alguien le preguntaba a Karito por su secreto, ella hacía un gesto vago y decía: <i>«Les hablo despacito»</i>. Era la domadora más paciente de la isla: <b>34 criaturas</b> tameadas sin una sola trampa, siempre de noche, siempre con el mismo termo de mate y la misma canción que nadie más conocía.',
+    'Había noches en que desaparecía en la selva y volvía con un dino nuevo siguiéndola como cachorro. Los vecinos del pueblo la miraban pasar y murmuraban. Don Ramón decía que ella era descendiente de una antigua casta de domadores. Doña Rosa, que le daba de comer a los bichos escondida. Y el Tano, simplemente, que tenía suerte.',
+    'Una madrugada, Karito encontró una huella que nunca había visto. Era grande, con tres dedos, pero tan antigua que parecía de otra época del mundo.'],
+  op: [['🔎 Seguir la huella', 'kar2a'], ['🏘️ Preguntarle a Don Ramón', 'kar2b'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('kar2a', { cap: 'Karito', t: 'La huella del Andrewsarchus', img: 'img/wiki/Andrewsarchus.png', pie: 'El Andrewsarchus, ese que dicen «el tío del asado»',
+  txt: ['La huella la llevó a un claro iluminado por la luna. Allí, comiendo en silencio, estaba el <b>Andrewsarchus</b>: un animal inmenso, mitad lobo, mitad toro, que olía a leña quemada. No gruñó. No atacó. Se quedó mirándola mientras ella se acercaba despacio con una zanahoria en la mano.',
+    'Pasaron tres horas. Cuando salió el sol, Karito tenía a la bestia domada, y el pueblo entero la esperaba en el sendero, boquiabierto. <i>«¿Cómo hiciste?»</i>, preguntó el Pibe Matías. Ella tomó un sorbo de mate y respondió: <i>«Le dije que no tenía por qué tener miedo»</i>.'],
+  op: [['🏘️ Contarle a Don Ramón', 'kar2b'], ['🏆 Ver los eventos', 'even1'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('kar2b', { cap: 'Karito', t: 'Don Ramón y el volcán', img: 'img/wiki/Mammoth.png', pie: 'Un mamut escuchaba en silencio',
+  txt: ['Don Ramón fumaba en pipa junto al fogón y, cuando vio llegar a Karito, se acomodó el sombrero.',
+    [['Don Ramón', 'El volcán se está despertando, nena.'], ['Karito', '¿Y qué hacemos?'], ['Don Ramón', 'Lo mismo que hicieron los que vinieron antes: nos quedamos juntos y cantamos fuerte.']],
+    'Esa noche, el pueblo entero cantó. Cantó el Tano, desafinando. Cantó Sor Clementina, que dijo que era un himno. Cantó Lucía, cantó Marcela, cantó hasta el Gringo Hans con su acento de otro mundo. Y el volcán, que llevaba siglos amenazando, se quedó dormido.'],
+  op: [['⚔️ Conocer a los UnrealKillers', 'unr1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- UNREALKILLERS ---------- */
+P('unr1', { cap: 'El camino de los UnrealKillers', t: 'Roma, Kenshi y la corona de cuatro cabezas', img: 'img/wiki/Rock_Drake.png', pie: 'Un Rock Drake, el emblema de la tribu',
+  txt: ['Cuando el último jefe cayó en la isla, el mundo guardó silencio. La tribu que lo había logrado se llamaba <b>UnrealKillers</b>, y su líder era <b>Roma</b>, el domador de los <b>71 dinos</b>. A su lado, <b>Kenshi</b> mataba alfas como quien riega macetas: <b>42 alfas</b> en su haber, y dos jefes.',
+    'Tuvieron la <b>corona de La Isla</b> con <b>cuatro cabezas</b> de jefes ante el mundo: la Madre de Enjambre, el Gorila, el Dragón y el último Guardián, el del logo de ARK. Nadie había juntado tantas hasta ese día. Para celebrarlo, Roma ordenó que cada miembro se pusiera una bandera roja en la espalda, y el cielo se tiñó de rojo como si el mismo sol los saludara.',
+    'Ahora la tribu tenía un problema nuevo: mantener el trono. Había muchos que lo querían.'],
+  op: [['👑 Ver la historia de la corona', 'lid1'], ['🔥 Acompañar a Kenshi en una cacería nocturna', 'unr2'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('unr2', { cap: 'Kenshi', t: 'La cacería nocturna', img: 'img/wiki/Carnotaurus.png', pie: 'Los alfas se esconden, pero Kenshi los encuentra',
+  txt: ['Kenshi salía a cazar cuando la luna ya estaba alta. Tenía un método: caminaba sin armadura, con un cuchillo y un silbido tonto, y esperaba. Los alfas, ofendidos por tanta insolencia, aparecían uno tras otro. Un <b>Raptor alfa</b>, un <b>Dakosaurio alfa</b>, un <b>Wyvern de agua</b> que salió del mar con cara de pocos amigos.',
+    'Al amanecer, el chat del juego brillaba con las hazañas: <i>«Kenshi de la tribu UnrealKillers mató al Wyvern Alfa de Agua»</i>. El pueblo lo aplaudía sin verlo. A Kenshi no le importaba. Había aprendido algo mejor que la gloria: <b>a no cazar solo</b>. Porque siempre, a unos pasos, Ares24H esperaba con la espalda cubierta.'],
+  op: [['👑 Ver quién más aspiraba al trono', 'lid1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- ARQUI ---------- */
+P('arq1', { cap: 'El camino de Mapache Salvaje', t: 'ArQui y el Zeque', img: 'img/wiki/Griffin.png', pie: 'El Grifo, ese del último vuelo',
+  txt: ['En una de las costas del sur nació una tribu pequeña con nombre de bicho nocturno: <b>Mapache Salvaje</b>. La fundaron <b>ArQui</b>, que domaba como respiraba, y <b>El Zeque</b>, que subía de nivel como si le pagaran por hacerlo. Fueron <b>Rey del tameo</b> (26 criaturas en una semana) y <b>Rey del nivel</b> (+93 niveles). Y la mejor tribu de la semana, con 36 tameos.',
+    'Pero lo que los hizo célebres fueron las <b>Leyendas del Dios Argento</b>: criaturas únicas que aparecían por unas pocas horas y se esfumaban. ArQui las perseguía a todas. Dicen que lo ayudaba un grifo de plumas doradas.'],
+  op: [['🦄 Cazar al Shinehorn, el cuerno que brilla de vergüenza', 'arq2a'], ['🦅 Volar con el Grifo', 'arq2b'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('arq2a', { cap: 'ArQui', t: 'El cuerno que brilla de vergüenza', img: 'img/wiki/Snow_Owl.png', pie: 'Una lechuza de las nieves, siempre mirando',
+  txt: ['La leyenda decía que en una cueva oscura vivía un <b>Shinehorn</b> que brillaba cada vez que alguien lo miraba, porque le daba vergüenza. ArQui entró con una linterna apagada y un puñado de bayas. El bicho, al verlo, se puso rosa, después naranja, después de un color que no tenía nombre.',
+    '<i>«Quedate tranquilo, no te voy a hacer nada»</i>, dijo ArQui. Pasó una hora. El Shinehorn se acercó, resopló, y se dejó domar. Ese día, el cartel de la isla anunció: <b>«¡Leyenda cumplida! ArQui tameó al cuerno que brilla de vergüenza»</b>. El pueblo estalló de risa.'],
+  op: [['🦅 Seguir con el Grifo', 'arq2b'], ['🏆 Ver más leyendas', 'even1'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('arq2b', { cap: 'ArQui', t: 'El último vuelo del Grifo', img: 'img/wiki/Griffin.png', pie: 'El Grifo, antes de despedirse',
+  txt: ['El Grifo era una criatura imposible: cuerpo de león, alas de águila, mirada de rey. Aparecía una sola vez y sólo para quien llegara primero. ArQui lo encontró en la cima de una montaña, con las alas medio abiertas, como esperándolo.',
+    'No hubo pelea. El Grifo lo miró, bajó la cabeza y se dejó acariciar. Volaron juntos sobre el mar mientras el sol se ponía. Allá abajo, el Zeque, desde la playa, les gritaba algo que el viento se llevó. Cuando aterrizaron, ArQui susurró un deseo, y el Grifo, antes de dormirse, le dio una última mirada: <i>«Gracias por llegar a tiempo»</i>.'],
+  op: [['🏆 Ver el resto de los ganadores', 'even1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- TRUP3R ---------- */
+P('tru1', { cap: 'El camino de Trup3r', t: 'El de nivel 114', img: 'img/wiki/Yutyrannus.png', pie: 'El Yutyrannus, que ruge hasta cuando duerme',
+  txt: ['No hay en toda la isla nadie que haya subido tanto como <b>Trup3r</b>: <b>nivel 114</b>, el más alto de todos. Perteneció a una tribu llamada <b>Cazalokas</b> y mató <b>59 jefes</b>, más que nadie. Con 36 alfas y 39 jugadores caídos en duelos limpios, los más jóvenes lo veían pasar como quien ve pasar un mito.',
+    'Pero Trup3r no era sólo un guerrero. Era de los que se quedan a ayudar. Cuando un novato lloraba junto a su cuerpo, él aparecía con un kit y un consejo. Y cuando la isla se quedó sin jefes para cazar, se fue a la otra isla, a la nueva, a probar suerte allá.'],
+  op: [['🏯 Ver qué pasó en ASA', 'asa1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- ALEEXIS Y EQQD ---------- */
+P('ale1', { cap: 'El camino de los EQQD', t: 'Cincuenta alfas y un escudo', img: 'img/wiki/Thylacoleo.png', pie: 'El Tilacoleo, sigiloso y letal',
+  txt: ['<b>AleeXis25</b> llegó a la isla con una puntería que hubiera sido sospechosa si no fuera tan simpático. Con su tribu, los <b>EQQD</b>, derribó <b>50 alfas</b> y <b>6 jefes</b>. A su lado peleaba <b>SuchSpeed</b>, que sumaba otros 30 alfas y 4 jefes, y que nunca se quedaba atrás.',
+    'Los EQQD fueron los primeros en tener la corona de la Isla en las épocas bravas. Y aunque la perdieron, siempre estuvieron en el podio. Dicen que cuando el trono pasó de mano en mano, ellos fueron los que le enseñaron a todos cómo se pelea con honor.'],
+  op: [['👑 Ver la corona', 'lid1'], ['↩️ Volver a la encrucijada', 'hub']] });
+
+/* ---------- EL PUEBLO ---------- */
+P('pue1', { cap: 'El Pueblo', t: 'Las voces del chat', img: 'img/wiki/Compy.png', pie: 'Los Compys, chismosos oficiales del pueblo',
+  txt: ['El pueblo nunca estaba callado. Cada tanto, sin que nadie lo pidiera, dos vecinos se ponían a charlar en el chat del juego como si estuvieran sentados en la vereda. Los jugadores los escuchaban pasar y los saludaban, y los vecinos contestaban según su carácter.',
+    'Éstas son algunas de las charlas que, dicen, se oyeron esas noches.',
+    [['Doña Rosa', 'Ramón, ¿se enteraron que si te morís escribís /cuerpo y te traen las cosas?'], ['Don Ramón', 'Y si te matan el dino, en la página lo podés revivir.'], ['Doña Rosa', 'En mis tiempos te morías y chau, a empezar de nuevo.']],
+    [['El Tano', 'Che, qué bueno que está la tienda, ¿no?'], ['El Pibe Matías', '¿Qué tienda, Tano?'], ['El Tano', 'La de la página, escribís /web y ahí tenés todo.'], ['Lucía la Gaucha', 'Jaja Tano, no pagás mejor ni a tu sombra.']]],
+  op: [['👵 Conocer a Martita y sus piensos', 'pue2'], ['🌸 Conocer a Estelita, la de las flores y los hongos', 'pue3'], ['🍼 Conocer a Juancito, el Ministro de Adopción', 'pue4'], ['🎨 Conocer a Celeste, la pintora', 'pue5'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('pue2', { cap: 'El Pueblo', t: 'Martita y su olla', img: 'img/wiki/Narcotic.png', pie: 'Para domar bien hay que alimentar bien',
+  txt: ['Martita llegó una tarde con una olla enorme y un recetario de su abuela. En una semana, todos los domadores del pueblo hacían cola frente a su puesto: kibble básico, simple, regular, superior, excepcional, extraordinario. El excepcional por diez salía más barato, <i>nene</i>.',
+    [['Martita', 'Kibble fresquito, recién salido de la olla.'], ['Un domador', 'Martita, ¿y el extraordinario?'], ['Martita', 'Ese es para los que no se rinden. Llevate dos.']],
+    'Nadie supo nunca si la receta tenía magia. Lo cierto es que, con sus piensos, los tameos salían redondos.'],
+  op: [['↩️ Volver al Pueblo', 'pue1'], ['🧭 Volver a la encrucijada', 'hub']] });
+P('pue3', { cap: 'El Pueblo', t: 'Estelita, la de las flores raras', img: 'img/estelita.webp', pie: 'Estelita, entre hongos que brillan',
+  txt: ['Estelita se había criado entre los hongos brillantes de Aberration, y volvió al pueblo con la canasta llena y los ojos colorados. Vendía flores raras, semillas de Planta X, Y y Z, y todos los hongos que sirven para domar a los dinos que dan luz.',
+    'Dicen que probaba su propia mercadería. Se quedaba media hora mirando una piedra, le hablaba a los dodos y juraba que el cielo se le acercaba. Los vecinos le tenían un poco de miedo, sobre todo desde que andaba con <b>el xMonox</b>, un gran fumón de la isla, y entre los dos veían cosas locas.',
+    [['Estelita', 'Uhh, mirá ese pajarito, qué locooo.'], ['Doña Rosa', 'Estelita, ahí no hay ningún pajarito.'], ['Estelita', '¿Y entonces quién me está mirando con tantos ojos?'], ['Doña Rosa', 'Ay, Dios mío. Ramón, hacete cargo.']],
+    'Aun así, nadie dejaba de comprarle. Porque cuando hacía falta el hongo justo para domar a un bicho de luz, ella siempre lo tenía.'],
+  op: [['↩️ Volver al Pueblo', 'pue1'], ['🧭 Volver a la encrucijada', 'hub']] });
+P('pue4', { cap: 'El Pueblo', t: 'Juancito y los hijos adoptados', img: 'img/juancito.webp', pie: 'Juancito, Ministro de Adopción (se autonombró)',
+  txt: ['Juancito había sido piloto de Argentavis: llevaba cartas, encomiendas y algún chancho de contrabando entre las islas. Cuando llegó al pueblo se encontró con un problema grave: <b>Cachito y Emiliano querían ser padres</b>, y todos sabían que, si esos dos criaban algo, se terminaba la raza humana.',
+    'Así que se autonombró <b>Ministro de Adopción</b> (nadie lo votó, pero nadie se animó a decirle que no) y armó su sistema: un bebé dino en una criobola, tres lecciones por día, y a cuidarlo como a un hijo. El bebé crecía, aprendía cualidades, te ganaba monedas y, si lo descuidabas, se ponía triste.',
+    [['Juancito', 'Un hijo es para toda la vida, ¿eh? Y nada de prestárselo a Cachito.']]],
+  op: [['↩️ Volver al Pueblo', 'pue1'], ['🧭 Volver a la encrucijada', 'hub']] });
+P('pue5', { cap: 'El Pueblo', t: 'Celeste y los colores', img: 'img/celeste.webp', pie: 'Celeste, la pintora del pueblo',
+  txt: ['Nadie sabe bien de dónde salió Celeste. Apareció con un pincel, una paleta y las manos manchadas de todos los colores. Fabricaba pinturas en el taller del pueblo para la ropa, para los dinos y para las paredes de las bases. Pack de diez del mismo color, cincuenta monedas.',
+    'Los jueves hacía oferta. Y cuando alguien le preguntaba cuál era su color favorito, ella cerraba los ojos y decía: <i>«El que todavía no inventé»</i>.'],
+  op: [['↩️ Volver al Pueblo', 'pue1'], ['🧭 Volver a la encrucijada', 'hub']] });
+
+/* ---------- MAPAS ---------- */
+P('mapas1', { cap: 'Los mapas', t: 'Las islas del cluster', img: 'img/wiki/Fjordur_Map.jpg', mapa: 1, pie: 'Fjordur, la isla del norte',
+  txt: ['Detrás de la Isla fueron apareciendo otras tierras: cada una con su clima, sus secretos y su aire propio. Los viajeros las cruzaban por los Obeliscos y las Transferencias, con las mochilas llenas y el corazón en la boca.',
+    '<b>La Isla</b> era el hogar. <b>Fjordur</b>, con sus nieves y sus mitos nórdicos, fue el mapa de los que querían aventura de verdad. <b>Genesis 2</b> era la nave espacial: misiones, tecnología, hexágonos. Y el <b>mapa rotativo</b>, que cambiaba cada semana por votación, traía de visita a Extinction, Scorched Earth, Aberration y los demás.'],
+  op: [['🌴 Visitar La Isla', 'mapa_isla'], ['❄️ Visitar Fjordur', 'mapa_fjordur'], ['🔭 Visitar Genesis 2 y el mapa rotativo', 'mapa_gen'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('mapa_isla', { cap: 'Los mapas', t: 'La Isla', img: 'img/wiki/The_Island_Map.jpg', mapa: 1, pie: 'Playas, selvas y un volcán que ronronea',
+  txt: ['En La Isla vivía el Pueblo, el Obelisco y las criaturas más conocidas: Rex, Raptors, Pteranodons, Dodos, Mosasaurios. Era el mapa donde todos aprendían a vivir y a morir. Aquí se juntaron las primeras tribus, aquí cayeron los primeros jefes y aquí se levantó el trono de las cuatro cabezas.',
+    'Había lugares con nombre propio: la <b>Cueva de la Reina</b>, la <b>Cima del Gorila</b>, el <b>Pantano de los Dragones</b>. Y en el sur, tras una playa blanca, una costa donde el mar era del color de las leyendas.'],
+  galeria: ['Rex', 'Pteranodon', 'Mosasaurus', 'Raptor', 'Dodo', 'Carnotaurus'],
+  op: [['↩️ Volver a los mapas', 'mapas1']] });
+P('mapa_fjordur', { cap: 'Los mapas', t: 'Fjordur', img: 'img/wiki/Fjordur_Map.jpg', mapa: 1, pie: 'Fjordur: fuego, hielo y portales',
+  txt: ['Fjordur nació de la mitología. Tenía <b>Fjordhawks</b> que cazaban en el aire, <b>Fenrires</b> que aullaban desde la nieve y portales hacia reinos de otro mundo. Los valientes se animaban a cruzar el <b>Bifrost</b> y a enfrentar jefes que sólo existían en las sagas.',
+    'Allí también hubo corona: las tribus se peleaban por quedarse con los trofeos de los jefes del norte. Y en el invierno, cuando la ventisca cerraba los caminos, los jugadores se juntaban en una cueva a compartir mate y mapas.'],
+  galeria: ['Fenrir', 'Fjordhawk', 'Ice_Wyvern', 'Mammoth', 'Direwolf', 'Snow_Owl'],
+  op: [['↩️ Volver a los mapas', 'mapas1']] });
+P('mapa_gen', { cap: 'Los mapas', t: 'Genesis 2 y los visitantes', img: 'img/wiki/The_Center_Map.jpg', mapa: 1, pie: 'Mapas visitantes: El Centro, entre otros',
+  txt: ['Genesis 2 flotaba sobre el mundo como una nave. Sus misiones daban hexágonos y tecnología, y los jugadores recorrían sus biomas con trajes y armas de otro siglo. Cada misión se podía comprar y completar en un instante, para los que andaban cortos de tiempo.',
+    'Y cada semana, la <b>votación del mapa rotativo</b> abría una puerta: Extinction con sus titanes, Scorched Earth con su desierto, Aberration con sus cavernas luminosas. La gente votaba escribiendo un comando en el chat y, el lunes, el ganador entraba.'],
+  galeria: ['Tek_Stryder', 'Rock_Elemental', 'Scorpion', 'Thorny_Dragon', 'Mantis', 'Vulture'],
+  op: [['↩️ Volver a los mapas', 'mapas1']] });
+
+/* ---------- JEFES ---------- */
+P('jefes1', { cap: 'Los jefes', t: 'Los guardianes de la isla', img: 'img/wiki/Wyvern.png', pie: 'Wyvern, la antesala del Dragón',
+  txt: ['Cuatro guardianes dormían en el corazón de las islas, esperando. No eran enemigos: eran puertas. Quien los vencía abría un camino nuevo, y por cada cabeza que traían al pueblo, los vecinos encendían una fogata y se cantaba hasta la madrugada.',
+    '<b>La Madre de Enjambre</b>, tejedora de redes y de miedos. <b>El Gorila</b>, rey de la selva, que golpeaba el pecho y sacudía los árboles. <b>El Dragón</b>, el más antiguo, que respiraba fuego y escupía cenizas. Y <b>el Guardián del Logo</b>, el último, que nadie sabía de dónde venía pero que todos temían.'],
+  op: [['🕷️ La Madre de Enjambre', 'jefe_reina'], ['🦍 El Gorila', 'jefe_gorila'], ['🐉 El Dragón', 'jefe_dragon'], ['🏅 Quiénes más jefes mataron', 'jefes_rank'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('jefe_reina', { cap: 'Los jefes', t: 'La Madre de Enjambre', img: 'img/wiki/Spider.png', pie: 'Ocho patas, ocho ojos, cien trampas',
+  txt: ['Su cueva era una trampa dentro de una trampa. Los valientes entraban con mantas de armadura y salían con las manos vacías, hasta que alguien comprendió que no había que pelear a la Reina, sino a sus crías, que le daban fuerza. Así cayó por primera vez, y desde entonces se dice que su chillido es el sonido más feo del mundo.'],
+  op: [['↩️ Volver a los jefes', 'jefes1']] });
+P('jefe_gorila', { cap: 'Los jefes', t: 'El Gorila de la selva', img: 'img/wiki/Gigantopithecus.png', pie: 'Un gigantopiteco, primo lejano',
+  txt: ['El Gorila no era el más fuerte, pero era el más listo. Se escondía detrás de sus propios gritos y sorprendía a los que se descuidaban. Dicen que Kempysito lo derrotó tres veces y que la tercera sintió lástima. La corona de la isla lleva su cabeza como trofeo.'],
+  op: [['↩️ Volver a los jefes', 'jefes1']] });
+P('jefe_dragon', { cap: 'Los jefes', t: 'El Dragón del volcán', img: 'img/wiki/Wyvern.png', pie: 'Las wyverns le temían como a un padre',
+  txt: ['En el cráter más alto vivía el Dragón. Su aliento quemaba las piedras, y su sombra apagaba las antorchas. Para vencerlo hacía falta paciencia, comida, un buen plan y mucho coraje. El que lo derribaba se llevaba el aplauso de todo el chat.'],
+  op: [['↩️ Volver a los jefes', 'jefes1']] });
+P('jefes_rank', { cap: 'Los jefes', t: 'Los que más jefes derribaron', img: 'img/wiki/Rex.png', pie: 'Un Rex sobrevivió a casi todos ellos',
+  txt: ['Los números no mienten, aunque a veces exageran:',
+    '👑 <b>Trup3r</b>, de Cazalokas: <b>59 jefes</b><br>🥈 <b>Kempysito</b>, de Los Trolistas: <b>42 jefes</b><br>🥉 <b>KratosMache</b>, de Los Trolistas: <b>26 jefes</b><br>🏅 <b>IvyLuna</b>, de Los Trolistas: <b>23 jefes</b> y <b>53 alfas</b> (récord)<br>⭐ <b>AleeXis25</b>, de EQQD: 6 jefes y 50 alfas<br>⭐ <b>SuchSpeed</b>, de EQQD: 4 jefes y 30 alfas<br>⭐ <b>Kenshi</b>, de UnrealKillers: 2 jefes y 42 alfas',
+    'Y hubo muchos más que cayeron peleando sin que nadie los anotara.'],
+  op: [['↩️ Volver a los jefes', 'jefes1'], ['🧭 Volver a la encrucijada', 'hub']] });
+
+/* ---------- EVENTOS ---------- */
+P('even1', { cap: 'Eventos', t: 'Los días de gloria', img: 'img/wiki/Quetzal.png', pie: 'El Quetzal, premio de los grandes concursos',
+  txt: ['En ArgentoPro todos los días pasaba algo. Un <b>Desafío del día</b> (domar un dino elegido: 150 monedas al primero, 50 a los demás), un <b>Cazador del día</b>, una <b>Gran Misión de 24 horas</b> (como domar tres Argentavis de nivel 100+) y las <b>Leyendas del Dios Argento</b>: criaturas únicas que aparecían un rato y se iban.',
+    'Los lunes se coronaban los <b>Reyes de la semana</b>: Rey del tameo, Rey del nivel y la Mejor tribu. Cada uno recibía un plano de nivel mayor. En la última semana, el Rey del tameo fue <b>ArQui</b> (26 criaturas), el Rey del nivel el <b>Zeque</b> (+93 niveles) y la mejor tribu <b>Mapache Salvaje</b>.'],
+  op: [['🦄 Las Leyendas y sus ganadores', 'even2'], ['🏰 Las grandes cacerías', 'even3'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('even2', { cap: 'Eventos', t: 'Las Leyendas del Dios Argento', img: 'img/wiki/Megaloceros.png', pie: 'Ciervo mítico, entre tantas leyendas',
+  txt: ['Cada tanto el cielo se oscurecía y un cartel gigante anunciaba: <i>«Leyenda suelta en La Isla»</i>. Daba un título, una coordenada vaga y unas pocas horas. El primero que domaba a la criatura se llevaba una recompensa y su nombre quedaba grabado en el libro.',
+    '🐪 <b>«El camello sin agua»</b>, un Morellatops, lo domó <b>Agente 007</b>.<br>🦄 <b>«El cuerno que brilla de vergüenza»</b>, un Shinehorn, lo domó <b>ArQui</b>.<br>🦅 <b>«El último vuelo del grifo»</b>, un Grifo, también cayó en manos de <b>ArQui</b>.<br>🐕 <b>«El perro que se escapó atrás de un dodo»</b>, un Bulbdog, nadie lo atrapó: se escapó.',
+    'Y hubo otras leyendas que se perdieron sin ganador, como el mono que se robó el mate, y el vaquero del toro bravo. Eso las hacía todavía más leyenda.'],
+  op: [['↩️ Volver a eventos', 'even1']] });
+P('even3', { cap: 'Eventos', t: 'Las grandes cacerías', img: 'img/wiki/Dodo.png', pie: 'El Dodo Rex, disfrazado de inocente',
+  txt: ['Las cacerías juntaban a medio server. La del <b>Dodo Rex</b> fue una de las más recordadas: un dodo gigante con colmillos de Rex que corría por las praderas rugiendo como un león de circo. El pueblo se organizó en patrullas.',
+    [['El Pibe Matías', '¡Lo vi! ¡Está cerca de la playa!'], ['Sargento Ledesma', 'Atención: queda detenido por alterar el orden público.'], ['Doña Rosa', 'Ledesma, es un dodo.'], ['Sargento Ledesma', 'Entonces lo detengo con más razón.']],
+    'También hubo el <b>Andrewsarchus «el tío del asado»</b>, al que Karito domó sin armas, y las alertas de <b>Los Trolistas</b> que se subieron a un Pteranodon para espiarlo desde el cielo.'],
+  op: [['↩️ Volver a eventos', 'even1'], ['🧭 Volver a la encrucijada', 'hub']] });
+
+/* ---------- LIDERES ---------- */
+P('lid1', { cap: 'Los líderes', t: 'La corona de La Isla', img: 'img/wiki/Rex.png', pie: 'El Rex, que miró cada coronación',
+  txt: ['La <b>corona de La Isla</b> no era de oro. Era el reconocimiento que el mapa le daba a la tribu que más cabezas de jefes juntaba. Su dueño era Monarca, cobraba impuestos simbólicos y el pueblo lo trataba de <i>Majestad</i>.',
+    'La historia de la corona fue así: primero la tuvieron <b>EQQD</b>, con tres cabezas. Después se las quitó <b>Los Trolistas</b>, también con tres. Pero un día los <b>UnrealKillers</b>, liderados por <b>Roma</b>, juntaron <b>cuatro</b>: la Madre de Enjambre, el Gorila, el Dragón y el Guardián del logo. Con eso se sentaron en el trono.',
+    'En Fjordur, la corona pasó de EQQD a UnrealKillers. Y al lado, en el ranking de La Isla, <b>Mapache Salvaje</b> seguía subiendo con dos cabezas y hambre de más.'],
+  op: [['🧭 Volver a la encrucijada', 'hub'], ['🌑 Ir al final', 'silencio']] });
+
+/* ---------- ASA ---------- */
+P('asa1', { cap: 'La otra orilla', t: 'ARK Ascended: la isla nueva', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok, donde empezó la segunda parte',
+  txt: ['Mientras la Isla vieja envejecía, en el horizonte se encendió otra luz: <b>ARK Ascended</b>. Más brillante, más filosa, con un cielo que parecía pintado a mano. Una parte del Pueblo cruzó el mar para ver qué había del otro lado, y descubrió que la magia no se mudaba: se multiplicaba.',
+    'El primer mapa fue <b>Ragnarok</b>: volcanes, ruinas vikingas, un castillo en lo alto y cuevas con puertas de piedra. Después se sumó <b>Dragontopia</b>, un mundo de dragones y piratas, y una <b>rotación de mapas</b> que se votaba desde la página: Valguero, Isla Perdida, Crystal Isles, Scorched, Aberration, Extinction. Un slot, ocho destinos.',
+    'Los viejos nombres volvieron a aparecer: Trup3r con su base, IvyLuna cuidando que todo funcionara, vecinos que ya conocías y vecinos nuevos que apenas llegaban.'],
+  op: [['🏰 El Patrón del castillo', 'asa2'], ['🏴‍☠️ Los Piratas de Dragontopia', 'asa3'], ['⛓️ Los esclavos Thrall y el Rex', 'asa4'], ['🎄 La Navidad Argenta', 'asa5'], ['🐾 Pequeñas maravillas de ASA', 'asa6'], ['↩️ Volver a la encrucijada', 'hub']] });
+P('asa2', { cap: 'ASA', t: 'El Patrón del castillo', img: 'img/wiki/Therizinosaurus_Saddle.png', pie: 'Una silla para los que se atreven',
+  txt: ['En lo más alto de Ragnarok, un castillo antiguo guardaba un secreto: un hombre al que todos llamaban <b>el Patrón</b>. Con su ejército de soldados Thrall custodiaba las murallas, y sólo bajaba al pueblo una vez al día, cuando el sol se ponía.',
+    'Los más valientes subían a desafiarlo. El Patrón pedía <b>mil monedas</b> para dejarlos entrar y ofrecía una prueba. Quien la superaba se llevaba un dragón clásico y la fama de haber vencido al señor del castillo. Muchos fracasaron. Muchos volvieron a intentarlo. Y el Patrón, cuando se cansaba de esperar, regresaba a su estancia, murmurando: <i>«Mañana vuelvo a salir»</i>.'],
+  op: [['↩️ Volver a ASA', 'asa1']] });
+P('asa3', { cap: 'ASA', t: 'Los Piratas de Dragontopia', img: 'img/wiki/Rock_Drake.png', pie: 'Los drakes de roca vigilaban el puerto',
+  txt: ['Cada tanto, cuando caía la noche, un barco fantasma aparecía en el horizonte de Dragontopia. Eran <b>los Piratas</b>: un evento nocturno con un tesoro de <b>2.500 monedas</b>, un <b>Titán Dragón</b> custodiando el botín y centinelas de piedra que despertaban al paso de los intrusos.',
+    'Los jugadores se juntaban en la playa con antorchas y tácticas improvisadas. El cielo se llenaba de humo. Ganaba el que lograba llegar al cofre antes del amanecer, o el que tenía mejores amigos. Y si nadie ganaba, el barco se esfumaba y quedaba la leyenda.'],
+  op: [['↩️ Volver a ASA', 'asa1']] });
+P('asa4', { cap: 'ASA', t: 'Los esclavos Thrall y el Rex rescatado', img: 'img/wiki/Rex_Saddle.png', pie: 'Una silla de Rex, regalo del rescate',
+  txt: ['En una cueva de Ragnarok, un grupo de <b>Thralls</b> vivía prisionero. Cuando alguien los liberaba, se convertían en leales compañeros: te traían comida, se ofrecían de guardias y respondían a tu llamado con un <i>«¡Vení!»</i>. Podías ponerles nombre, mandarlos a un comedero, pedirles que defendieran la base de intrusos.',
+    'Y hubo un <b>rescate famoso</b>: el del Rex encadenado. Un grupo de jugadores cruzó el pantano, peleó contra las oleadas de enemigos y logró liberar al animal. Desde entonces, el cofre de oleadas se abría una vez por semana con premios para todos los que habían ayudado.'],
+  op: [['↩️ Volver a ASA', 'asa1']] });
+P('asa5', { cap: 'ASA', t: 'La Navidad Argenta', img: 'img/wiki/Megaloceros.png', pie: 'Los renos de Papá Noel',
+  txt: ['En diciembre, el cielo de Ragnarok se llenó de luces. Empezó la <b>Navidad Argenta</b>: un calendario con un regalo cada día, un <b>arbolito</b> gigante en la plaza, renos que volaban entre las nubes, un <b>Grinch</b> que se robaba las luces y el brindis de fin de año con toda la gente conectada.',
+    'Hubo concurso de decoración, <b>amigo invisible</b>, rates multiplicados por quince y una noche en la que todos, desde los jefes hasta los novatos, se sentaron a ver las estrellas. El Grinch, vencido, devolvió todo lo que se había llevado. Dicen que hasta se rió.'],
+  op: [['↩️ Volver a ASA', 'asa1']] });
+P('asa6', { cap: 'ASA', t: 'Pequeñas maravillas', img: 'img/wiki/Sinomacrops.png', pie: 'Un Sinomacrops, el pajarito de la cueva',
+  txt: ['Entre tanta aventura grande, ASA guardó cosas chiquitas. <b>Los pajaritos de la cueva</b>: tres Sinomacrops que se dejaban domar sólo entre las 12 y las 23 hs, a cambio de 50 monedas. <b>El Cuidador de Dinos</b>: puntos por darles de comer, una montura cada cien y la corona de Rey y Reina del cuidado.',
+    'Los hijos adoptados de Juancito, las tinturas de Celeste, la <b>noche de vampiros</b> junto a la base de Trup3r, los logros de Steam con premios en monedas y las cartas del <b>Duelo de Dinos</b> que se jugaban en el fogón. Y el <b>Banco ArgentoPro</b>, donde un tal Mauri recuperó un inventario entero de 230 objetos, cuando todos lo daban por perdido.'],
+  op: [['↩️ Volver a ASA', 'asa1'], ['🧭 Volver a la encrucijada', 'hub'], ['🌑 Ir al final', 'silencio']] });
+
+/* ---------- EL GRAN SILENCIO ---------- */
+P('silencio', { cap: 'El último capítulo', t: 'El Gran Silencio', img: 'img/wiki/The_Island_Map.jpg', mapa: 1, pie: 'La Isla, en calma',
+  txt: ['Un día, sin ruido y sin aviso, los fuegos del Pueblo se apagaron uno por uno. No hubo catástrofe, ni jefe, ni terremoto. Simplemente, la Isla decidió descansar. El servidor se bajó, los mapas quedaron en silencio, y sobre el mar se asentó una calma que nadie esperaba.',
+    'Los vecinos se miraron entre sí. Doña Rosa guardó el mate. El Tano contó sus últimas monedas. Don Ramón apagó la pipa. Estelita, desde su puesto, murmuró algo sobre un pajarito que ya no estaba. Y el Pibe Matías preguntó, con voz de niño: <i>«¿Y ahora qué hacemos?»</i>',
+    'Fue entonces cuando alguien clavó un cartel en la plaza: <b>«El que quiera que la Isla vuelva, que vote»</b>.'],
+  op: [['🗳️ Ver cómo se vota', 'voto'], ['📜 Pasar a los agradecimientos', 'gracias']] });
+P('voto', { cap: 'El último capítulo', t: 'La encuesta de los viajeros', img: 'img/wiki/Dodo.png', pie: 'Hasta un dodo votaría',
+  txt: ['En la página del juego se abrió una encuesta. Dos preguntas simples: <b>¿cómo querés que vuelva el server?</b> Empezando de cero (wipe) o siguiendo como estaba. Y <b>¿jugarías si vuelve?</b>',
+    'Las reglas eran claras: la encuesta vale si votan <b>200 personas o más</b>, y el server vuelve si <b>100 o más dicen que jugarían</b>. Y para llegar a esos números hacía falta una cosa: <b>invitar gente</b>.',
+    'Por eso, si estás leyendo este libro y querés que la Isla vuelva, volvé a la página principal, votá y pasale el link a todos los que alguna vez jugaron con vos.'],
+  op: [['📜 Pasar a los agradecimientos', 'gracias']] });
+
+/* ---------- AGRADECIMIENTOS ---------- */
+P('gracias', { cap: 'Epílogo', t: 'Gracias a todos', img: 'img/wiki/Argentavis.png', pie: 'Un Argentavis lleva el último mensaje',
+  txt: ['Este libro se escribió con las huellas de todos los que pasaron por la Isla. Con los que se quedaron mucho y con los que sólo vinieron una noche. Con los que mataron jefes y con los que se perdieron en la playa. Con los que armaron tribus y con los que fueron siempre solos. Con los que ayudaron a un novato y con los que, sin querer, se rieron del Tano.',
+    'A cada uno de ustedes: <b>gracias</b>. Gracias por las charlas en el chat, por las leyendas, por las peleas, por los tameos imposibles, por los asados, por las caídas de IvyLuna y las victorias de Kempy. Gracias por haber hecho un mundo que se parecía a un hogar.',
+    '<b>Gracias a todos los que jugaron en ArgentoPro:</b>'],
+  nombres: 1,
+  op: [['➡️ Seguir', 'final']] });
+P('final', { cap: 'Fin del libro', t: 'Y las aventuras siguen en ASA', img: 'img/wiki/Ragnarok_Map.jpg', mapa: 1, pie: 'Ragnarok te espera',
+  txt: ['Cerrás el libro. La Isla duerme. Pero allá, del otro lado del mar, hay un castillo con un Patrón que te espera, un barco pirata que aparece de noche, un Pueblo nuevo donde Doña Rosa, el Tano, Estelita y Juancito siguen hablando en el chat. Hay un Rex encadenado que todavía necesita que alguien lo rescate.',
+    '<b>Las aventuras siguen en ARK Ascended (ASA).</b> Allá nos vemos.',
+    '<i>Con cariño, para todos los que formaron ArgentoPro. Fin del libro, no de la historia.</i>'],
+  op: [['🏰 Ir a la página de ASA', 'irasa'], ['🏠 Volver a la página principal', 'irhome'], ['📖 Leer otra vez desde el principio', 'portada']] });
+
+let historial = [];
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function ir(id, push = true) {
+  if (id === 'irasa') { location.href = 'asa/'; return; } if (id === 'irhome') { location.href = 'ase.html'; return; }
+  const p = PAGS[id]; if (!p) return;
+  if (push) { historial.push(id); location.hash = id; }
+  let h = (p.cap ? `<div class="cap">${p.cap}</div>` : '') + (p.portada ? `<h1>${p.t}</h1>` : `<h2>${p.t}</h2>`);
+  if (p.img) h += `<img class="img ${p.mapa ? 'mapa' : ''}" src="${p.img}" alt="" onerror="this.style.display='none'">` + (p.pie ? `<div class="pie">${p.pie}</div>` : '');
+  if (p.galeria) h += '<div class="grid">' + p.galeria.map(g => `<img src="${W(g)}" alt="" onerror="this.style.display='none'">`).join('') + '</div>';
+  (p.txt || []).forEach((t, i) => {
+    if (Array.isArray(t)) h += '<div class="dialogo">' + t.map(([q, d]) => `<p><b>${q}:</b> ${d}</p>`).join('') + '</div>';
+    else h += `<p class="${i === 0 && !p.portada ? 'drop' : ''}">${t}</p>`;
+  });
+  if (p.nombres) h += '<div class="nom">' + NOMBRES.map(n => `<span>✦ ${esc(n)}</span>`).join('') + '</div>';
+  if (p.op && p.op.length) h += '<div class="opc"><small>¿Qué hacés?</small>' + p.op.map(([t, d]) => `<button onclick="ir('${d}')">${t}</button>`).join('') + '</div>';
+  document.getElementById('pag').innerHTML = h + `<div class="num">${p.n || ''}</div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('trail').textContent = p.cap || '';
+}
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (PAGS[id]) ir(id, false); });
+ir(PAGS[location.hash.slice(1)] ? location.hash.slice(1) : 'portada', false);
+</script></body></html>
