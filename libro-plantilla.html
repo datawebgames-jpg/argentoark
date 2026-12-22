@@ -75,6 +75,7 @@ function descargarLibro() {
   if (OFFLINE) { alert('Ya tenés el libro descargado: es este mismo archivo. ¡Que lo disfrutes!'); return; }
   const a = document.createElement('a'); a.href = 'descargas/Cuento-ArgentoPro.html'; a.download = 'Cuento-ArgentoPro.html'; document.body.appendChild(a); a.click(); a.remove();
 }
+function descargarPDF() { const u = OFFLINE ? 'https://datawebgames-jpg.github.io/argentoark/descargas/Cuento-ArgentoPro-imprimir.pdf' : 'descargas/Cuento-ArgentoPro-imprimir.pdf'; const a = document.createElement('a'); a.href = u; a.download = 'Cuento-ArgentoPro-imprimir.pdf'; a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove(); }
 function copiarAlias(b) { const t = 'danielmfaggi'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { }); const o = b.innerHTML; b.innerHTML = '✅ Alias copiado: danielmfaggi'; setTimeout(() => { b.innerHTML = o; }, 2500); }
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 let doble = true, paginas = [], primera = {}, cur = 0, ocupado = false;

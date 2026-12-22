@@ -810,7 +810,7 @@ PAGS.asa_mau.op = [['🏦 Trabajar en el Banco', 'asa_mau_f1'], ['🍖 Armar el 
 
 P('descarga', { cap: 'Epílogo', t: 'Llevate el libro', img: IMG('img/cuento.webp'), pie: 'Cuento de nuestro amado ArgentoPro',
   txt: ['Este cuento es de todos los que jugaron. Podés <b>descargarlo gratis</b> en un solo archivo y leerlo cuando quieras, sin internet, en el celular o en la computadora: se abre con cualquier navegador y mantiene las hojas, las imágenes y todas las aventuras.',
-    '<div class="centro" id="dlBox"><button class="op" style="text-align:center" onclick="descargarLibro()">⬇️ Descargar el libro (gratis)</button></div>',
+    '<div class="centro" id="dlBox"><button class="op" style="text-align:center" onclick="descargarLibro()">⬇️ Descargar el libro (gratis)</button><button class="op" style="text-align:center" onclick="descargarPDF()">🖨️ Descargar en PDF para imprimir</button></div>',
     'Si te gustó y querés ayudar a que sigamos haciendo cosas como ésta, podés dejar una <b>donación voluntaria</b> por Mercado Pago, al alias:',
     '<div class="centro"><button class="op" style="text-align:center;font-size:1.05em" onclick="copiarAlias(this)">💝 danielmfaggi <span class="pg">tocá para copiar</span></button></div>',
     '<i>Nada es obligatorio: el libro es gratis para todos. Y gracias, de corazón, por haber sido parte de ArgentoPro.</i>'],
@@ -823,6 +823,7 @@ function descargarLibro() {
   if (OFFLINE) { alert('Ya tenés el libro descargado: es este mismo archivo. ¡Que lo disfrutes!'); return; }
   const a = document.createElement('a'); a.href = 'descargas/Cuento-ArgentoPro.html'; a.download = 'Cuento-ArgentoPro.html'; document.body.appendChild(a); a.click(); a.remove();
 }
+function descargarPDF() { const u = OFFLINE ? 'https://datawebgames-jpg.github.io/argentoark/descargas/Cuento-ArgentoPro-imprimir.pdf' : 'descargas/Cuento-ArgentoPro-imprimir.pdf'; const a = document.createElement('a'); a.href = u; a.download = 'Cuento-ArgentoPro-imprimir.pdf'; a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove(); }
 function copiarAlias(b) { const t = 'danielmfaggi'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { }); const o = b.innerHTML; b.innerHTML = '✅ Alias copiado: danielmfaggi'; setTimeout(() => { b.innerHTML = o; }, 2500); }
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 let doble = true, paginas = [], primera = {}, cur = 0, ocupado = false;
