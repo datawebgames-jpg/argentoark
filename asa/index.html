@@ -5645,5 +5645,26 @@ function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=documen
 </script>
 <script src="arcade.js"></script>
 <script src="../libro-boton.js?v=4"></script>
+<script>
+// (24/12) buscador en cada sector de la tienda: filtra por nombre, sin importar tildes
+(function buscaSector() {
+  const limpio = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  ['shopGrid', 'engList', 'misList', 'saddleList', 'dinoList', 'tshopGrid', 'adoptList'].forEach(id => {
+    const g = document.getElementById(id); if (!g) return;
+    const inp = document.createElement('input');
+    inp.type = 'search'; inp.className = 'inp'; inp.placeholder = '🔎 Buscar...'; inp.autocomplete = 'off';
+    inp.style.cssText = 'width:100%;max-width:420px;margin:0 0 6px;display:block;box-sizing:border-box';
+    const nada = document.createElement('p'); nada.className = 'small mut'; nada.textContent = 'No hay nada con ese nombre.'; nada.style.cssText = 'display:none;margin:0 0 8px';
+    g.before(inp, nada);
+    const filtrar = () => {
+      const q = limpio(inp.value.trim()); let n = 0;
+      for (const e of g.children) { const ok = !q || limpio((e.querySelector('.nm') || e).textContent).includes(q); e.style.display = ok ? '' : 'none'; if (ok) n++; }
+      nada.style.display = q && !n ? '' : 'none';
+    };
+    inp.addEventListener('input', filtrar);
+    new MutationObserver(filtrar).observe(g, { childList: true });
+  });
+})();
+</script>
 </body>
 </html>
