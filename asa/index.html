@@ -4656,7 +4656,7 @@ function renderShop() {
     $('saddlePrice').textContent = x.saddlePrice; $('dinoPrice').textContent = x.dinoPrice;
     // (24/12) Maeguana primera y con su dibujo; la de Maewing no se vende (el juego no la entrega)
     $('saddleList').innerHTML = x.saddles.filter(m => m.code !== 'maewing').sort((a, b) => (b.code === 'maeguana') - (a.code === 'maeguana')).map(m => (m.code === 'maeguana' ? cardEmo : card)(m.code === 'maeguana' ? '🦎' : (SADDLE_ICON[m.code] || 'Rex') + '_Saddle', 'Montura de ' + m.name, (m.price || x.saddlePrice) + ' AC', `<button onclick="shopBuy('comprar montura ${esc(m.code)}')">Comprar</button>`)).join('');
-    $('dinoList').innerHTML = x.dinos.map(d => (DINO_ICON[d.code] ? card : cardEmo)(DINO_ICON[d.code] || DINO_EMO[d.code] || '🦖', d.name + ' nv 1', x.dinoPrice + ' AC',
+    $('dinoList').innerHTML = [...x.dinos].sort((a, b) => (b.code === 'maeguana') - (a.code === 'maeguana')).map(d => (DINO_ICON[d.code] ? card : cardEmo)(DINO_ICON[d.code] || DINO_EMO[d.code] || '🦖', d.name + ' nv 1', x.dinoPrice + ' AC',
       `<button onclick="shopBuy('comprar dino ${esc(d.code)}')">Comprar</button><div class="sx"><button onclick="shopBuy('comprar dino ${esc(d.code)} hembra')">♀ Hembra</button><button onclick="shopBuy('comprar dino ${esc(d.code)} macho')">♂ Macho</button></div>`, x.cryo ? 'CRIOPOD' : '')).join('');
   }
   renderEngramas();
