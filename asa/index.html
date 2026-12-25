@@ -676,6 +676,10 @@ nav.topbar .logo{margin-right:auto}
 
 <main>
 <section id="ini-sec" data-tab="inicio"><div class="wrap">
+  <div onclick="aliciaAbrir()" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2a1147,#0e3a5c);border:2px solid #ffd54a;box-shadow:0 0 22px rgba(255,213,74,.35);margin:0 0 16px">
+    <img src="img/alicia.webp" alt="Alicia y su ruleta" style="width:120px;height:120px;object-fit:cover;border-radius:12px;flex:none">
+    <div style="flex:1;min-width:180px"><h3 style="margin:0 0 4px;color:#ffd54a;font-size:22px">🎡 La Ruleta de la Fortuna de Alicia</h3><p class="small" style="margin:0">Poné un bebé nacido en tu tribu + 50 AC. Mutaciones, monturas, armas, tameo y EXP x10... o lo perdés todo.</p></div>
+    <button class="btn" style="background:linear-gradient(180deg,#ffe27a,#f2a900);color:#2a1500;font-weight:900;font-size:18px">🎡 GIRAR</button></div>
   <div class="ini-hola"><h2 id="iniHola">👋 Bienvenido a ArgentoPro</h2><a class="btn" href="#cuenta" id="iniCuentaBtn">👤 Entrar a mi cuenta</a></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px">
     <a href="https://www.tiktok.com/@argentopro/live" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#1a0b12,#3a0f1f);border:2px solid #ff2d55;color:#fff;text-decoration:none"><span style="font-size:30px">🔴</span><div><b style="font-size:17px">Mirá el DIRECTO en TikTok</b><br><span class="small" style="color:#ffb3c1">@argentopro · el server en vivo, te saludamos cuando entrás. ¡Seguinos!</span></div></a>
@@ -1338,6 +1342,15 @@ nav.topbar .logo{margin-right:auto}
     <button class="b2 p" style="flex:none;background:#6ec8ff;color:#06263a">🎨 Comprarle a Celeste</button>
   </div>
   <div id="celesteBoxP" style="display:none;margin:-6px 0 14px"></div>
+  <div onclick="aliciaAbrir()" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2a1147,#0e3a5c);border:2px solid #ffd54a;box-shadow:0 0 22px rgba(255,213,74,.35);margin:0 0 10px">
+    <img src="img/alicia.webp" alt="Alicia y su ruleta" style="width:120px;height:120px;object-fit:cover;border-radius:12px;flex:none">
+    <div style="flex:1;min-width:180px"><h3 style="margin:0 0 4px;color:#ffd54a;font-size:22px">🎡 La Ruleta de la Fortuna de Alicia</h3><p class="small" style="margin:0">Poné un bebé nacido en tu tribu + 50 AC. Mutaciones, monturas, armas, tameo y EXP x10... o lo perdés todo.</p></div>
+    <button class="btn" style="background:linear-gradient(180deg,#ffe27a,#f2a900);color:#2a1500;font-weight:900;font-size:18px">🎡 GIRAR</button></div>
+  <div class="card" style="margin:0 0 14px;border-color:#ffd54a"><h3 style="margin:0 0 6px;color:#ffd54a">🎡 La historia de Alicia</h3>
+    <p class="small" style="margin:0 0 6px">Alicia llegó al pueblo arrastrando una rueda de madera más alta que ella, con un brazalete que brillaba como un obelisco y el pelo lleno de plumas. Contaba que se había perdido tres días bajo tierra y que volvió con ese brazalete puesto: desde entonces dice que escucha a la suerte.</p>
+    <p class="small" style="margin:0 0 6px">La rueda la armó con madera de un barco naufragado, la pintó celeste y blanca, y en el medio le clavó un Sol de Mayo «para que no haga trampa». Ahora es la mentora de la ruleta: ella la gira por vos, pero hay que animarse a poner en juego un bebé nacido en tu propia tribu.</p>
+    <p class="small" style="margin:0 0 6px">Algunos se fueron con un Rex mutado y una montura ascendente. Otros volvieron a casa con las manos vacías y una musiquita triste. Ella no se hace cargo de nada.</p>
+    <p class="small mut" style="margin:0"><i>"La suerte no se pide, se gira."</i> · Alicia</p></div>
   <div class="card" style="margin:0 0 14px;border-color:#6ec8ff"><h3 style="margin:0 0 6px;color:#8fd6ff">🎨 La historia de Celeste</h3>
     <p class="small" style="margin:0 0 6px">Celeste llegó al pueblo una mañana de lluvia, arriba de un Parasaurio pintado de siete colores, con las rastas llenas de cuentas y una paleta de madera colgada de la espalda. Dicen que se crió en las cuevas del norte, donde aprendió a moler bayas, flores y piedras para sacar pigmentos que no se borran ni con la lluvia ni con la mordida de un Rex.</p>
     <p class="small" style="margin:0 0 6px">Armó su tallercito al lado del almacén de Doña Rosa y en una semana ya había pintado el cartel del pueblo, la puerta de la iglesia de Sor Clementina y hasta las rayas del Trike del Sargento Ledesma, que no quedó muy conforme. Hoy fabrica <b>más de cien colores</b>: desde el negro más oscuro hasta el rosa algodón de azúcar, y los vende de a 10 para que te alcance para un dino entero.</p>
@@ -1503,6 +1516,10 @@ nav.topbar .logo{margin-right:auto}
 <section id="juegos" data-tab="juegos"><div class="wrap">
   <h2>🎲 Juegos</h2>
   <p class="sub">Sentate a una mesa con otros jugadores: truco (1 contra 1 o por parejas), generala, chinchón, batalla naval, cuatro en línea, cacho, póker o La Selva. O jugá contra la máquina: la ruleta, el veintiuno, El Gaucho, La Selva Argento con misiones, quiniela, bingo y lotería. Lo que ganás va directo a tu saldo.</p>
+  <div onclick="aliciaAbrir()" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;cursor:pointer;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2a1147,#0e3a5c);border:2px solid #ffd54a;box-shadow:0 0 22px rgba(255,213,74,.35);margin:0 0 16px">
+    <img src="img/alicia.webp" alt="Alicia y su ruleta" style="width:120px;height:120px;object-fit:cover;border-radius:12px;flex:none">
+    <div style="flex:1;min-width:180px"><h3 style="margin:0 0 4px;color:#ffd54a;font-size:22px">🎡 La Ruleta de la Fortuna de Alicia</h3><p class="small" style="margin:0">Poné un bebé nacido en tu tribu + 50 AC. Mutaciones, monturas, armas, tameo y EXP x10... o lo perdés todo.</p></div>
+    <button class="btn" style="background:linear-gradient(180deg,#ffe27a,#f2a900);color:#2a1500;font-weight:900;font-size:18px">🎡 GIRAR</button></div>
   <div id="casaCont"></div>
   <div id="mesasCont"></div>
   <div id="ruletaCont" style="margin-top:18px"></div>
@@ -5644,6 +5661,7 @@ function donCerrar(){document.getElementById('donBg').style.display='none'}
 function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}var e=document.getElementById(id);e.textContent='✅ Copiado';setTimeout(function(){e.textContent=a},2000)}
 </script>
 <script src="arcade.js"></script>
+<script src="alicia.js"></script>
 <script src="../libro-boton.js?v=4"></script>
 <script>
 // (24/12) buscador en cada sector de la tienda: filtra por nombre, sin importar tildes
