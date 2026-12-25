@@ -91,11 +91,24 @@
     requestAnimationFrame(paso);
   }
 
-  function resultado(p, que) {
+  // selector: en que estadistica van los puntos ganados
+  const selector = pe => !pe.stats ? '<p style="color:#ffd54a">Para elegir, parate en el mapa donde está tu bebé y tocá actualizar.</p>'
+    : `<b style="color:#ffd54a">Elegí dónde van ${pe.n === 2 ? 'los 2 puntos' : 'el punto'} de ${safe(pe.nombre)}</b><div class="al-bebes">${pe.stats.map(s => `<button class="al-bebe al-stat" data-stat="${s.stat}" style="width:130px"><b>${safe(s.nombre)}</b><br>${s.actual} → ${s.actual + pe.n}</button>`).join('')}</div>`;
+  function activarSelector(donde, alTerminar) {
+    donde.querySelectorAll('.al-stat').forEach(x => { x.onclick = async () => {
+      donde.querySelectorAll('.al-stat').forEach(y => { y.disabled = true; });
+      let r; try { r = await post('alicia', { token: getTok(), action: 'elegir', stat: +x.dataset.stat }); } catch { r = { error: 'No se pudo conectar con el server.' }; }
+      if (r.error) { alert(r.error); donde.querySelectorAll('.al-stat').forEach(y => { y.disabled = false; }); return; }
+      sonar([[784, .15], [1047, .4]]); alert('🧬 ' + r.text); alTerminar();
+    }; });
+  }
+
+  function resultado(p, que, pe) {
     const d = document.createElement('div'); d.className = 'al-res';
     const titulo = p.tipo === 'b' ? '🎉 ¡GANASTE!' : p.tipo === 'm' ? '😢 Perdiste...' : 'Ni fu ni fa';
-    d.innerHTML = `<div class="al-card" style="background:linear-gradient(160deg,${p.c},#05070d)"><div style="font-size:22px">${titulo}</div><div class="ic">${p.e}</div><b>${safe(p.t)}</b><p>${safe(que)}</p><button class="al-girar" style="font-size:18px;padding:10px 30px">Seguir</button></div>`;
-    d.querySelector('button').onclick = () => d.remove();
+    d.innerHTML = `<div class="al-card" style="background:linear-gradient(160deg,${p.c},#05070d)"><div style="font-size:22px">${titulo}</div><div class="ic">${p.e}</div><b>${safe(p.t)}</b><p>${safe(que)}</p>${pe ? selector(pe) + '<br>' : ''}<button class="al-girar" style="font-size:18px;padding:10px 30px">Seguir</button></div>`;
+    d.querySelector('button.al-girar').onclick = () => d.remove();
+    activarSelector(d, () => { d.remove(); cargar(); });
     document.body.appendChild(d);
     if (p.tipo === 'b') { sonar([[523, .18], [659, .18], [784, .18], [1047, .5]]); fuegos(); }
     else if (p.tipo === 'm') sonar([[392, .35], [370, .35], [349, .35], [262, .9]], 'sawtooth');
@@ -115,12 +128,15 @@
     else h = `<b>Elegí tu bebé</b><div class="al-bebes">${info.bebes.map(b => `<button class="al-bebe${b.id === elegido ? ' on' : ''}" data-id="${safe(b.id)}" ${b.espera ? 'disabled' : ''}><div class="ic">🦖</div><b>${safe(b.nombre || b.especie)}</b><br>${safe(b.especie)}<br>nv ${b.nivel} · ${b.sexo === 'H' ? 'hembra' : 'macho'} · ${b.mut} mut.${b.espera ? `<br>⏳ en ${Math.max(1, Math.ceil((b.espera - Date.now()) / 60000))} min` : ''}</button>`).join('')}</div>`;
     const libres = info && info.listo && (!permiso || permiso.ok) ? info.bebes.filter(b => !b.espera) : [];
     if (!libres.some(b => b.id === elegido)) elegido = '';
+    const pe = info && info.pendiente;
+    if (pe) { elegido = ''; h = selector(pe); }
     h += `<button class="al-girar" id="alBtn" ${elegido && !girando ? '' : 'disabled'}>PAGAR 50 AC Y GIRAR</button>`;
     h += `<div style="font-size:13px;opacity:.85">Cada tiro: <b>tu bebé en juego + 50 AC</b>${info && info.balance != null ? ` · tenés ${info.balance} AC` : ''} <button id="alAct" style="background:none;border:0;color:#6ec8ff;cursor:pointer">↻ actualizar</button></div>`;
     if (info && info.bonos && info.bonos.length) h += `<div style="font-size:13px;color:#ffd54a">Activos: ${info.bonos.map(b => safe(b.t) + ' (hasta ' + new Date(b.hasta).toLocaleDateString('es-AR') + ')').join(' · ')}</div>`;
     if (msg) h += `<div style="color:#ffb3b3">${safe(msg)}</div>`;
     c.innerHTML = h;
-    c.querySelectorAll('.al-bebe').forEach(x => { x.onclick = () => { if (!girando) { elegido = x.dataset.id; pintarControles(); } }; });
+    activarSelector(c, cargar);
+    c.querySelectorAll('.al-bebe[data-id]').forEach(x => { x.onclick = () => { if (!girando) { elegido = x.dataset.id; pintarControles(); } }; });
     el('alBtn').onclick = girar; el('alAct').onclick = cargar;
     const f = el('alFeed');
     if (f && info && info.feed) f.innerHTML = info.feed.length ? '<b>Últimos tiros</b>' + info.feed.map(x => `<div>${x.e} <b>${safe(x.char)}</b>: ${safe(x.t)} · ${safe(x.que)}</div>`).join('') : '';
@@ -153,7 +169,7 @@
       el('alRueda').style.transform = `translateZ(2px) rotate(${rot}deg)`;
       const c = Math.floor((rot + paso / 2) / paso); if (c !== ultimo) { ultimo = c; tic(); }
       if (k < 1) return requestAnimationFrame(anim);
-      girando = false; resultado(P[r.idx], r.que); cargar();
+      girando = false; resultado(P[r.idx], r.que, r.pendiente); cargar();
     };
     requestAnimationFrame(anim);
   }
@@ -167,7 +183,7 @@
       <div class="al-esc"><div class="al-chica" id="alChica"></div>
         <div class="al-3d"><div class="al-disco"><div class="al-aro" style="transform:translateZ(-26px)"></div>${[-20, -15, -10, -5].map(z => `<div class="al-capa" style="transform:translateZ(${z}px)"></div>`).join('')}
           <div class="al-rueda" id="alRueda"><canvas id="alCv" width="1000" height="1000"></canvas></div><div class="al-luz"></div><div class="al-sol">🌞</div><div class="al-pua"></div></div></div></div>
-      <div class="al-ctl"><div class="al-como"><b style="color:#ffd54a;font-size:16px">📖 Cómo se juega</b><ul><li>Elegís un <b>bebé nacido en tu tribu</b> (cuando pasa a juvenil ya no juega) y pagás <b>50 AC</b>.</li><li>Alicia gira la rueda: <b>un tiro</b>. Podés ganar mutaciones, monturas, armas, AC o bonus... o perder el bebé.</li><li>Cada bebé juega <b>una vez cada 2 horas</b>.</li><li>Tenés que ser <b>Cabo o más</b> en tu tribu (los Soldados no juegan) y estar conectado, en el mapa donde está el bebé.</li></ul></div><div class="al-ctl" id="alCtl"></div></div>
+      <div class="al-ctl"><div class="al-como"><b style="color:#ffd54a;font-size:16px">📖 Cómo se juega</b><ul><li>Elegís un <b>bebé nacido en tu tribu</b> (cuando pasa a juvenil ya no juega) y pagás <b>50 AC</b>.</li><li>Alicia gira la rueda: <b>un tiro</b>. Podés ganar puntos de mutación (x2 = +2, por ejemplo vida 38 → 40; en «mutación» elegís dónde), monturas, armas, AC o bonus... o perder el bebé.</li><li>Cada bebé juega <b>una vez cada 2 horas</b>.</li><li>Tenés que ser <b>Cabo o más</b> en tu tribu (los Soldados no juegan) y estar conectado, en el mapa donde está el bebé.</li></ul></div><div class="al-ctl" id="alCtl"></div></div>
       <div class="al-premios">${P.map(p => `<span style="background:${p.c}">${p.e} ${safe(p.t)}</span>`).join('')}</div>
       <div id="alFeed" style="font-size:13px;opacity:.9;margin-bottom:30px"></div></div>`;
     document.body.appendChild(o);
