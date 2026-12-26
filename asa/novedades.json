@@ -1,5 +1,20 @@
 [
  {
+  "fecha": "2026-12-26",
+  "titulo": "🎡 ¡La Ruleta de la Fortuna de Alicia y muchas mejoras!",
+  "nuevo": [
+   "🎡 RULETA DE LA FORTUNA DE ALICIA: conocé su historia y probá suerte. Se juega con un bebé nacido en tu tribu + 50 AC por tiro (un tiro por bebé cada 2 horas, desde rango Cabo).",
+   "🧬 En los premios de mutación elegís vos la estadística: x1 suma 1 punto y x2 suma 2.",
+   "☠️ Defensa MORADA más brava: en la última oleada llegan 3 Giganotosaurios Tek con vida x2 y 4 dragones corruptos volando. ¡No huyen, hay que matarlos!",
+   "👥 Party: arriba en pantalla ves con quiénes vas, y el marcador te muestra dónde está cada uno. Tu pareja figura como PAREJA."
+  ],
+  "arreglado": [
+   "📍 Party: ahora se ve dónde están tus compañeros aunque estén lejos.",
+   "⏱️ Defensa morada: tenés hasta 40 minutos y ya no se gana solo por esperar en la última oleada.",
+   "✏️ Los que entran sin nombre ya no son expulsados: se les recomienda ponerse uno con /nombre."
+  ]
+ },
+ {
   "fecha": "2026-12-22",
   "titulo": "🎅 ¡LLEGÓ LA NAVIDAD A ARGENTOPRO! 🎄",
   "nuevo": [
