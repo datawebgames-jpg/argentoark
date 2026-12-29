@@ -5004,7 +5004,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612290100';
+const WEB_VERSION = '202612290330';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5705,22 +5705,21 @@ function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=documen
 #reinaPop{position:fixed;inset:0;z-index:2147483000;background:rgba(8,3,20,.92);overflow:auto;padding:14px;color:#fff}
 #reinaPop .caja{position:relative;max-width:900px;margin:0 auto;padding:14px;border-radius:18px;border:2px solid #e8b84b;background:linear-gradient(160deg,#22103f,#0b2f3a)}
 #reinaPop .cerrar{position:absolute;right:10px;top:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:2px solid #e8b84b;background:#22103f;color:#fff;font-size:18px;cursor:pointer}
-.reinaEsc{position:relative;overflow:hidden;border-radius:14px}
-.reinaEsc img{display:block;width:100%;animation:rLlega 1s ease-out both}
-.reinaEsc.puf img{animation:rPuf 1.1s ease-in forwards}
-.reinaVarita{position:absolute;left:52%;top:42%;font-size:64px;opacity:0;transform-origin:80% 80%}
-.reinaEsc.magia .reinaVarita{animation:rVarita 1.5s ease-in-out forwards}
-.reinaChispa{position:absolute;pointer-events:none;animation:rChispa 1.2s ease-out forwards}
-.reinaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin:8px 0 14px}
-.reinaIt{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:10px 6px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;animation:rAparece .55s cubic-bezier(.2,1.6,.4,1) both}
-.reinaIt.sel{border-color:#ffd86b;box-shadow:0 0 14px #c45bff}
+.reinaVideo{display:block;width:100%;border-radius:14px;background:#000}
+.reinaMostrador img{display:block;width:100%;border-radius:14px 14px 0 0;animation:rLlega .9s ease-out both}
+.reinaTabla{height:18px;border-radius:4px;background:linear-gradient(180deg,#b9804a,#6b4222 60%,#3d2412);box-shadow:0 6px 10px rgba(0,0,0,.5)}
+.reinaMueble{margin:14px 0;padding:10px 10px 4px;border:6px solid #6b4222;border-radius:14px;background:repeating-linear-gradient(90deg,#3a2413 0 46px,#342010 46px 92px);box-shadow:inset 0 0 26px rgba(0,0,0,.7)}
+.reinaMueble h3{margin:0 0 6px;text-align:center;color:#ffd86b}
+#reinaFicha{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,2,14,.75)}
+#reinaFicha .ficha{position:relative;width:min(340px,100%);text-align:center;padding:20px 16px;border-radius:18px;border:3px solid #ffd86b;background:linear-gradient(160deg,#3a1763,#0d4a55);box-shadow:0 0 40px #c45bff;animation:rAparece .45s cubic-bezier(.2,1.6,.4,1) both}
+#reinaFicha .reinaIco{width:120px;height:120px;font-size:88px;margin:0 auto}
+#reinaFicha .reinaGema{width:70px;height:108px}
+.reinaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:0;margin:0}
+.reinaIt{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-align:center;padding:10px 6px 8px;border:0;border-bottom:10px solid #8a5a2e;border-radius:6px 6px 0 0;background:transparent;margin-bottom:10px;color:#fff;cursor:pointer;animation:rAparece .55s cubic-bezier(.2,1.6,.4,1) both}
+.reinaIt:hover{background:rgba(255,216,107,.18)}
 .reinaIco{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:36px;object-fit:contain}
 .reinaGema{width:30px;height:46px;clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%);filter:brightness(1.1)}
-.reinaBarra{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px;border-radius:12px;background:#180a30;border:1px solid #e8b84b}
 @keyframes rLlega{from{opacity:0;transform:scale(1.12);filter:blur(10px) brightness(2)}to{opacity:1;transform:none;filter:none}}
-@keyframes rPuf{to{opacity:0;transform:scale(1.15);filter:blur(14px) brightness(3) hue-rotate(90deg)}}
-@keyframes rVarita{0%{opacity:0;transform:rotate(30deg)}20%{opacity:1}40%{transform:rotate(-45deg)}60%{transform:rotate(25deg)}80%{opacity:1;transform:rotate(-55deg) scale(1.4)}100%{opacity:0;transform:rotate(-55deg) scale(1.4)}}
-@keyframes rChispa{from{opacity:1;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6) rotate(180deg)}}
 @keyframes rAparece{from{opacity:0;transform:scale(0) rotate(-20deg);filter:brightness(3)}to{opacity:1;transform:none;filter:none}}
 </style>
 <script>
@@ -5729,45 +5728,52 @@ const reinaLista = () => lastData?.reina?.tipos || [];
 function reinaCerrar() { reinaTimers.forEach(clearTimeout); reinaTimers = []; document.getElementById('reinaPop')?.remove(); document.body.style.overflow = ''; }
 function reinaAbrir() {
   reinaCerrar(); reinaSelId = '';
-  const d = document.createElement('div'); d.id = 'reinaPop'; d.onclick = e => { if (e.target === d) reinaCerrar(); };
+  const d = document.createElement('div'); d.id = 'reinaPop';
   d.innerHTML = `<div class="caja"><button type="button" class="cerrar" onclick="reinaCerrar()">✕</button>
-    <div class="reinaEsc"><img src="img/reina/reina.webp" alt="La Reina KARITO"><span class="reinaVarita">🪄</span></div>
-    <p class="reinaDice" style="text-align:center;margin:10px 0;font-size:17px"><i>“Bienvenido, domador… mirá lo que traigo de las tierras voladoras.”</i></p><div class="reinaTienda"></div></div>`;
+    <div class="reinaIntro"><video class="reinaVideo" src="img/reina/intro.mp4" playsinline preload="auto" poster="img/reina/reina.webp"></video>
+    <p style="text-align:center;margin:10px 0 0"><button type="button" class="reina-btn" onclick="reinaTienda()">Entrar a la tienda ⏭</button></p></div><div class="reinaTienda"></div></div>`;
   document.body.appendChild(d); document.body.style.overflow = 'hidden';
-  const esc_ = d.querySelector('.reinaEsc'), later = (f, t) => reinaTimers.push(setTimeout(f, t));
-  later(() => esc_.classList.add('magia'), 1800);
-  later(() => { reinaChispas(esc_); esc_.classList.add('puf'); }, 2900);
-  later(() => { esc_.style.display = 'none'; d.querySelector('.reinaDice').style.display = 'none'; reinaTienda(); }, 4100);
-}
-function reinaChispas(el) {
-  for (let i = 0; i < 40; i++) { const c = document.createElement('span'); c.className = 'reinaChispa'; c.textContent = ['✨', '⭐', '💫', '🔮'][i % 4];
-    c.style.cssText = `left:${40 + Math.random() * 20}%;top:${35 + Math.random() * 30}%;font-size:${14 + Math.random() * 26}px;--x:${(Math.random() - .5) * 600}px;--y:${(Math.random() - .5) * 380}px`; el.appendChild(c); }
+  const v = d.querySelector('video'); v.onended = reinaTienda; v.onerror = reinaTienda;
+  v.play().catch(() => { v.muted = true; v.play().catch(() => { v.controls = true; }); });
 }
 function reinaIcono(t) {
   if (t.grupo === 'Monturas') { const n = { lumina: 'Lumina', umbra: 'Umbra', gargantar: 'Gargantar', qilin: 'Qilin' }[t.id]; return n ? `<img class="reinaIco" src="img/items/${n}_Saddle.png" alt="" onerror="this.outerHTML='<span class=reinaIco>🐉</span>'">` : '<span class="reinaIco">🐉</span>'; }
-  if (t.id.startsWith('cristal')) return `<span class="reinaIco"><span class="reinaGema" style="background:linear-gradient(135deg,#fff,${t.color} 40%,#1a0b33)"></span></span>`;
+  if (t.id.startsWith('cristal') || t.id === 'ambar') return `<span class="reinaIco"><span class="reinaGema" style="background:linear-gradient(135deg,#fff,${t.color} 40%,#1a0b33)"></span></span>`;
   return `<span class="reinaIco">${t.ico}</span>`;
 }
 function reinaTienda() {
   const box = document.querySelector('#reinaPop .reinaTienda'); if (!box) return;
+  const intro = document.querySelector('#reinaPop .reinaIntro'); if (intro) { intro.querySelector('video').pause(); intro.remove(); }
   const L = reinaLista();
-  if (!L.length) { box.innerHTML = '<p style="text-align:center">La Reina está volviendo de sus islas, probá en un ratito.</p>'; return; }
+  if (!L.length) { box.innerHTML = '<p style="text-align:center;margin-top:50px">La Reina está volviendo de sus islas, probá en un ratito.</p>'; return; }
   let n = 0;
-  const grupo = g => `<h3 style="color:#ffd86b;margin:6px 0 0">${g === 'Materiales' ? '💎 Materiales especiales' : '🐉 Monturas de Dragontopia'}</h3><div class="reinaGrid">${L.filter(t => t.grupo === g).map(t => `<button type="button" class="reinaIt" data-id="${esc(t.id)}" style="animation-delay:${(n++ * .08).toFixed(2)}s" onclick="reinaElegir(this)">${reinaIcono(t)}<span class="small" style="line-height:1.15">${esc(t.n)}</span><b class="small" style="color:#ffd86b">${t.pack > 1 ? t.pack + ' x ' : ''}${t.precio} AC</b></button>`).join('')}</div>`;
-  box.innerHTML = `<h2 style="text-align:center;margin:30px 0 6px;color:#ffd86b">👑 El tesoro de la Reina KARITO</h2>
-    <p class="small" style="margin:0 0 10px;text-align:center">Reina de Dragontopia Argento Pro, Diosa de las tierras voladoras y Reina de las domas de dragones. Conoce todos los secretos de las islas: dónde anidan los dragones, qué cristal despierta cada poder y cómo se gana la confianza de una bestia que vuela. En el pueblo la veneran, pero la conocen como <b>la Loca</b>: solo los locos se animan a descubrirla.</p>
-    ${grupo('Materiales')}${grupo('Monturas')}
-    <div class="reinaBarra"><b class="reinaElegido">Tocá lo que quieras comprar</b><label class="small">Paquetes <input class="reinaCant" type="number" min="1" max="20" value="1" style="width:70px" oninput="reinaTotal()"></label><b class="reinaTot"></b><button type="button" class="reina-btn" onclick="reinaComprar()">👑 Comprar</button><span class="small reinaRes" style="flex-basis:100%"></span></div>
-    <p class="small" style="opacity:.7;margin:8px 0 0">Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario.</p>`;
+  const mueble = (g, titulo) => `<div class="reinaMueble"><h3>${titulo}</h3><div class="reinaGrid">${L.filter(t => t.grupo === g).map(t => `<button type="button" class="reinaIt" data-id="${esc(t.id)}" style="animation-delay:${(n++ * .07).toFixed(2)}s" onclick="reinaElegir(this)">${reinaIcono(t)}<span class="small" style="line-height:1.15">${esc(t.n)}</span><b class="small" style="color:#ffd86b">${t.pack > 1 ? t.pack + ' x ' : ''}${t.precio} AC</b></button>`).join('')}</div></div>`;
+  box.innerHTML = `<h2 style="text-align:center;margin:6px 44px 10px;color:#ffd86b">👑 La tienda de la Reina KARITO</h2>
+    <div class="reinaMostrador"><img src="img/reina/reina.webp" alt="La Reina KARITO atrás de su mostrador"><div class="reinaTabla"></div></div>
+    <p style="text-align:center;margin:10px 0"><i>“Tocá lo que te guste, mi bello domador…”</i></p>
+    ${mueble('Materiales', '🏺 Alacena de materiales especiales')}${mueble('Monturas', '🐉 Estantería de monturas de Dragontopia')}
+    <p class="small" style="opacity:.8;margin:8px 0 0;text-align:center">Reina de Dragontopia, Diosa de las tierras voladoras. En el pueblo la veneran, pero la conocen como <b>la Loca</b>: solo los locos se animan a descubrirla.</p>
+    <p class="small" style="opacity:.7;margin:6px 0 0;text-align:center">Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario.</p>`;
 }
-function reinaElegir(el) { document.querySelectorAll('#reinaPop .reinaIt').forEach(b => b.classList.toggle('sel', b === el)); reinaSelId = el.dataset.id; reinaTotal(); }
+function reinaElegir(el) {
+  const t = reinaLista().find(x => x.id === el.dataset.id); if (!t) return;
+  reinaSelId = t.id; document.getElementById('reinaFicha')?.remove();
+  const f = document.createElement('div'); f.id = 'reinaFicha'; f.onclick = e => { if (e.target === f) f.remove(); };
+  f.innerHTML = `<div class="ficha"><button type="button" class="cerrar" style="position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #e8b84b;background:#22103f;color:#fff;cursor:pointer" onclick="document.getElementById('reinaFicha').remove()">✕</button>
+    ${reinaIcono(t)}<h3 style="margin:8px 0;color:#fff">${esc(t.n)}</h3>
+    <p style="margin:0 0 8px">${t.pack > 1 ? 'Paquete de ' + t.pack : 'Por unidad'}: <b style="color:#ffd86b">${t.precio} AC</b></p>
+    <p style="margin:0 0 10px"><label class="small">${t.pack > 1 ? 'Paquetes' : 'Cantidad'} <input class="reinaCant" type="number" min="1" max="20" value="1" style="width:70px" oninput="reinaTotal()"></label></p>
+    <p style="margin:0 0 12px;font-size:20px"><b class="reinaElegido"></b><br><b class="reinaTot" style="color:#ffd86b"></b></p>
+    <button type="button" class="reina-btn" onclick="reinaComprar()">👑 Comprar</button><p class="small reinaRes" style="margin:10px 0 0"></p></div>`;
+  document.getElementById('reinaPop').appendChild(f); reinaTotal();
+}
 function reinaTotal() {
-  const t = reinaLista().find(x => x.id === reinaSelId), box = document.getElementById('reinaPop'); if (!t || !box) return;
+  const t = reinaLista().find(x => x.id === reinaSelId), box = document.getElementById('reinaFicha'); if (!t || !box) return;
   const p = Math.max(1, Math.min(20, Math.floor(+box.querySelector('.reinaCant').value || 1)));
-  box.querySelector('.reinaElegido').textContent = `${p * t.pack} ${t.n}`; box.querySelector('.reinaTot').textContent = (p * t.precio).toLocaleString('es-AR') + ' AC';
+  box.querySelector('.reinaElegido').textContent = `${p * t.pack} x ${t.n}`; box.querySelector('.reinaTot').textContent = (p * t.precio).toLocaleString('es-AR') + ' AC';
 }
 async function reinaComprar() {
-  const box = document.getElementById('reinaPop'); if (!box) return;
+  const box = document.getElementById('reinaFicha'); if (!box) return;
   const out = box.querySelector('.reinaRes'), show = x => out.textContent = x;
   const t = reinaLista().find(x => x.id === reinaSelId); if (!t) { show('Elegí algo primero.'); return; }
   const token = getTok(); if (!token) { show('Primero vinculá tu cuenta (Mi cuenta).'); return; }
