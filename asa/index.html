@@ -5004,7 +5004,7 @@ renderRef();
 loadMe(); setInterval(loadMe, 60000);
 document.addEventListener('click', e => { const a = e.target.closest('.tnav a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
 // si se publico una version nueva de la pagina, se recarga sola (el navegador guarda la vieja hasta 10 min)
-const WEB_VERSION = '202612290330';
+const WEB_VERSION = '202612290400';
 // boton JUGAR (3/12): abre argentopro:// (el programa Entrar a ArgentoPro). Si en 2,5 s la pagina sigue al frente, no esta instalado: ayuda
 function jugarClick() {
   let salio = false; const fue = () => { salio = true; };
@@ -5719,6 +5719,24 @@ function donCp(id,a){try{navigator.clipboard.writeText(a)}catch(e){var t=documen
 .reinaIt:hover{background:rgba(255,216,107,.18)}
 .reinaIco{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:36px;object-fit:contain}
 .reinaGema{width:30px;height:46px;clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%);filter:brightness(1.1)}
+.reinaMueble{perspective:900px}
+.reinaGrid{transform-style:preserve-3d}
+.reinaIt{position:relative;border-bottom:0;background:transparent;transform-style:preserve-3d;transition:transform .15s ease-out;padding-bottom:26px}
+.reinaIt:hover{background:transparent}
+.reinaIt:before{content:'';position:absolute;left:0;right:0;bottom:12px;height:14px;background:linear-gradient(180deg,#d9a066,#9a6433);transform:perspective(60px) rotateX(28deg);transform-origin:bottom}
+.reinaIt:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:10px;background:linear-gradient(180deg,#6b4222,#2e1a0b);box-shadow:0 9px 12px rgba(0,0,0,.6)}
+.reinaBase{position:relative;z-index:1;width:74px;height:74px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(196,91,255,.12) 55%,transparent 72%);animation:rFlota 3.2s ease-in-out infinite}
+.reinaIt .reinaIco{width:66px;height:66px;filter:drop-shadow(0 10px 6px rgba(0,0,0,.65));transition:transform .2s}
+.reinaIt:hover .reinaIco{transform:scale(1.28) translateY(-6px)}
+.reinaIt>span.small,.reinaIt>b{position:relative;z-index:1;text-shadow:0 2px 4px #000}
+.reinaMostrador{perspective:1000px}
+.reinaMostrador img{transition:transform .2s ease-out;box-shadow:0 18px 30px rgba(0,0,0,.6)}
+.reinaTabla{height:26px;transform:perspective(120px) rotateX(35deg);transform-origin:top}
+#reinaFicha .ficha{perspective:700px}
+#reinaFicha .reinaGiro{display:block;animation:rGira 3.5s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 18px 14px rgba(0,0,0,.7))}
+#reinaFicha img.reinaIco{width:140px;height:140px}
+@keyframes rFlota{50%{transform:translateY(-7px)}}
+@keyframes rGira{0%,100%{transform:rotateY(-32deg) translateY(0)}50%{transform:rotateY(32deg) translateY(-8px)}}
 @keyframes rLlega{from{opacity:0;transform:scale(1.12);filter:blur(10px) brightness(2)}to{opacity:1;transform:none;filter:none}}
 @keyframes rAparece{from{opacity:0;transform:scale(0) rotate(-20deg);filter:brightness(3)}to{opacity:1;transform:none;filter:none}}
 </style>
@@ -5737,17 +5755,32 @@ function reinaAbrir() {
   v.play().catch(() => { v.muted = true; v.play().catch(() => { v.controls = true; }); });
 }
 function reinaIcono(t) {
-  if (t.grupo === 'Monturas') { const n = { lumina: 'Lumina', umbra: 'Umbra', gargantar: 'Gargantar', qilin: 'Qilin' }[t.id]; return n ? `<img class="reinaIco" src="img/items/${n}_Saddle.png" alt="" onerror="this.outerHTML='<span class=reinaIco>🐉</span>'">` : '<span class="reinaIco">🐉</span>'; }
-  if (t.id.startsWith('cristal') || t.id === 'ambar') return `<span class="reinaIco"><span class="reinaGema" style="background:linear-gradient(135deg,#fff,${t.color} 40%,#1a0b33)"></span></span>`;
-  return `<span class="reinaIco">${t.ico}</span>`;
+  const emo = '<span class="reinaIco">' + t.ico + '</span>';
+  const img = (src, extra) => `<img class="reinaIco" src="${src}" alt="" style="object-fit:contain;${extra || ''}" onerror="this.outerHTML='<span class=reinaIco>✨</span>'">`;
+  if (t.id === 'ambar' || t.id === 'veneno') return img(`img/reina/${t.id}.webp`);
+  const giro = { cristalvolcan: 35, cristalglaciar: -135, cristalpasto: 140, cristalelectrico: 80, cristalcorrupto: -65, cristalelement: 0 };
+  if (t.id in giro) return img('img/reina/cristal.webp', `filter:hue-rotate(${giro[t.id]}deg) saturate(1.3) drop-shadow(0 10px 6px rgba(0,0,0,.65))`);
+  const silla = { lumina: 'Lumina', umbra: 'Umbra', gargantar: 'Gargantar', qilin: 'Qilin' }[t.id];
+  if (silla) return img(`img/wiki/${silla}_Saddle.png`);
+  if (t.id === 'hydra') return img('img/wiki/Hydra.png');
+  return emo;
 }
+// inclina en 3D lo que esta bajo el dedo o el mouse
+document.addEventListener('pointermove', e => {
+  const pop = document.getElementById('reinaPop'); if (!pop) return;
+  const el = e.target.closest?.('.reinaIt, .reinaMostrador img');
+  pop.querySelectorAll('.reinaIt, .reinaMostrador img').forEach(x => { if (x !== el) x.style.transform = ''; });
+  if (!el) return;
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, g = el.tagName === 'IMG' ? 9 : 24;
+  el.style.transform = `rotateY(${(x * g).toFixed(1)}deg) rotateX(${(-y * g).toFixed(1)}deg)${el.tagName === 'IMG' ? ' scale(1.02)' : ' translateZ(28px)'}`;
+});
 function reinaTienda() {
   const box = document.querySelector('#reinaPop .reinaTienda'); if (!box) return;
   const intro = document.querySelector('#reinaPop .reinaIntro'); if (intro) { intro.querySelector('video').pause(); intro.remove(); }
   const L = reinaLista();
   if (!L.length) { box.innerHTML = '<p style="text-align:center;margin-top:50px">La Reina está volviendo de sus islas, probá en un ratito.</p>'; return; }
   let n = 0;
-  const mueble = (g, titulo) => `<div class="reinaMueble"><h3>${titulo}</h3><div class="reinaGrid">${L.filter(t => t.grupo === g).map(t => `<button type="button" class="reinaIt" data-id="${esc(t.id)}" style="animation-delay:${(n++ * .07).toFixed(2)}s" onclick="reinaElegir(this)">${reinaIcono(t)}<span class="small" style="line-height:1.15">${esc(t.n)}</span><b class="small" style="color:#ffd86b">${t.pack > 1 ? t.pack + ' x ' : ''}${t.precio} AC</b></button>`).join('')}</div></div>`;
+  const mueble = (g, titulo) => `<div class="reinaMueble"><h3>${titulo}</h3><div class="reinaGrid">${L.filter(t => t.grupo === g).map(t => `<button type="button" class="reinaIt" data-id="${esc(t.id)}" style="animation-delay:${(n++ * .07).toFixed(2)}s" onclick="reinaElegir(this)"><span class="reinaBase" style="animation-delay:-${(n * .4).toFixed(1)}s">${reinaIcono(t)}</span><span class="small" style="line-height:1.15">${esc(t.n)}</span><b class="small" style="color:#ffd86b">${t.pack > 1 ? t.pack + ' x ' : ''}${t.precio} AC</b></button>`).join('')}</div></div>`;
   box.innerHTML = `<h2 style="text-align:center;margin:6px 44px 10px;color:#ffd86b">👑 La tienda de la Reina KARITO</h2>
     <div class="reinaMostrador"><img src="img/reina/reina.webp" alt="La Reina KARITO atrás de su mostrador"><div class="reinaTabla"></div></div>
     <p style="text-align:center;margin:10px 0"><i>“Tocá lo que te guste, mi bello domador…”</i></p>
@@ -5760,7 +5793,7 @@ function reinaElegir(el) {
   reinaSelId = t.id; document.getElementById('reinaFicha')?.remove();
   const f = document.createElement('div'); f.id = 'reinaFicha'; f.onclick = e => { if (e.target === f) f.remove(); };
   f.innerHTML = `<div class="ficha"><button type="button" class="cerrar" style="position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #e8b84b;background:#22103f;color:#fff;cursor:pointer" onclick="document.getElementById('reinaFicha').remove()">✕</button>
-    ${reinaIcono(t)}<h3 style="margin:8px 0;color:#fff">${esc(t.n)}</h3>
+    <span class="reinaGiro">${reinaIcono(t)}</span><h3 style="margin:8px 0;color:#fff">${esc(t.n)}</h3>
     <p style="margin:0 0 8px">${t.pack > 1 ? 'Paquete de ' + t.pack : 'Por unidad'}: <b style="color:#ffd86b">${t.precio} AC</b></p>
     <p style="margin:0 0 10px"><label class="small">${t.pack > 1 ? 'Paquetes' : 'Cantidad'} <input class="reinaCant" type="number" min="1" max="20" value="1" style="width:70px" oninput="reinaTotal()"></label></p>
     <p style="margin:0 0 12px;font-size:20px"><b class="reinaElegido"></b><br><b class="reinaTot" style="color:#ffd86b"></b></p>
