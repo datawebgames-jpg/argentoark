@@ -5763,6 +5763,7 @@ function reinaIcono(t) {
   const silla = { lumina: 'Lumina', umbra: 'Umbra', gargantar: 'Gargantar', qilin: 'Qilin' }[t.id];
   if (silla) return img(`img/wiki/${silla}_Saddle.png`);
   if (t.id === 'hydra') return img('img/wiki/Hydra.png');
+  if (t.img) return `<img class="reinaIco" referrerpolicy="no-referrer" src="https://ark.wiki.gg/images/${t.img}.png" alt="" style="object-fit:contain" onerror="this.outerHTML='<span class=reinaIco>${t.ico}</span>'">`;
   return emo;
 }
 // inclina en 3D lo que esta bajo el dedo o el mouse
@@ -5784,7 +5785,7 @@ function reinaTienda() {
   box.innerHTML = `<h2 style="text-align:center;margin:6px 44px 10px;color:#ffd86b">👑 La tienda de la Reina KARITO</h2>
     <div class="reinaMostrador"><img src="img/reina/reina.webp" alt="La Reina KARITO atrás de su mostrador"><div class="reinaTabla"></div></div>
     <p style="text-align:center;margin:10px 0"><i>“Tocá lo que te guste, mi bello domador…”</i></p>
-    ${mueble('Materiales', '🏺 Alacena de materiales especiales')}${mueble('Monturas', '🐉 Estantería de monturas de Dragontopia')}
+    ${mueble('Sorpresas', '🎁 Cofre sorpresa: planos raros, materiales raros... o nada')}${mueble('Navidad', '🎄 Rincón navideño')}${mueble('Materiales', '🏺 Alacena de materiales especiales')}${mueble('Monturas', '🐉 Estantería de monturas de Dragontopia')}
     <p class="small" style="opacity:.8;margin:8px 0 0;text-align:center">Reina de Dragontopia, Diosa de las tierras voladoras. En el pueblo la veneran, pero la conocen como <b>la Loca</b>: solo los locos se animan a descubrirla.</p>
     <p class="small" style="opacity:.7;margin:6px 0 0;text-align:center">Tenés que tener la cuenta vinculada y estar conectado y vivo en el juego: te llega al inventario.</p>`;
 }
@@ -5795,9 +5796,9 @@ function reinaElegir(el) {
   f.innerHTML = `<div class="ficha"><button type="button" class="cerrar" style="position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #e8b84b;background:#22103f;color:#fff;cursor:pointer" onclick="document.getElementById('reinaFicha').remove()">✕</button>
     <span class="reinaGiro">${reinaIcono(t)}</span><h3 style="margin:8px 0;color:#fff">${esc(t.n)}</h3>
     <p style="margin:0 0 8px">${t.pack > 1 ? 'Paquete de ' + t.pack : 'Por unidad'}: <b style="color:#ffd86b">${t.precio} AC</b></p>
-    <p style="margin:0 0 10px"><label class="small">${t.pack > 1 ? 'Paquetes' : 'Cantidad'} <input class="reinaCant" type="number" min="1" max="20" value="1" style="width:70px" oninput="reinaTotal()"></label></p>
+    <p style="margin:0 0 10px"><label class="small">${t.pack > 1 ? 'Paquetes' : 'Cantidad'} <input class="reinaCant" type="number" min="1" max="${t.id === 'cofre' ? 1 : 20}" ${t.id === 'cofre' ? 'readonly' : ''} value="1" style="width:70px" oninput="reinaTotal()"></label></p>
     <p style="margin:0 0 12px;font-size:20px"><b class="reinaElegido"></b><br><b class="reinaTot" style="color:#ffd86b"></b></p>
-    <button type="button" class="reina-btn" onclick="reinaComprar()">👑 Comprar</button><p class="small reinaRes" style="margin:10px 0 0"></p></div>`;
+    <button type="button" class="reina-btn" onclick="reinaComprar()">${t.id === 'cofre' ? '🎁 Comprar y abrir' : '👑 Comprar'}</button><p class="small reinaRes" style="margin:10px 0 0"></p></div>`;
   document.getElementById('reinaPop').appendChild(f); reinaTotal();
 }
 function reinaTotal() {
