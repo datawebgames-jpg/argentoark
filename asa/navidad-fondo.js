@@ -74,6 +74,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <circle cx="86" cy="27" r="1.8" fill="#111"/><path d="M94 48q14-4 22 16" stroke="#d4222a" stroke-width="9" stroke-linecap="round" fill="none"/>
     ${reno(160, false)}${reno(268, false)}${reno(378, true)}</svg>`;
   document.body.appendChild(santa);
+  // (31/12) desde las 00:00 del 2027 ya no pasa el trineo: un ptero argentino lleva el cartel de Feliz 2027
+  const T27 = Date.parse('2027-01-01T00:00:00-03:00');
+  const ano = () => { santa.innerHTML = `<svg viewBox="0 0 480 120">
+    <path d="M306 62Q340 52 372 58" stroke="#ffd76a" stroke-width="3" fill="none"/>
+    <path d="M10 34q20 8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 26 2v52q-13-6-26-2t-40 0-40 0-40 0-40 0-40 0-40 0-40 0z" fill="#74acdf" stroke="#ffd76a" stroke-width="3"/>
+    <path d="M12 54q20 8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 24 1v16q-12-5-24-1t-40 0-40 0-40 0-40 0-40 0-40 0-40 0z" fill="#fff"/>
+    <text x="158" y="71" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="30" fill="#0b2a55">¡FELIZ 2027!</text>
+    <path d="M404 58L372 6q34 4 58 40z" fill="#c9763a"/><path d="M412 64L384 112q34-8 52-44z" fill="#a85c28"/>
+    <ellipse cx="412" cy="60" rx="36" ry="13" fill="#d98a45"/><path d="M438 56l18-12 22 8-24 3-4 8z" fill="#d98a45"/>
+    <path d="M454 45l-20-18 28 14z" fill="#b3161d"/><circle cx="456" cy="50" r="2.4" fill="#111"/><path d="M378 62l-22-4 20 12z" fill="#a85c28"/></svg>`; };
+  if (Date.now() >= T27) ano(); else setTimeout(ano, T27 - Date.now());
   let chispas = null;
   function pasar() {
     santa.classList.remove('pasa'); void santa.offsetWidth; santa.classList.add('pasa');

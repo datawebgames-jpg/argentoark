@@ -1656,7 +1656,8 @@ nav.topbar .logo{margin-right:auto}
   <span class="small">Chat del juego: <code>/votar &lt;mapa&gt;</code> para votar · <code>/votos</code> · <code>/ayuda</code> todos los comandos para ver cómo viene la votación</span>
 </div></footer>
 
-<script src="navidad-fondo.js"></script>
+<script src="navidad-fondo.js?v=2027"></script>
+<script src="anionuevo.js"></script>
 <script src="dinos.js"></script>
 <script src="dinos-asa.js"></script>
 <script src="ropa-asa.js"></script>
@@ -5586,7 +5587,7 @@ async function impTodos() {
 // (17/12) video de bienvenida: la primera vez que alguien entra a la pagina, lo manda a Navidad
 (function () {
   let visto = false; try { visto = !!localStorage.getItem('asa_video_navidad'); } catch { }
-  if (visto) return;
+  if (visto || Date.now() >= Date.parse('2026-12-31T23:55:00-03:00')) return; // desde Anio Nuevo no va mas el video
   const marcar = () => { try { localStorage.setItem('asa_video_navidad', '1'); } catch { } };
   setTimeout(() => {
     const m = document.createElement('div');
