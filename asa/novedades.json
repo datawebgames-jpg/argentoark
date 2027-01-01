@@ -1,5 +1,34 @@
 [
  {
+  "fecha": "2027-01-01",
+  "titulo": "🎆 ¡Feliz 2027! Astraeos, regalos del DIOS ARGENTO y esclavos más vivos",
+  "nuevo": [
+   "🎁 Regalo de Año Nuevo: con tu cuenta vinculada y conectado al juego, tocá «Regalo 2027» en la página (solo hoy, hasta las 23:59).",
+   "🗺️ Astraeos está en el lugar de Valguero hasta el lunes 4/1.",
+   "🎅 El DIOS ARGENTO anda dejando regalitos por el mundo: si sale el cartel, ¡mové los cachetes!",
+   "🧑‍🌾 Esclavo en la huerta (/nombre huerta): junta los frutos en la heladera, pone fertilizante y semillas distintas, y avisa lo que falta.",
+   "🍖 Esclavo cuidador (/nombre cuidar): alimenta a bebés, juveniles y adolescentes, y mantiene con carne y frutas a las maeguanas.",
+   "📣 Cuando entra alguien de la tribu, los esclavos dan el parte: carne, frutas, huevos fertilizados y dinos muertos.",
+   "🐣 Si nace un bebé, el esclavo avisa: escribí /si para darle tribu.",
+   "😤 Si le das dos órdenes seguidas a un esclavo, se queja de su amo delante de todos."
+  ],
+  "arreglado": [
+   "🧑‍🌾 Los esclavos se desregistraban al mezclarse los mapas. Escribí /nombre veni una vez en tu base.",
+   "💬 La pregunta de tribu que en Xbox salía en puntos ahora es corta.",
+   "📖 Nueva guía paso a paso para entrar desde Steam (ingresar.html)."
+  ]
+ },
+ {
+  "fecha": "2026-12-31",
+  "titulo": "🎄 Cofre sorpresa en la tienda de la Reina KARITO",
+  "nuevo": [
+   "🌿 Muérdago: 10 x 100 AC.",
+   "⚫ Carbón de Papá Noel: 10 x 100 AC.",
+   "🧰 Cofre sorpresa: 500 AC. Se abre al comprarlo y puede traer un plano raro, materiales raros… o nada."
+  ],
+  "arreglado": []
+ },
+ {
   "fecha": "2026-12-29",
   "titulo": "👑 ¡Llegó la Reina KARITO de Dragontopia!",
   "nuevo": [
