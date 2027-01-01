@@ -503,7 +503,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 .tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:12px 8px;border-radius:16px;text-decoration:none;color:#fff;font:600 15px Inter;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .12s,filter .12s;border:1px solid rgba(255,255,255,.12)}
 .tile:hover{transform:translateY(-3px);filter:brightness(1.12)}
-.tile i{font-style:normal;font-size:34px;line-height:1}
+.tile i{font-style:normal;font-size:34px;line-height:1}.tile i img{width:56px;height:56px;object-fit:contain;background:rgba(255,255,255,.9);border-radius:50%;padding:6px;box-sizing:border-box;box-shadow:0 3px 8px #0007}
 .tile.t1{background:linear-gradient(135deg,#e0569b,#b03a78)}.tile.t2{background:linear-gradient(135deg,#1f7bff,#5a3bff)}.tile.t3{background:linear-gradient(135deg,#ff8a1f,#e23b3b)}
 .tile.t4{background:linear-gradient(135deg,#1fa86a,#157a52)}.tile.t5{background:linear-gradient(135deg,#7b3bff,#4a2399)}.tile.t6{background:linear-gradient(135deg,#3a4a5a,#222c36)}
 .bbar{display:none}
@@ -516,7 +516,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
  body{padding-bottom:78px}
  .don-flot{bottom:84px}
  .tiles{grid-template-columns:repeat(3,1fr)}
- .tile{min-height:92px;font-size:13px}.tile i{font-size:30px}
+ .tile{min-height:92px;font-size:13px}.tile i{font-size:30px}.tile i img{width:48px;height:48px}
 }
 </style>
 </head>
@@ -534,6 +534,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 </nav>
 
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
+  <div id="regBox" class="card" style="margin:0 0 14px;border:2px solid #f1c40f;background:linear-gradient(160deg,rgba(241,196,15,.14),rgba(0,0,0,.25))"><p class="mut">Cargando...</p></div>
   <div id="encBox" class="card" style="margin:0 0 14px;border:2px solid #e84393;background:linear-gradient(160deg,rgba(232,67,147,.16),rgba(0,0,0,.2))"><p class="mut">Cargando la encuesta...</p></div>
   <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
   <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
@@ -548,26 +549,32 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <div class="fame" id="fameBig"><div class="card mut">Cargando campeones...</div></div>
   <div class="fame" id="fameSmall" style="margin-top:12px"></div>
   <h2 class="sec">📲 ¿Qué querés hacer?</h2>
+  <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:0 0 16px">
+    <div class="card" style="border-color:#f1c40f"><h3 style="margin:0 0 8px;font-size:20px"><img src="img/wiki/Rex_Saddle.png" alt="" style="width:34px;vertical-align:middle"> Cómo empezar en 3 pasos</h3>
+      <ol class="small" style="margin:0;padding-left:20px;line-height:1.7"><li><b>Pedí tu número</b> en esta página (arriba).</li><li><b>Entrá al juego</b> y buscá el server <i>ArgentoPro ARK x5</i>.</li><li>Escribí <code>/entrar tu-número</code> en el chat y <b>¡a jugar!</b></li></ol></div>
+    <div class="card" style="border-color:#5865f2;display:flex;gap:12px;align-items:center"><a href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><img src="img/qr-discord.png" alt="QR del Discord" style="width:110px;height:110px;border-radius:8px;background:#fff;padding:4px"></a>
+      <div><h3 style="margin:0 0 4px;font-size:19px">📱 Escaneá y entrá al Discord</h3><div class="small mut">Abrí la cámara del celular, apuntá al código y tocá el link. Sin escribir nada.</div></div></div>
+  </div>
   <div class="tiles">
-    <a class="tile t1" href="#mercado"><i>🛒</i>Tienda</a>
-    <a class="tile t2" href="#cuenta"><i>👤</i>Mi cuenta</a>
-    <a class="tile t1" href="#donar"><i>💝</i>Comprar AC / ACT</a>
-    <a class="tile t3" href="#misdinos"><i>🦖</i>Mis dinos</a>
-    <a class="tile t3" href="#buscadino"><i>📍</i>Buscar dinos</a>
-    <a class="tile t4" href="#jugadores"><i>🏆</i>Ranking</a>
-    <a class="tile t4" href="#eventos"><i>🎉</i>Eventos</a>
-    <a class="tile t5" href="#jefes"><i>🐉</i>Jefes</a>
-    <a class="tile t5" href="#dinos"><i>📖</i>Guía de tameo</a>
-    <a class="tile t2" href="#mapas"><i>🗺️</i>Mapas</a>
-    <a class="tile t3" href="#juegos"><i>🎲</i>Juegos</a>
-    <a class="tile t4" href="#party"><i>🤝</i>Party</a>
-    <a class="tile t6" href="#bases"><i>🏚️</i>Bases</a>
-    <a class="tile t6" href="#pueblo"><i>🏘️</i>El Pueblo</a>
-    <a class="tile t1" href="#casamientos"><i>💍</i>Casamientos</a>
-    <a class="tile t2" href="#novedades"><i>📰</i>Novedades</a>
-    <a class="tile t6" href="historia.html"><i>📚</i>Historia</a>
-    <a class="tile t5" href="#info"><i>📜</i>Reglas (PvE)</a>
-    <a class="tile t2" href="#entrar"><i>🎮</i>Cómo entrar</a>
+    <a class="tile t1" href="#mercado"><i><img src="img/wiki/Black_Pearl.png" alt=""></i>Tienda</a>
+    <a class="tile t2" href="#cuenta"><i><img src="img/wiki/Dossier_Rex.png" alt=""></i>Mi cuenta</a>
+    <a class="tile t1" href="#donar"><i><img src="img/wiki/Silica_Pearls.png" alt=""></i>Comprar AC / ACT</a>
+    <a class="tile t3" href="#misdinos"><i><img src="img/wiki/Cryopod.png" alt=""></i>Mis dinos</a>
+    <a class="tile t3" href="#buscadino"><i><img src="img/wiki/GPS.png" alt=""></i>Buscar dinos</a>
+    <a class="tile t4" href="#jugadores"><i><img src="img/wiki/Rex.png" alt=""></i>Ranking</a>
+    <a class="tile t4" href="#eventos"><i><img src="img/wiki/Griffin.png" alt=""></i>Eventos</a>
+    <a class="tile t5" href="#jefes"><i><img src="img/wiki/Wyvern.png" alt=""></i>Jefes</a>
+    <a class="tile t5" href="#dinos"><i><img src="img/wiki/Narcotic.png" alt=""></i>Guía de tameo</a>
+    <a class="tile t2" href="#mapas"><i><img src="img/wiki/The_Island_Map.jpg" alt="" style="border-radius:8px"></i>Mapas</a>
+    <a class="tile t3" href="#juegos"><i><img src="img/wiki/Bola.png" alt=""></i>Juegos</a>
+    <a class="tile t4" href="#party"><i><img src="img/wiki/Transponder_Tracker.png" alt=""></i>Party</a>
+    <a class="tile t6" href="#bases"><i><img src="img/wiki/Industrial_Cooker.png" alt=""></i>Bases</a>
+    <a class="tile t6" href="#pueblo"><i><img src="img/wiki/Dodo.png" alt=""></i>El Pueblo</a>
+    <a class="tile t1" href="#casamientos"><i><img src="img/wiki/Giant_Bee.png" alt=""></i>Casamientos</a>
+    <a class="tile t2" href="#novedades"><i><img src="img/wiki/Compy.png" alt=""></i>Novedades</a>
+    <a class="tile t6" href="historia.html"><i><img src="img/wiki/Argentavis.png" alt=""></i>Historia</a>
+    <a class="tile t5" href="#info"><i><img src="img/wiki/Sword.png" alt=""></i>Reglas (PvE)</a>
+    <a class="tile t2" href="#entrar"><i><img src="img/wiki/Rex_Saddle.png" alt=""></i>Cómo entrar</a>
     <a class="tile" style="background:#5865f2" href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><i>💬</i>Discord</a>
     <a class="tile" style="background:linear-gradient(135deg,#2ecc71,#1b8a4a)" href="votar.html" target="_blank" rel="noopener"><i>🗳️</i>Votá el server</a>
   </div>
@@ -4064,6 +4071,27 @@ function encInvitar() {
   if (navigator.share) navigator.share({ text: t }).catch(() => { }); else { navigator.clipboard && navigator.clipboard.writeText(t); alert('Link copiado. Pasáselo a tus amigos.'); }
 }
 setInterval(encRender, 4000); setTimeout(encRender, 1500);
+</script>
+<script>
+// 22/12: registro para poder jugar. Cada jugador pide su numero en la pagina y en el juego escribe /entrar <numero>.
+function regRender() {
+  const box = document.getElementById('regBox'); if (!box) return;
+  const R = (typeof lastData !== 'undefined' && lastData && lastData.registro) || { activo: false, total: 0 }, num = localStorage.getItem('regNum'), nom = localStorage.getItem('regNom') || '';
+  const tot = `<div class="small mut" style="margin-top:8px">🎟️ Ya hay <b>${R.total}</b> jugadores registrados.</div>`;
+  box.innerHTML = `<h2 style="margin:0 0 6px;font-size:25px">🎫 Tu número para jugar en ArgentoPro</h2>
+    <p style="margin:0 0 8px">${R.activo ? '<b>Para entrar al server necesitás tu número personal.</b> Sin número no se puede jugar.' : '<b>El server va a abrir de nuevo desde cero.</b> Pedí tu número ahora: sin número no vas a poder jugar.'} Conocer la página es parte del juego: acá están la tienda, los eventos, los rankings y tu cuenta.</p>`
+    + (num ? `<div style="text-align:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:2px dashed #f1c40f;margin:8px 0"><div class="small mut">Tu número${nom ? ' (' + esc(nom) + ')' : ''}</div><div style="font:700 44px Oswald;letter-spacing:6px;color:#f1c40f">${esc(num)}</div></div>
+      <ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Anotá tu número (queda guardado en este navegador).</li><li>Entrá al juego y al server de ArgentoPro.</li><li>Escribí en el chat: <code>/entrar ${esc(num)}</code></li></ol>`
+      : `<input class="inp" id="regNombre" placeholder="Tu nombre de jugador (el de Steam)" value="${esc(nom)}" style="width:100%;margin:6px 0;padding:12px;font-size:16px">
+      <button class="btn" onclick="regPedir()" style="width:100%;font-size:20px;padding:14px;background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000">🎫 Quiero mi número</button><p id="regMsg" class="small" style="margin:8px 0 0;color:#ffb86b"></p>`) + tot;
+}
+async function regPedir() {
+  const nombre = (document.getElementById('regNombre') || {}).value || '', m = document.getElementById('regMsg'); m.textContent = 'Pidiendo tu número...';
+  let r; try { r = await post('registro', { name: nombre }); } catch { r = { error: 'No se pudo conectar, probá de nuevo.' }; }
+  if (r.error) { m.textContent = r.error; return; }
+  localStorage.setItem('regNum', r.numero); localStorage.setItem('regNom', r.nombre); regRender();
+}
+setInterval(() => { const e = document.activeElement; if (!(e && e.id === 'regNombre')) regRender(); }, 4000); setTimeout(regRender, 1200);
 </script>
 </body>
 </html>
