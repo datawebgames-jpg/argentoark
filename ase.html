@@ -486,6 +486,37 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 
 /* ===== inicio tipo app ===== */
 .home{padding:22px 0 30px}
+.hero2{position:relative;border-radius:22px;overflow:hidden;margin:0 0 18px;min-height:540px;display:flex;align-items:flex-end;box-shadow:0 20px 60px #000a;border:1px solid rgba(255,255,255,.12)}
+.hero2-bg{position:absolute;inset:0;background:url(img/portada.webp) center/cover;transform:scale(1.04);animation:heroZoom 24s ease-in-out infinite alternate}
+.hero2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,10,.35) 0%,rgba(6,8,10,.15) 35%,rgba(6,8,10,.88) 100%)}
+@keyframes heroZoom{to{transform:scale(1.12)}}
+.hero2-in{position:relative;z-index:2;padding:34px 30px 26px;max-width:860px}
+.hero2 .kick{font:700 13px Inter;letter-spacing:3px;color:#f1c40f;margin-bottom:10px;text-shadow:0 2px 6px #000}
+.hero2 h1{font-family:Oswald;font-size:clamp(38px,8vw,84px);line-height:.98;margin:0 0 14px;color:#fff;text-shadow:0 4px 24px #000}
+.hero2 h1 span{background:linear-gradient(90deg,#ffb347,#ff5e3a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.hero2 p{font-size:clamp(16px,2.4vw,21px);line-height:1.45;color:#f0e9dc;margin:0 0 18px;max-width:680px;text-shadow:0 2px 8px #000}
+.hero2 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.hero2 .cta a{padding:14px 22px;border-radius:12px;font:700 17px Inter;text-decoration:none;color:#fff;box-shadow:0 6px 20px #0008;transition:transform .15s}
+.hero2 .cta a:hover{transform:translateY(-2px)}
+.hero2 .b1{background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000!important}.hero2 .b2{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);backdrop-filter:blur(4px)}.hero2 .b3{background:#5865f2}
+.hero2 .chips{margin:0}
+.etp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:0 0 22px}
+.etp .e{position:relative;border-radius:18px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid rgba(255,255,255,.15);background:#0b0d0c}
+.etp .e .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.etp .e.bloq .bg{filter:grayscale(.7) blur(1px);opacity:.35}
+.etp .e:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.9) 75%)}
+.etp .e .in{position:relative;z-index:2;padding:18px}
+.etp .num{font:700 13px Inter;letter-spacing:2px;color:#f1c40f}.etp h3{font:700 30px Oswald;margin:2px 0 6px;color:#fff}
+.etp .est{display:inline-block;padding:3px 10px;border-radius:99px;font:700 12px Inter;margin-bottom:8px}
+.etp .est.on{background:#2ecc71;color:#06230f}.etp .est.lock{background:#555;color:#eee}.etp .est.sec{background:#8e44ad;color:#fff}
+.etp .bar{height:12px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 0 8px}.etp .bar i{display:block;height:100%;background:linear-gradient(90deg,#f1c40f,#2ecc71)}
+.etp .hitos{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.etp .hitos span{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.1);font-size:12px}
+.etp .hitos span.ok{background:rgba(46,204,113,.3)}.etp .hitos img{width:18px;height:18px;object-fit:contain;background:#fff;border-radius:50%}
+.etp .req{font-size:14px;line-height:1.6;color:#e7e1d4}
+.como{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0 0 22px}
+.como .c{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.como .c img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;margin-bottom:6px}.como .c b{display:block;font:700 19px Oswald;margin-bottom:4px}.como .c span{font-size:14px;color:#d8d2c4}
+@media(max-width:700px){.hero2{min-height:460px}.hero2-in{padding:22px 16px 18px}}
+
 .homehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .homehead h1{font-size:clamp(30px,6vw,52px);line-height:1}.homehead h1 span{color:var(--acc)}
 .home h2.sec{font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
@@ -534,10 +565,16 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 </nav>
 
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
+  <div class="hero2"><div class="hero2-bg"></div><div class="hero2-in">
+    <div class="kick">ARK: SURVIVAL EVOLVED · SERVER ARGENTINO · PVE</div>
+    <h1>UN MUNDO NUEVO.<br><span>UN SOLO COMIENZO.</span></h1>
+    <p>ArgentoPro vuelve <b>desde cero</b>. Conquistá La Isla junto a tu tribu, desbloqueá Fjordur entre todos y escribí tu nombre en la historia del server.</p>
+    <div class="cta"><a class="b1" href="javascript:void 0" onclick="irA1('regBox')">🎫 Conseguí tu número</a><a class="b2" href="javascript:void 0" onclick="irA1('etapasBox')">🗺️ Las etapas</a><a class="b3" href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener">💬 Discord</a></div>
+    <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
+  </div></div>
+  <div id="etapasBox"></div>
   <div id="regBox" class="card" style="margin:0 0 14px;border:2px solid #f1c40f;background:linear-gradient(160deg,rgba(241,196,15,.14),rgba(0,0,0,.25))"><p class="mut">Cargando...</p></div>
-  <div id="encBox" class="card" style="margin:0 0 14px;border:2px solid #e84393;background:linear-gradient(160deg,rgba(232,67,147,.16),rgba(0,0,0,.2))"><p class="mut">Cargando la encuesta...</p></div>
-  <div class="homehead"><h1>ARGENTOPRO <span>ARK x5</span></h1></div>
-  <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
+  <div id="encBox" class="card" style="display:none;margin:0 0 14px;border:2px solid #e84393;background:linear-gradient(160deg,rgba(232,67,147,.16),rgba(0,0,0,.2))"><p class="mut">Cargando la encuesta...</p></div>
   <div style="margin:10px 0"><a class="btn" href="javascript:void 0" onclick="abrirRend()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-size:20px;padding:14px 26px;font-weight:800">⚡ Rendimiento</a></div>
   <div id="diarioBox" class="card" style="margin:10px 0;display:none"></div>
   <div class="card" style="margin:12px 0;border-color:#f1c40f;text-align:center;display:none">
@@ -1306,7 +1343,7 @@ async function live() {
   const on = d.maps.filter(m => m.online).length, pl = d.maps.reduce((a, m) => a + m.players, 0);
   $('liveChips').innerHTML = `<span class="chip"><span class="dot ${on ? 'on' : ''}"></span><b>${on}/${d.maps.length}</b> mapas online</span>
     <span class="chip"><b>${pl}</b> jugadores conectados</span>
-    <span class="chip">Mapa rotativo: <b>${esc(d.rotation.active)}</b></span>${d.pvp ? `<span class="chip" style="${d.pvp.now.pvp ? 'border-color:#e45b4b;color:#ff8a7a' : ''}">${d.pvp.now.siege ? '⚔️ PVP + ASEDIOS' : d.pvp.now.pvp ? '⚔️ PVP ACTIVO' : '🕊️ PVE (paz)'}</span>` : ''}`;
+    ${d.pvp ? `<span class="chip" style="${d.pvp.now.pvp ? 'border-color:#e45b4b;color:#ff8a7a' : ''}">${d.pvp.now.siege ? '⚔️ PVP + ASEDIOS' : d.pvp.now.pvp ? '⚔️ PVP ACTIVO' : '🕊️ PVE (paz)'}</span>` : ''}`;
   $('mapCards').innerHTML = d.maps.map(m => `<div class="card map">
     <h3><span><span class="dot ${m.online ? 'on' : ''}"></span>${esc(m.name)}</span><span class="tag">${m.rotating ? 'Rotativo' : 'Fijo'}</span></h3>
     <p class="mut small" style="margin:8px 0">${m.online ? 'Online' : 'Offline'} · ${m.players}/${m.maxPlayers} jugadores</p>
@@ -4092,6 +4129,36 @@ async function regPedir() {
   localStorage.setItem('regNum', r.numero); localStorage.setItem('regNom', r.nombre); regRender();
 }
 setInterval(() => { const e = document.activeElement; if (!(e && e.id === 'regNombre')) regRender(); }, 4000); setTimeout(regRender, 1200);
+</script>
+<script>
+// 22/12: portada nueva + etapas del server (etapas.js del panel)
+function irA1(id) { const e = document.getElementById(id); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+function etapasRender() {
+  const box = document.getElementById('etapasBox'); if (!box) return;
+  const E = (typeof lastData !== 'undefined' && lastData && lastData.etapas) || { meta: 30, jugadores: 0, inscriptos: 0, hitos: [], conquista: 0, totalHitos: 8, fjordur: false };
+  const pj = Math.min(100, E.jugadores / E.meta * 100), pc = E.totalHitos ? E.conquista / E.totalHitos * 100 : 0;
+  const ok = (c, t) => `<div>${c ? '✅' : '⬜'} ${t}</div>`;
+  box.innerHTML = `<h2 class="sec" style="margin-top:6px">🗺️ El camino: etapas del server</h2>
+  <div class="etp">
+    <div class="e"><div class="bg" style="background-image:url(img/wiki/The_Island_Map.jpg)"></div><div class="in"><div class="num">ETAPA 1</div><h3>La Isla</h3><span class="est on">PVE · ${E.etapa >= 1 ? 'ABRE PRONTO' : ''}</span>
+      <div class="req">Construí tu tribu y tu base, y <b>conquistá todo el mapa</b> entre todos.</div>
+      <div class="small" style="margin-top:8px">🧑‍🤝‍🧑 Jugadores: <b>${E.jugadores}</b> de ${E.meta} (${E.inscriptos} inscriptos)</div><div class="bar"><i style="width:${pj}%"></i></div>
+      <div class="small">🏴 Conquista de La Isla: <b>${E.conquista}</b> de ${E.totalHitos}</div><div class="bar"><i style="width:${pc}%"></i></div>
+      <div class="hitos">${E.hitos.map(h => `<span class="${h.hecho ? 'ok' : ''}"><img src="img/wiki/${h.ico}.png" alt="">${h.hecho ? '✔ ' : ''}${esc(h.n)}</span>`).join('')}</div></div></div>
+    <div class="e bloq"><div class="bg" style="background-image:url(img/wiki/Fjordur_Map.jpg)"></div><div class="in"><div class="num">ETAPA 2</div><h3>Fjordur</h3><span class="est ${E.fjordur ? 'on' : 'lock'}">${E.fjordur ? '🔓 DESBLOQUEADA' : '🔒 BLOQUEADA'}</span>
+      <div class="req">Nieve, fuego y portales nórdicos. Se abre <b>cuando entre todos cumplan:</b>
+        ${ok(E.jugadores >= E.meta, `Juntar ${E.meta} jugadores en el server`)}${ok(E.conquista >= E.totalHitos && E.totalHitos > 0, 'Conquistar toda La Isla')}</div></div></div>
+    <div class="e bloq"><div class="bg" style="background-image:url(img/wiki/Lost_Island_Map.jpg)"></div><div class="in"><div class="num">ETAPA 3</div><h3>???</h3><span class="est sec">🔮 SECRETO</span>
+      <div class="req">Algo grande viene después de Fjordur. Solo los que lleguen hasta ahí lo van a descubrir.</div></div></div>
+  </div>
+  <div class="como">
+    <div class="c"><img src="img/wiki/Industrial_Cooker.png" alt=""><b>Tu tribu, tu base</b><span>Es PvE: nadie te rompe la base. Armá tu tribu, construí y domá en paz.</span></div>
+    <div class="c"><img src="img/wiki/Griffin.png" alt=""><b>Misiones únicas</b><span>Eventos especiales del server que enfrentan a las tribus por premios que no se consiguen de otra forma.</span></div>
+    <div class="c"><img src="img/wiki/Wyvern.png" alt=""><b>Conquistá el mapa</b><span>Jefes, obeliscos y artefactos: todo cuenta para desbloquear la siguiente etapa.</span></div>
+    <div class="c"><img src="img/wiki/Dossier_Rex.png" alt=""><b>Solo con tu número</b><span>Para jugar tenés que registrarte en esta página. Conocerla es parte del juego.</span></div>
+  </div>`;
+}
+setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
 </script>
 </body>
 </html>
