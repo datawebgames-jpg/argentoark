@@ -1,6 +1,17 @@
 [
  {
   "fecha": "2027-01-01",
+  "titulo": "📘 ¿No te aparece el server en Steam? Mirá la guía",
+  "nuevo": [
+   "1️⃣ En ARK tocá Join Game y elegí Unofficial.",
+   "2️⃣ Tildá «Show Player Servers». ¡Es el paso que falta siempre!",
+   "3️⃣ Buscá ArgentoPro y entrá al mapa.",
+   "📘 Paso a paso completo: datawebgames-jpg.github.io/argentoark/asa/ingresar.html"
+  ],
+  "arreglado": []
+ },
+ {
+  "fecha": "2027-01-01",
   "titulo": "🎆 ¡Feliz 2027! Astraeos, regalos del DIOS ARGENTO y esclavos más vivos",
   "nuevo": [
    "🎁 Regalo de Año Nuevo: con tu cuenta vinculada y conectado al juego, tocá «Regalo 2027» en la página (solo hoy, hasta las 23:59).",
@@ -14,8 +25,7 @@
   ],
   "arreglado": [
    "🧑‍🌾 Los esclavos se desregistraban al mezclarse los mapas. Escribí /nombre veni una vez en tu base.",
-   "💬 La pregunta de tribu que en Xbox salía en puntos ahora es corta.",
-   "📖 Nueva guía paso a paso para entrar desde Steam (ingresar.html)."
+   "💬 La pregunta de tribu que en Xbox salía en puntos ahora es corta."
   ]
  },
  {
