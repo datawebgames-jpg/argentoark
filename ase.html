@@ -4142,12 +4142,12 @@ function etapasRender() {
   <div class="etp">
     <div class="e"><div class="bg" style="background-image:url(img/wiki/The_Island_Map.jpg)"></div><div class="in"><div class="num">ETAPA 1</div><h3>La Isla</h3><span class="est on">PVE · ${E.etapa >= 1 ? 'ABRE PRONTO' : ''}</span>
       <div class="req">Construí tu tribu y tu base, y <b>conquistá todo el mapa</b> entre todos.</div>
-      <div class="small" style="margin-top:8px">🧑‍🤝‍🧑 Jugadores: <b>${E.jugadores}</b> de ${E.meta} (${E.inscriptos} inscriptos)</div><div class="bar"><i style="width:${pj}%"></i></div>
+      <div class="small" style="margin-top:8px">🧑‍🤝‍🧑 Jugadores vinculados: <b>${E.jugadores}</b> de ${E.meta}</div><div class="bar"><i style="width:${pj}%"></i></div>
       <div class="small">🏴 Conquista de La Isla: <b>${E.conquista}</b> de ${E.totalHitos}</div><div class="bar"><i style="width:${pc}%"></i></div>
       <div class="hitos">${E.hitos.map(h => `<span class="${h.hecho ? 'ok' : ''}"><img src="img/wiki/${h.ico}.png" alt="">${h.hecho ? '✔ ' : ''}${esc(h.n)}</span>`).join('')}</div></div></div>
     <div class="e bloq"><div class="bg" style="background-image:url(img/wiki/Fjordur_Map.jpg)"></div><div class="in"><div class="num">ETAPA 2</div><h3>Fjordur</h3><span class="est ${E.fjordur ? 'on' : 'lock'}">${E.fjordur ? '🔓 DESBLOQUEADA' : '🔒 BLOQUEADA'}</span>
       <div class="req">Nieve, fuego y portales nórdicos. Se abre <b>cuando entre todos cumplan:</b>
-        ${ok(E.jugadores >= E.meta, `Juntar ${E.meta} jugadores en el server`)}${ok(E.conquista >= E.totalHitos && E.totalHitos > 0, 'Conquistar toda La Isla')}</div></div></div>
+        ${ok(E.jugadores >= E.meta, `Juntar ${E.meta} jugadores vinculados`)}${ok(E.conquista >= E.totalHitos && E.totalHitos > 0, 'Conquistar toda La Isla')}</div></div></div>
     <div class="e bloq"><div class="bg" style="background-image:url(img/wiki/Lost_Island_Map.jpg)"></div><div class="in"><div class="num">ETAPA 3</div><h3>???</h3><span class="est sec">🔮 SECRETO</span>
       <div class="req">Algo grande viene después de Fjordur. Solo los que lleguen hasta ahí lo van a descubrir.</div></div></div>
   </div>
