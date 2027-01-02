@@ -486,6 +486,21 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 
 /* ===== inicio tipo app ===== */
 .home{padding:22px 0 30px}
+/* ===== panel lateral estilo ASA (22/12) ===== */
+:root{--sidew:232px;--toph:54px}
+.topbar{position:sticky;top:0;z-index:30;height:var(--toph);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 16px;background:rgba(8,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .logo{font-family:Oswald;font-size:22px;margin-right:auto;white-space:nowrap}.topbar .logo b{color:var(--acc)}
+.tb-btn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tb-btn.acc{background:var(--acc);color:#1b1200;border-color:var(--acc)}.tb-menu{display:none}
+.side{position:fixed;top:var(--toph);left:0;bottom:0;width:var(--sidew);z-index:25;overflow-y:auto;background:rgba(10,12,11,.96);border-right:1px solid var(--line);padding:10px 10px 30px;box-sizing:border-box}
+.side .sg{font:700 11px Inter,sans-serif;letter-spacing:.09em;color:var(--mut);text-transform:uppercase;margin:14px 8px 4px}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:14.5px}
+.side a:hover{background:rgba(255,255,255,.07)}.side a.on{background:var(--acc);color:#1b1200;font-weight:700}.side a .ic{width:22px;text-align:center;font-size:17px}
+.side-fondo{display:none;position:fixed;inset:0;z-index:24;background:rgba(0,0,0,.55)}
+@media(min-width:981px){body{padding-left:var(--sidew)}}
+@media(max-width:980px){.tb-menu{display:inline-block}.side{transform:translateX(-105%);transition:transform .2s;width:min(300px,86vw);box-shadow:0 0 40px rgba(0,0,0,.7)}body.menu-open .side{transform:none}body.menu-open .side-fondo{display:block}.tb-don{display:none}}
+.bbar{display:none!important}body.menu-open .don-flot{display:none!important}
+
 .hero2{position:relative;border-radius:22px;overflow:hidden;margin:0 0 18px;min-height:540px;display:flex;align-items:flex-end;box-shadow:0 20px 60px #000a;border:1px solid rgba(255,255,255,.12)}
 .hero2-bg{position:absolute;inset:0;background:url(img/portada.webp) center/cover;transform:scale(1.04);animation:heroZoom 24s ease-in-out infinite alternate}
 .hero2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,10,.35) 0%,rgba(6,8,10,.15) 35%,rgba(6,8,10,.88) 100%)}
@@ -554,15 +569,43 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
 <body>
 <div class="bgimg"></div>
 <a class="don-flot" href="#donar">💝 Donar · Comprar AC / ACT</a>
-<nav>
+<header class="topbar">
+  <button class="tb-btn tb-menu" onclick="document.body.classList.toggle('menu-open')" aria-label="Menú">☰</button>
   <div class="logo"><b>ARGENTO</b>PRO</div>
-  <a href="#inicio" data-t="inicio">🏠 Inicio</a>
-  <a href="#donar" class="nav-don">💝 Donar · AC · ACT</a><a href="#novedades" data-t="novedades">📰 Novedades</a><a href="historia.html" class="nav-hist">📚 Historia</a><a href="#mapas" data-t="mapas">🗺️ Mapas</a><a href="#guia" data-t="guia">📖 Guía</a><a href="#eventos" data-t="eventos">🎉 Eventos</a><a href="#cuenta" data-t="cuenta">👤 Mi cuenta</a><a href="#jefes" data-t="jefes">🐉 Jefes</a><a href="#pueblo" data-t="pueblo">🏘️ El Pueblo</a><a href="#casamientos" data-t="casamientos">💍 Casamientos</a><a href="#juegos" data-t="juegos">🎲 Juegos</a><a href="#party" data-t="party">🤝 Party</a><a href="#bases" data-t="bases">🏚️ Bases</a><a href="#buscadino" data-t="buscadino">📍 Buscar dinos</a><a href="#misdinos" data-t="misdinos">🦖 Mis dinos</a><a href="#mercado" data-t="mercado">🛒 Tienda</a><a href="#jugadores" data-t="jugadores">🏆 Jugadores</a><a href="#dinos" data-t="dinos">🦖 Dinos</a><a href="#info" data-t="info">📜 PvP y reglas</a>
-</nav>
+  <a class="tb-btn tb-don" href="#donar">💝 Donar · AC</a>
+  <a class="tb-btn acc" href="#cuenta">👤 Mi cuenta</a>
+</header>
+<div class="side-fondo" onclick="document.body.classList.remove('menu-open')"></div>
+<aside class="side" id="side">
+  <a href="#inicio"><span class="ic">🏠</span>Inicio</a>
+  <div class="sg">Mi cuenta</div>
+  <a href="#cuenta"><span class="ic">👤</span>Mi cuenta</a>
+  <a href="#misdinos"><span class="ic">🦖</span>Mis dinos</a>
+  <a href="#buscadino"><span class="ic">🔎</span>Buscar dinos salvajes</a>
+  <a href="#party"><span class="ic">🤝</span>Party</a>
+  <div class="sg">Tienda</div>
+  <a href="#mercado"><span class="ic">🛒</span>Tienda y mercado</a>
+  <a href="#donar"><span class="ic">💝</span>Donar · AC · ACT</a>
+  <div class="sg">Jugar</div>
+  <a href="#eventos"><span class="ic">🎉</span>Eventos</a>
+  <a href="#jefes"><span class="ic">🐉</span>Invocar jefes</a>
+  <a href="#juegos"><span class="ic">🎲</span>Juegos</a>
+  <a href="#pueblo"><span class="ic">🏘️</span>El Pueblo</a>
+  <a href="#casamientos"><span class="ic">💍</span>Casamientos</a>
+  <a href="#bases"><span class="ic">🏚️</span>Bases</a>
+  <div class="sg">El server</div>
+  <a href="#novedades"><span class="ic">📰</span>Novedades</a>
+  <a href="#jugadores"><span class="ic">🏆</span>Ranking</a>
+  <a href="#mapas"><span class="ic">🗺️</span>Mapas</a>
+  <a href="#dinos"><span class="ic">📖</span>Guía de tameo</a>
+  <a href="#guia"><span class="ic">📚</span>Guía del server</a>
+  <a href="#info"><span class="ic">📜</span>Reglas y cómo entrar</a>
+  <a href="historia.html"><span class="ic">🕮</span>Historia</a>
+  <a href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><span class="ic">💬</span>Discord</a>
+  <a href="votar.html" target="_blank" rel="noopener"><span class="ic">🗳️</span>Votá el server</a>
+</aside>
 
-<nav class="bbar" aria-label="Menú">
-  <a href="#inicio" data-t="inicio"><i>🏠</i>Inicio</a><a href="#mercado" data-t="mercado"><i>🛒</i>Tienda</a><a href="#cuenta" data-t="cuenta"><i>👤</i>Mi cuenta</a><a href="#misdinos" data-t="misdinos"><i>🦖</i>Mis dinos</a><a href="#jugadores" data-t="jugadores"><i>🏆</i>Ranking</a>
-</nav>
+
 
 <section id="inicio" data-tab="inicio" class="home"><div class="wrap">
   <div class="hero2"><div class="hero2-bg"></div><div class="hero2-in">
@@ -592,29 +635,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <div class="card" style="border-color:#5865f2;display:flex;gap:12px;align-items:center"><a href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><img src="img/qr-discord.png" alt="QR del Discord" style="width:110px;height:110px;border-radius:8px;background:#fff;padding:4px"></a>
       <div><h3 style="margin:0 0 4px;font-size:19px">📱 Escaneá y entrá al Discord</h3><div class="small mut">Abrí la cámara del celular, apuntá al código y tocá el link. Sin escribir nada.</div></div></div>
   </div>
-  <div class="tiles">
-    <a class="tile t1" href="#mercado"><i><img src="img/wiki/Black_Pearl.png" alt=""></i>Tienda</a>
-    <a class="tile t2" href="#cuenta"><i><img src="img/wiki/Dossier_Rex.png" alt=""></i>Mi cuenta</a>
-    <a class="tile t1" href="#donar"><i><img src="img/wiki/Silica_Pearls.png" alt=""></i>Comprar AC / ACT</a>
-    <a class="tile t3" href="#misdinos"><i><img src="img/wiki/Cryopod.png" alt=""></i>Mis dinos</a>
-    <a class="tile t3" href="#buscadino"><i><img src="img/wiki/GPS.png" alt=""></i>Buscar dinos</a>
-    <a class="tile t4" href="#jugadores"><i><img src="img/wiki/Rex.png" alt=""></i>Ranking</a>
-    <a class="tile t4" href="#eventos"><i><img src="img/wiki/Griffin.png" alt=""></i>Eventos</a>
-    <a class="tile t5" href="#jefes"><i><img src="img/wiki/Wyvern.png" alt=""></i>Jefes</a>
-    <a class="tile t5" href="#dinos"><i><img src="img/wiki/Narcotic.png" alt=""></i>Guía de tameo</a>
-    <a class="tile t2" href="#mapas"><i><img src="img/wiki/The_Island_Map.jpg" alt="" style="border-radius:8px"></i>Mapas</a>
-    <a class="tile t3" href="#juegos"><i><img src="img/wiki/Bola.png" alt=""></i>Juegos</a>
-    <a class="tile t4" href="#party"><i><img src="img/wiki/Transponder_Tracker.png" alt=""></i>Party</a>
-    <a class="tile t6" href="#bases"><i><img src="img/wiki/Industrial_Cooker.png" alt=""></i>Bases</a>
-    <a class="tile t6" href="#pueblo"><i><img src="img/wiki/Dodo.png" alt=""></i>El Pueblo</a>
-    <a class="tile t1" href="#casamientos"><i><img src="img/wiki/Giant_Bee.png" alt=""></i>Casamientos</a>
-    <a class="tile t2" href="#novedades"><i><img src="img/wiki/Compy.png" alt=""></i>Novedades</a>
-    <a class="tile t6" href="historia.html"><i><img src="img/wiki/Argentavis.png" alt=""></i>Historia</a>
-    <a class="tile t5" href="#info"><i><img src="img/wiki/Sword.png" alt=""></i>Reglas (PvE)</a>
-    <a class="tile t2" href="#entrar"><i><img src="img/wiki/Rex_Saddle.png" alt=""></i>Cómo entrar</a>
-    <a class="tile" style="background:#5865f2" href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><i>💬</i>Discord</a>
-    <a class="tile" style="background:linear-gradient(135deg,#2ecc71,#1b8a4a)" href="votar.html" target="_blank" rel="noopener"><i>🗳️</i>Votá el server</a>
-  </div>
+
 </div></section>
 
 <header class="wrap hero" data-tab="mapas">
@@ -4159,6 +4180,11 @@ function etapasRender() {
   </div>`;
 }
 setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
+</script>
+<script>
+// panel lateral: marca la seccion actual y cierra el menu en el celular
+function sideMarcar() { const h = location.hash || '#inicio'; document.querySelectorAll('#side a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h || (h === '#tienda' && a.getAttribute('href') === '#mercado'))); document.body.classList.remove('menu-open'); }
+window.addEventListener('hashchange', sideMarcar); sideMarcar();
 </script>
 </body>
 </html>
