@@ -631,7 +631,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <h2 class="sec">📲 ¿Qué querés hacer?</h2>
   <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:0 0 16px">
     <div class="card" style="border-color:#f1c40f"><h3 style="margin:0 0 8px;font-size:20px"><img src="img/wiki/Rex_Saddle.png" alt="" style="width:34px;vertical-align:middle"> Cómo empezar en 3 pasos</h3>
-      <ol class="small" style="margin:0;padding-left:20px;line-height:1.7"><li><b>Pedí tu número</b> en esta página (arriba).</li><li><b>Entrá al juego</b> y buscá el server <i>ArgentoPro ARK x5</i>.</li><li>Escribí <code>/entrar tu-número</code> en el chat y <b>¡a jugar!</b></li></ol></div>
+      <ol class="small" style="margin:0;padding-left:20px;line-height:1.7"><li><b>Pedí tu número</b> en esta página (arriba).</li><li><b>Entrá al juego</b> y buscá el server <i>ArgentoPro ARK x5</i>.</li><li>Escribí <code>/entrar tu-número</code> en el chat: desde ahí ganás AC y podés pedir tu <b>kit</b> y los eventos.</li></ol></div>
     <div class="card" style="border-color:#5865f2;display:flex;gap:12px;align-items:center"><a href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><img src="img/qr-discord.png" alt="QR del Discord" style="width:110px;height:110px;border-radius:8px;background:#fff;padding:4px"></a>
       <div><h3 style="margin:0 0 4px;font-size:19px">📱 Escaneá y entrá al Discord</h3><div class="small mut">Abrí la cámara del celular, apuntá al código y tocá el link. Sin escribir nada.</div></div></div>
   </div>
@@ -4137,7 +4137,7 @@ function regRender() {
   const R = (typeof lastData !== 'undefined' && lastData && lastData.registro) || { activo: false, total: 0 }, num = localStorage.getItem('regNum'), nom = localStorage.getItem('regNom') || '';
   const tot = `<div class="small mut" style="margin-top:8px">🎟️ Ya hay <b>${R.total}</b> jugadores registrados.</div>`;
   box.innerHTML = `<h2 style="margin:0 0 6px;font-size:25px">🎫 Tu número para jugar en ArgentoPro</h2>
-    <p style="margin:0 0 8px">${R.activo ? '<b>Para entrar al server necesitás tu número personal.</b> Sin número no se puede jugar.' : '<b>El server va a abrir de nuevo desde cero.</b> Pedí tu número ahora: sin número no vas a poder jugar.'} Conocer la página es parte del juego: acá están la tienda, los eventos, los rankings y tu cuenta.</p>`
+    <p style="margin:0 0 8px">${R.activo ? '<b>Sin tu número no hay puntos, ni AC, ni kits, ni eventos.</b>' : '<b>El server va a abrir de nuevo desde cero.</b> Pedí tu número ahora: sin él no vas a tener puntos, ni AC, ni kits, ni eventos.'} Podés entrar al juego, pero <b>todo se hace desde esta página</b>: tu cuenta, tu kit, la tienda, las misiones y los eventos.</p>`
     + (num ? `<div style="text-align:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:2px dashed #f1c40f;margin:8px 0"><div class="small mut">Tu número${nom ? ' (' + esc(nom) + ')' : ''}</div><div style="font:700 44px Oswald;letter-spacing:6px;color:#f1c40f">${esc(num)}</div></div>
       <ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Anotá tu número (queda guardado en este navegador).</li><li>Entrá al juego y al server de ArgentoPro.</li><li>Escribí en el chat: <code>/entrar ${esc(num)}</code></li></ol>`
       : `<input class="inp" id="regNombre" placeholder="Tu nombre de jugador (el de Steam)" value="${esc(nom)}" style="width:100%;margin:6px 0;padding:12px;font-size:16px">
@@ -4176,7 +4176,7 @@ function etapasRender() {
     <div class="c"><img src="img/wiki/Industrial_Cooker.png" alt=""><b>Tu tribu, tu base</b><span>Es PvE: nadie te rompe la base. Armá tu tribu, construí y domá en paz.</span></div>
     <div class="c"><img src="img/wiki/Griffin.png" alt=""><b>Misiones únicas</b><span>Eventos especiales del server que enfrentan a las tribus por premios que no se consiguen de otra forma.</span></div>
     <div class="c"><img src="img/wiki/Wyvern.png" alt=""><b>Conquistá el mapa</b><span>Jefes, obeliscos y artefactos: todo cuenta para desbloquear la siguiente etapa.</span></div>
-    <div class="c"><img src="img/wiki/Dossier_Rex.png" alt=""><b>Solo con tu número</b><span>Para jugar tenés que registrarte en esta página. Conocerla es parte del juego.</span></div>
+    <div class="c"><img src="img/wiki/Dossier_Rex.png" alt=""><b>Todo desde la página</b><span>Sin tu número no hay puntos, ni AC, ni kits, ni eventos. Tu kit, tu cuenta y las misiones se piden acá.</span></div>
   </div>`;
 }
 setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
