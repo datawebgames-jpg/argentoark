@@ -612,7 +612,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <div class="kick">ARK: SURVIVAL EVOLVED · SERVER ARGENTINO · PVE</div>
     <h1>UN MUNDO NUEVO.<br><span>UN SOLO COMIENZO.</span></h1>
     <p>ArgentoPro vuelve <b>desde cero</b>. Conquistá La Isla junto a tu tribu, desbloqueá Fjordur entre todos y escribí tu nombre en la historia del server.</p>
-    <div class="cta"><a class="b1" href="javascript:void 0" onclick="irA1('regBox')">🎫 Conseguí tu número</a><a class="b2" href="javascript:void 0" onclick="irA1('etapasBox')">🗺️ Las etapas</a><a class="b3" href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener">💬 Discord</a></div>
+    <div class="cta"><a class="b1" href="javascript:void 0" onclick="irA1('regBox')">🔗 Vinculá tu personaje</a><a class="b2" href="javascript:void 0" onclick="irA1('etapasBox')">🗺️ Las etapas</a><a class="b3" href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener">💬 Discord</a></div>
     <div class="chips" id="homeChips"><span class="chip">Cargando estado del server...</span></div>
   </div></div>
   <div id="etapasBox"></div>
@@ -631,7 +631,7 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
   <h2 class="sec">📲 ¿Qué querés hacer?</h2>
   <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:0 0 16px">
     <div class="card" style="border-color:#f1c40f"><h3 style="margin:0 0 8px;font-size:20px"><img src="img/wiki/Rex_Saddle.png" alt="" style="width:34px;vertical-align:middle"> Cómo empezar en 3 pasos</h3>
-      <ol class="small" style="margin:0;padding-left:20px;line-height:1.7"><li><b>Pedí tu número</b> en esta página (arriba).</li><li><b>Entrá al juego</b> y buscá el server <i>ArgentoPro ARK x5</i>.</li><li>Escribí <code>/entrar tu-número</code> en el chat: desde ahí ganás AC y podés pedir tu <b>kit</b> y los eventos.</li></ol></div>
+      <ol class="small" style="margin:0;padding-left:20px;line-height:1.7"><li><b>Entrá al juego</b> y buscá el server <i>ArgentoPro ARK x5</i>.</li><li>Escribí <code>/vincular</code> en el chat: te da un <b>número</b>.</li><li>Ponelo en esta página: desde ahí ganás AC y podés pedir tu <b>kit</b> y los eventos. Después creás tu usuario y clave.</li></ol></div>
     <div class="card" style="border-color:#5865f2;display:flex;gap:12px;align-items:center"><a href="https://discord.gg/2EqEE46DjW" target="_blank" rel="noopener"><img src="img/qr-discord.png" alt="QR del Discord" style="width:110px;height:110px;border-radius:8px;background:#fff;padding:4px"></a>
       <div><h3 style="margin:0 0 4px;font-size:19px">📱 Escaneá y entrá al Discord</h3><div class="small mut">Abrí la cámara del celular, apuntá al código y tocá el link. Sin escribir nada.</div></div></div>
   </div>
@@ -798,15 +798,14 @@ nav a.nav-don{background:linear-gradient(135deg,#e0569b,#b03a78);color:#fff!impo
     <ol class="steps"><li>Entrá al juego y escribí <code>/vincular</code> en el chat.</li><li>Te llega un código de 6 caracteres (dura 10 minutos).</li><li>Escribilo acá:</li></ol>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="linkCode" placeholder="Código, ej: A1B2C3" maxlength="6" style="text-transform:uppercase;width:200px"><button class="b2 p" onclick="doLink()">Vincular</button></div>
     <p class="mut small" id="linkMsg"></p>
-    <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>🔑 ¿Ya te vinculaste antes?</b> Entrá con tu nombre y tu <b>código personal</b>:
-      <div id="pinWho" style="margin:6px 0"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="pinName" placeholder="Tu personaje" style="width:180px"><input class="inp" id="pinCode" type="password" inputmode="numeric" maxlength="6" placeholder="Código personal" style="width:150px" onkeydown="if(event.key==='Enter')pinLogin()"><button class="b2 p" onclick="pinLogin()">Entrar</button></div>
-      <p class="mut small" id="pinMsg"></p></div>
+    <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>🔑 ¿Ya te vinculaste antes?</b> Entrá con tu <b>usuario y clave</b>:
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input class="inp" id="usrName" placeholder="Usuario" autocomplete="username" style="width:180px"><input class="inp" id="usrPass" type="password" placeholder="Clave" autocomplete="current-password" style="width:170px" onkeydown="if(event.key==='Enter')userLogin()"><button class="b2 p" onclick="userLogin()">Entrar</button></div>
+      <p class="mut small" id="usrMsg"></p></div>
   </div>
   <div id="accBox" style="display:none">
     <div class="card" id="accDiario" style="margin-bottom:14px"></div>
-    <div class="card" id="pinSet" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"><b>🔑 Creá tu código personal</b> (4 a 6 números). Si el navegador de Steam se olvida de tu sesión, entrás con tu nombre y este código, sin pedir otro <code>/vincular</code>.
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="Ej: 4821" style="width:150px"><button class="b2 p" onclick="savePin()">Guardar mi código</button></div>
+    <div class="card" id="pinSet" style="display:none;margin-bottom:14px;border-color:var(--acc);background:rgba(240,160,32,.1)"><b>🔑 Creá tu usuario y tu clave</b> para volver a entrar a tu perfil cuando quieras, sin tener que vincular otra vez.
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="inp" id="usrNew" placeholder="Usuario (3 a 20)" autocomplete="username" style="width:190px"><input class="inp" id="usrPassNew" type="password" placeholder="Clave (mínimo 6)" autocomplete="new-password" style="width:190px" onkeydown="if(event.key==='Enter')saveUser()"><button class="b2 p" onclick="saveUser()">Guardar</button></div>
       <p class="mut small" id="pinSetMsg"></p></div>
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
@@ -1694,7 +1693,7 @@ async function loadMe() {
   try {
     const r = await post('me', { token });
     if (r.error && /Demasiados/.test(r.error)) return; if (r.error) { memTok = null; try { localStorage.removeItem(TK); } catch { } showLogin(r.error); return tryAuto(); }
-    me = r; $('loginBox').style.display = 'none'; $('accBox').style.display = ''; $('pinSet').style.display = r.hasPin ? 'none' : '';
+    me = r; $('loginBox').style.display = 'none'; $('accBox').style.display = ''; $('pinSet').style.display = r.hasUser ? 'none' : '';
     loadStats();
     $('accName').textContent = r.char;
     $('accInfo').innerHTML = [r.level ? 'Nivel ' + r.level : '', r.tribe ? 'Tribu ' + esc(r.tribe) : 'Sin tribu',
@@ -4130,27 +4129,7 @@ function encInvitar() {
 }
 setInterval(encRender, 4000); setTimeout(encRender, 1500);
 </script>
-<script>
-// 22/12: registro para poder jugar. Cada jugador pide su numero en la pagina y en el juego escribe /entrar <numero>.
-function regRender() {
-  const box = document.getElementById('regBox'); if (!box) return;
-  const R = (typeof lastData !== 'undefined' && lastData && lastData.registro) || { activo: false, total: 0 }, num = localStorage.getItem('regNum'), nom = localStorage.getItem('regNom') || '';
-  const tot = `<div class="small mut" style="margin-top:8px">🎟️ Ya hay <b>${R.total}</b> jugadores registrados.</div>`;
-  box.innerHTML = `<h2 style="margin:0 0 6px;font-size:25px">🎫 Vinculá tu cuenta y jugá en ArgentoPro</h2>
-    <p style="margin:0 0 8px">${R.activo ? '<b>Sin tu número no hay puntos, ni AC, ni kits, ni eventos.</b>' : '<b>El server va a abrir de nuevo desde cero.</b> Pedí tu número ahora: sin él no vas a tener puntos, ni AC, ni kits, ni eventos.'} Podés entrar al juego, pero <b>todo se hace desde esta página</b>: tu cuenta, tu kit, la tienda, las misiones y los eventos.</p>`
-    + (num ? `<div style="text-align:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:2px dashed #f1c40f;margin:8px 0"><div class="small mut">Tu número${nom ? ' (' + esc(nom) + ')' : ''}</div><div style="font:700 44px Oswald;letter-spacing:6px;color:#f1c40f">${esc(num)}</div></div>
-      <ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Anotá tu número (queda guardado en este navegador).</li><li>Entrá al juego y al server de ArgentoPro.</li><li>Escribí en el chat: <code>/entrar ${esc(num)}</code></li></ol>${localStorage.getItem('regVinc') ? '<div style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(46,204,113,.2);border:1px solid #2ecc71">✅ <b>¡Cuenta vinculada!</b> Ya podés usar <b>Mi cuenta</b>, pedir tu kit y jugar los eventos.</div>' : '<div class="small mut" style="margin-top:10px">⏳ Esperando que escribas <code>/entrar</code> en el juego: apenas lo hagas, esta página se vincula sola.</div>'}`
-      : `<input class="inp" id="regNombre" placeholder="Tu nombre de jugador (el de Steam)" value="${esc(nom)}" style="width:100%;margin:6px 0;padding:12px;font-size:16px">
-      <button class="btn" onclick="regPedir()" style="width:100%;font-size:20px;padding:14px;background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000">🎫 Quiero mi número</button><p id="regMsg" class="small" style="margin:8px 0 0;color:#ffb86b"></p>`) + tot;
-}
-async function regPedir() {
-  const nombre = (document.getElementById('regNombre') || {}).value || '', m = document.getElementById('regMsg'); m.textContent = 'Pidiendo tu número...';
-  let r; try { r = await post('registro', { name: nombre }); } catch { r = { error: 'No se pudo conectar, probá de nuevo.' }; }
-  if (r.error) { m.textContent = r.error; return; }
-  localStorage.setItem('regNum', r.numero); localStorage.setItem('regNom', r.nombre); regRender();
-}
-setInterval(() => { const e = document.activeElement; if (!(e && e.id === 'regNombre')) regRender(); }, 4000); setTimeout(regRender, 1200);
-</script>
+
 <script>
 // 22/12: portada nueva + etapas del server (etapas.js del panel)
 function irA1(id) { const e = document.getElementById(id); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
@@ -4176,7 +4155,7 @@ function etapasRender() {
     <div class="c"><img src="img/wiki/Industrial_Cooker.png" alt=""><b>Tu tribu, tu base</b><span>Es PvE: nadie te rompe la base. Armá tu tribu, construí y domá en paz.</span></div>
     <div class="c"><img src="img/wiki/Griffin.png" alt=""><b>Misiones únicas</b><span>Eventos especiales del server que enfrentan a las tribus por premios que no se consiguen de otra forma.</span></div>
     <div class="c"><img src="img/wiki/Wyvern.png" alt=""><b>Conquistá el mapa</b><span>Jefes, obeliscos y artefactos: todo cuenta para desbloquear la siguiente etapa.</span></div>
-    <div class="c"><img src="img/wiki/Dossier_Rex.png" alt=""><b>Todo desde la página</b><span>Sin tu número no hay puntos, ni AC, ni kits, ni eventos. Tu kit, tu cuenta y las misiones se piden acá.</span></div>
+    <div class="c"><img src="img/wiki/Dossier_Rex.png" alt=""><b>Todo desde la página</b><span>Sin vincular tu personaje no hay puntos, ni AC, ni kits, ni eventos. Tu kit, tu cuenta y las misiones se piden acá.</span></div>
   </div>`;
 }
 setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
@@ -4186,14 +4165,38 @@ setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
 function sideMarcar() { const h = location.hash || '#inicio'; document.querySelectorAll('#side a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h || (h === '#tienda' && a.getAttribute('href') === '#mercado'))); document.body.classList.remove('menu-open'); }
 window.addEventListener('hashchange', sideMarcar); sideMarcar();
 </script>
+
 <script>
-// al usar el numero en el juego, la pagina queda vinculada sola (sesion de Mi cuenta)
-async function regVigilar() {
-  const num = localStorage.getItem('regNum'); if (!num || localStorage.getItem('regVinc')) return;
-  let r; try { r = await post('registroestado', { numero: num }); } catch { return; }
-  if (r && r.estado === 'dentro') { if (r.token) { setTok(r.token); if (typeof loadMe === 'function') loadMe(); } localStorage.setItem('regVinc', '1'); regRender(); }
+// usuario y clave (se crean despues de vincular el personaje con /vincular)
+async function saveUser() {
+  const user = $('usrNew').value.trim(), pass = $('usrPassNew').value;
+  try { const r = await post('usuario', { token: getTok(), user, pass }); if (r.error) { $('pinSetMsg').textContent = r.error; return; } $('usrPassNew').value = ''; $('pinSet').style.display = 'none'; if (me) me.hasUser = true; alert('Listo! Tu usuario es «' + r.user + '». La próxima vez entrá con usuario y clave.'); }
+  catch { $('pinSetMsg').textContent = 'No pude conectar, probá de nuevo.'; }
 }
-setInterval(regVigilar, 6000);
+async function userLogin() {
+  const user = $('usrName').value.trim(), pass = $('usrPass').value;
+  if (!user || !pass) { $('usrMsg').textContent = 'Poné tu usuario y tu clave.'; return; }
+  try { const r = await post('userlogin', { user, pass }); if (r.error) { $('usrMsg').textContent = r.error; return; } $('usrPass').value = ''; setTok(r.token); loadMe(); }
+  catch { $('usrMsg').textContent = 'No pude conectar, probá de nuevo.'; }
+}
+// tarjeta del Inicio: como vincular el personaje (igual que siempre: /vincular en el juego -> numero -> pagina)
+function regRender() {
+  const box = document.getElementById('regBox'); if (!box) return;
+  const e = document.activeElement; if (e && e.id === 'linkCodeHome') return;
+  const vinc = typeof me !== 'undefined' && me && me.char, R = (typeof lastData !== 'undefined' && lastData && lastData.registro) || { activo: false };
+  box.innerHTML = vinc ? `<h2 style="margin:0 0 6px;font-size:25px">✅ Cuenta vinculada: ${esc(me.char)}</h2><p style="margin:0 0 6px">Ya podés usar <b>Mi cuenta</b>, pedir tu <b>kit</b>, ganar AC y jugar los eventos. ${me.hasUser ? '' : '<b>Creá tu usuario y clave</b> en Mi cuenta para volver a entrar cuando quieras.'}</p><a class="btn" href="#cuenta" style="display:inline-block;padding:10px 18px">👤 Ir a Mi cuenta</a>`
+    : `<h2 style="margin:0 0 6px;font-size:25px">🔗 Vinculá tu personaje para jugar</h2>
+    <p style="margin:0 0 8px">${R.activo ? '<b>Sin vincular la página no hay puntos, ni AC, ni kits, ni eventos.</b>' : '<b>Cuando abra el server:</b> sin vincular la página no vas a tener puntos, ni AC, ni kits, ni eventos.'} Todo se hace desde acá.</p>
+    <ol class="small" style="margin:0 0 10px;padding-left:20px;line-height:1.7"><li>Entrá al juego y escribí <code>/vincular</code> en el chat.</li><li>Te da un <b>número</b> (código de 6 caracteres, dura 10 minutos).</li><li>Ponelo acá: después creás tu <b>usuario y clave</b> para volver a entrar a tu perfil.</li></ol>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="linkCodeHome" placeholder="Número, ej: A1B2C3" maxlength="6" style="text-transform:uppercase;width:190px;padding:12px;font-size:16px" onkeydown="if(event.key==='Enter')linkHome()"><button class="btn" onclick="linkHome()" style="background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000;font-weight:800;padding:12px 20px">Vincular</button></div><p id="linkHomeMsg" class="small" style="margin:8px 0 0;color:#ffb86b"></p>`;
+}
+setInterval(regRender, 4000); setTimeout(regRender, 1200);
+async function linkHome() {
+  const code = $('linkCodeHome').value.trim().toUpperCase(), m = $('linkHomeMsg');
+  if (code.length !== 6) { m.textContent = 'El número tiene 6 caracteres.'; return; }
+  try { const r = await post('link', { code }); if (r.error) { m.textContent = r.error; return; } setTok(r.token); await loadMe(); regRender(); location.hash = '#cuenta'; }
+  catch { m.textContent = 'No se pudo conectar con el server. Probá en un rato.'; }
+}
 </script>
 </body>
 </html>
