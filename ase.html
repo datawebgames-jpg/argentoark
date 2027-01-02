@@ -4136,10 +4136,10 @@ function regRender() {
   const box = document.getElementById('regBox'); if (!box) return;
   const R = (typeof lastData !== 'undefined' && lastData && lastData.registro) || { activo: false, total: 0 }, num = localStorage.getItem('regNum'), nom = localStorage.getItem('regNom') || '';
   const tot = `<div class="small mut" style="margin-top:8px">🎟️ Ya hay <b>${R.total}</b> jugadores registrados.</div>`;
-  box.innerHTML = `<h2 style="margin:0 0 6px;font-size:25px">🎫 Tu número para jugar en ArgentoPro</h2>
+  box.innerHTML = `<h2 style="margin:0 0 6px;font-size:25px">🎫 Vinculá tu cuenta y jugá en ArgentoPro</h2>
     <p style="margin:0 0 8px">${R.activo ? '<b>Sin tu número no hay puntos, ni AC, ni kits, ni eventos.</b>' : '<b>El server va a abrir de nuevo desde cero.</b> Pedí tu número ahora: sin él no vas a tener puntos, ni AC, ni kits, ni eventos.'} Podés entrar al juego, pero <b>todo se hace desde esta página</b>: tu cuenta, tu kit, la tienda, las misiones y los eventos.</p>`
     + (num ? `<div style="text-align:center;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:2px dashed #f1c40f;margin:8px 0"><div class="small mut">Tu número${nom ? ' (' + esc(nom) + ')' : ''}</div><div style="font:700 44px Oswald;letter-spacing:6px;color:#f1c40f">${esc(num)}</div></div>
-      <ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Anotá tu número (queda guardado en este navegador).</li><li>Entrá al juego y al server de ArgentoPro.</li><li>Escribí en el chat: <code>/entrar ${esc(num)}</code></li></ol>`
+      <ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Anotá tu número (queda guardado en este navegador).</li><li>Entrá al juego y al server de ArgentoPro.</li><li>Escribí en el chat: <code>/entrar ${esc(num)}</code></li></ol>${localStorage.getItem('regVinc') ? '<div style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(46,204,113,.2);border:1px solid #2ecc71">✅ <b>¡Cuenta vinculada!</b> Ya podés usar <b>Mi cuenta</b>, pedir tu kit y jugar los eventos.</div>' : '<div class="small mut" style="margin-top:10px">⏳ Esperando que escribas <code>/entrar</code> en el juego: apenas lo hagas, esta página se vincula sola.</div>'}`
       : `<input class="inp" id="regNombre" placeholder="Tu nombre de jugador (el de Steam)" value="${esc(nom)}" style="width:100%;margin:6px 0;padding:12px;font-size:16px">
       <button class="btn" onclick="regPedir()" style="width:100%;font-size:20px;padding:14px;background:linear-gradient(90deg,#f1c40f,#e67e22);color:#1a1000">🎫 Quiero mi número</button><p id="regMsg" class="small" style="margin:8px 0 0;color:#ffb86b"></p>`) + tot;
 }
@@ -4185,6 +4185,15 @@ setInterval(etapasRender, 5000); setTimeout(etapasRender, 1300);
 // panel lateral: marca la seccion actual y cierra el menu en el celular
 function sideMarcar() { const h = location.hash || '#inicio'; document.querySelectorAll('#side a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h || (h === '#tienda' && a.getAttribute('href') === '#mercado'))); document.body.classList.remove('menu-open'); }
 window.addEventListener('hashchange', sideMarcar); sideMarcar();
+</script>
+<script>
+// al usar el numero en el juego, la pagina queda vinculada sola (sesion de Mi cuenta)
+async function regVigilar() {
+  const num = localStorage.getItem('regNum'); if (!num || localStorage.getItem('regVinc')) return;
+  let r; try { r = await post('registroestado', { numero: num }); } catch { return; }
+  if (r && r.estado === 'dentro') { if (r.token) { setTok(r.token); if (typeof loadMe === 'function') loadMe(); } localStorage.setItem('regVinc', '1'); regRender(); }
+}
+setInterval(regVigilar, 6000);
 </script>
 </body>
 </html>
